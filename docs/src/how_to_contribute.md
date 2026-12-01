@@ -4,7 +4,7 @@ We welcome contributions from the community! This guide will help you understand
 
 ## Location and Structure
 
-Create a new Jupyter notebook in the appropriate category folder. Use `examples/Basic Examples/` for fundamental concepts, `examples/Advanced Examples/` for complex applications, `examples/Making Inference Faster/` for user-side performance techniques, `examples/Problem Specific/` for domain-specific use cases, or `examples/Experimental Examples` for some (potentially unpolished) experiments.
+Create a new Jupyter notebook in the appropriate category folder. Use `examples/Basic Examples/` for fundamental concepts, `examples/Advanced Examples/` for complex applications, `examples/Making Inference Faster/` for user-side performance techniques, `examples/Problem Specific/` for domain-specific use cases, `examples/Universal Inference/` for inference with generic approximations in models without hand-derived rules, or `examples/Experimental Examples` for some (potentially unpolished) experiments.
 
 !!! note
     You can also introduce a new category by creating a new folder in the `examples/` directory.
@@ -24,7 +24,7 @@ If your example cannot be statically generated, put it inside the `interactive` 
    - `using RxInfer` loads the factor nodes most models need: the standard distributions, arithmetic and logic nodes, the mixtures and `Probit`, nonlinear functions of random variables (the Delta node), and `AR`, `DiscreteTransition`, `GCV`, `GaussianCoupling` and `SoftDot`. A notebook that uses `ContinuousTransition`, `BinomialPolya` or `MultinomialPolya`, `BIFM` or `Flow` loads the node's package itself, `using ContinuousTransitionMessagePassingRules`, `using PolyaMessagePassingRules`, `using BIFMMessagePassingRules` or `using FlowMessagePassingRules`, and lists it in its `Project.toml`. The [Rule packages](https://reactivebayes.github.io/RxInfer.jl/stable/manuals/rules_and_nodes/#rule-packages) section of RxInfer's manual lists them.
    - A `PointMassFormConstraint` on a continuous variable whose marginal is not a standard distribution runs Optim.jl, which RxInfer does not load: add `using Optim` and list Optim in the `Project.toml`, or give the constraint an optimiser of your own.
    - Notebook should run regardless of what versions of dependencies are being used 
-   - The `[compat]` section inside each individual `Project.toml` will **NOT** be respected, do not rely on it
+   - The `[compat]` section of a notebook's `Project.toml` is respected as Pkg reads it: `RxInfer = "6.2"` allows any version from 6.2.0 below 7.0, and the build takes the latest versions the entries allow. Notebooks that build in the shared environment must give a package the same entry, and a conflict fails the build. Add an entry only for a version the notebook needs
 
 3. **Content Structure**
    The notebook should have a clear introduction and problem description, model specification with explanations, inference procedure details, results analysis and visualization, and comprehensive comments for readability. It is perfectly fine to use LLMs to come up with a nice narrative and/or story for your example. Please, do **NOT** submit examples with just code. Always add some narrative, which explains _why_ the example is doing what it is doing. If you notice an (old) example without explanations or narrative, please open an issue or (even better!) contribute by opening a PR! The examples in the `examples/Experimental Examples` folder might be less explanatory, but do not specifically put your example in this folder just to avoid writing the explanations!
@@ -146,7 +146,7 @@ return (
 
 ### Optional fields
 
-Both fields below are optional - omit them unless your example needs them.
+The fields below are optional - omit them unless your example needs them.
 
 - `env_required = ["SOME_API_KEY"]` - environment variables the example needs in order to
   run. If any of them are missing the example is skipped with a warning instead of
@@ -165,6 +165,10 @@ Both fields below are optional - omit them unless your example needs them.
   shared environment then resolves without it. Compat
   entries in an example's `Project.toml` hold in either environment, so a conflict fails
   the build instead of resolving an older RxInfer.
+- `wide_output = true` - print the output of the example's cells as it is, without
+  wrapping it at 75 characters. Use it for output laid out wider than that, such as the
+  tables of RxInfer's inference report (`result.report`) with PrettyTables.jl loaded,
+  which the wrapping would break apart.
 
 ```julia
 return (
