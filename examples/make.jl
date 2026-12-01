@@ -540,8 +540,10 @@ has_build_priority(notebook) = meta_flag(notebook, :build_priority)
 has_own_environment(notebook) = meta_flag(notebook, :own_environment)
 
 # A temporary environment with the dependencies of `notebooks`, and the build's own with
-# `build_dependencies`, each added at the compat entry a notebook's `Project.toml` gives it:
-# a conflict then fails the build instead of resolving, say, an older RxInfer without a word.
+# `build_dependencies`, under the compat entries the notebooks' `Project.toml` files give: a
+# conflict then fails the build instead of resolving, say, an older RxInfer without a word. The
+# entries are the environment's own compat entries, so they mean what they mean in a notebook,
+# "1.6" any version from 1.6.0 below 2.0, and the build takes the latest versions they allow.
 function create_environment(description, notebooks; build_dependencies = true)
     environment = mktempdir(cleanup=true)
     dependencies = build_dependencies ? Pkg.project().dependencies : Dict{String, Base.UUID}()
@@ -567,7 +569,10 @@ function create_environment(description, notebooks; build_dependencies = true)
     end
 
     Pkg.activate(environment) do
-        Pkg.add([Pkg.PackageSpec(name = name, version = get(compat, name, nothing)) for name in keys(dependencies)])
+        Pkg.add([Pkg.PackageSpec(name = name) for name in keys(dependencies)])
+        for (name, entry) in compat
+            haskey(dependencies, name) && Pkg.compat(name, entry)
+        end
         Pkg.update()
         Pkg.precompile()
     end
