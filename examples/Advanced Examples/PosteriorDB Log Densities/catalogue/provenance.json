@@ -1,0 +1,23 @@
+{
+  "posteriordb_revision": "91027f9cdd13b7e76283fec3f2898f59d4b83ec4",
+  "rxinfer_candidate": "03c8bfe675082752835305a6937aabafbabe04ef",
+  "catalogue_entries": 148,
+  "included_entries": 100,
+  "count_semantics": "posterior entries; dataset aliases may share model bodies",
+  "baseline_extraction_revision": "dbc7cb8901d625688b9dbff4ba3bbee1a9205d2f",
+  "binomial_source_revision": "c97f75486fd30e14466b74e092643bbb55cf1d6a",
+  "files": {
+    "models/additional.jl": "04e19c4f4a50f2d9f0f53e51550441adfb40c3612b479f285eed1e2a8a87f79d",
+    "models/binomial.jl": "afbd8f3b049e007e74f93c1bd96546b98308737e56a361ba99e9fc5acee90b81",
+    "models/bounded.jl": "a774f0b314577ebf928e46e33933c575c173508d3ba78908c901326c36004bd6",
+    "models/core.jl": "ebef8fac097ae2e425e636f179117706e44e53d6588ba2fb838afeb704eac682",
+    "models/curve.jl": "36f51aa2dab9b5d476bdba5de3f6a1dc9479cc761c1d21c3ce4f858df24c1444",
+    "models/dogs.jl": "668b8bd689b6adaf0cf5f1f2d8628e25fe380ea5c3a675962a1a6730f77600c8",
+    "models/flat.jl": "c1276cdf48a0f0d56487d38697ad227cd172f1407d0888dd14063656ff188dd0",
+    "models/logit.jl": "c3d60c925f480d835f2a3e369fb0a69b09987ef93a62a473ede0095f2340a71f",
+    "models/prior.jl": "bba018d3a3d0abd9da3d329b4fed945a8f1e6b048de27f490f44c9ee43579a8d",
+    "models/prophet.jl": "bf3648195811e8151a06f589a1385d1efd573a83fcc8c5dd4dbe6a6776d75a1e",
+    "models/radon.jl": "c0fbeea8f4c2b3ddf7bbe2bafe60ee8a42f801f0040bf3eea487ac2f980dca53",
+    "models/regression.jl": "db8da20274d9295d8a573413e8947ae1fa6d853e2cecca2ed4dcd71e5bc308cc"
+  }
+}

@@ -1,0 +1,34 @@
+# PosteriorDB log-density examples
+
+Open `PosteriorDB Log Densities.ipynb` for a self-contained walkthrough of eight
+schools, binomial regression, and ARMA. The separate `catalogue/` library contains
+100 native adapters and a complete 148-entry PosteriorDB inventory.
+
+This contribution needs the optional log-density backend in
+[RxInfer PR #713](https://github.com/ReactiveBayes/RxInfer.jl/pull/713), including
+native `BinomialLogit`. The tested candidate is
+`03c8bfe675082752835305a6937aabafbabe04ef` (version 6.2.6), which is not yet
+published. A registered RxInfer installation alone is not sufficient. Once a
+reviewed checkout is available locally, prepare a separate environment:
+
+```sh
+julia --startup-file=no setup.jl /path/to/reviewed/RxInfer.jl /path/to/example-env
+julia --startup-file=no --project=/path/to/example-env catalogue/runtests.jl
+```
+
+From the repository root, render only this notebook with the existing builder:
+
+```sh
+julia --project=examples examples/make.jl --workers=1 --environment=/path/to/example-env PosteriorDB
+```
+
+The notebook has no `include` calls and can also run in Jupyter. Its project uses
+`own_environment = true` because the required RxInfer floor differs from the
+other notebooks' exact shared compat entries. A version floor alone does not
+identify the unpublished backend; use the stated source candidate for review.
+
+The checks cover the six representative models in `catalogue/inputs.jl` and all
+five binomial models, with independent values, gradients, changed graph sizes,
+and the three small canonical binomial datasets. They do not rerun every
+catalogue entry or measure performance. Mixture and simplex additions need later
+backend features and are outside this contribution.
