@@ -26,6 +26,9 @@ The notebook has no `include` calls and can also run in Jupyter. Its project use
 `own_environment = true` because the required RxInfer floor differs from the
 other notebooks' exact shared compat entries. A version floor alone does not
 identify the unpublished backend; use the stated source candidate for review.
+The repository's default build and CI resolve registered dependencies, so they
+remain dependent on a release containing the backend. The focused build above
+is separate evidence; it does not establish default CI acceptance.
 
 The checks cover the six representative models in `catalogue/inputs.jl` and all
 five binomial models, with independent values, gradients, changed graph sizes,
