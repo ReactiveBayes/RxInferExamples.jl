@@ -22,6 +22,10 @@ From the repository root, render only this notebook with the existing builder:
 julia --project=examples examples/make.jl --workers=1 --environment=/path/to/example-env PosteriorDB
 ```
 
+Use the same Julia version for setup, checks, and rendering. With Juliaup,
+`JULIAUP_CHANNEL=1.13.1` selects the tested runtime for the renderer's child
+processes too; passing `+1.13.1` only to the outer command does not do that.
+
 The notebook has no `include` calls and can also run in Jupyter. Its project uses
 `own_environment = true` because the required RxInfer floor differs from the
 other notebooks' exact shared compat entries. A version floor alone does not
