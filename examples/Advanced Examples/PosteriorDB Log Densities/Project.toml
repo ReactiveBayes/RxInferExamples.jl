@@ -1,0 +1,20 @@
+[deps]
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
+Enzyme = "7da242da-08ed-463a-9acd-ee780be4f1d9"
+LogDensityProblems = "6fdf6af0-433a-55f7-b3ed-c6c6e0b8df7c"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+RxInfer = "86711068-29c9-4ff7-b620-ae75d7495b3d"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+TransformVariables = "84d833dd-6860-57f9-a1a7-6da5db126cff"
+
+[sources]
+RxInfer = {rev = "1c5889289f5ee2a50103d5790871363300c79554", url = "https://github.com/nsiccha/RxInfer.jl"}
+
+[compat]
+Enzyme = "0.13"
+LogDensityProblems = "2"
+RxInfer = "6.2.9"
+TransformVariables = "0.8.28"
+julia = "1.10"
