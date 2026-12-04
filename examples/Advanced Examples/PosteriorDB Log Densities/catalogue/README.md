@@ -3,7 +3,12 @@
 `catalogue.csv` maps all 148 entries in PosteriorDB revision
 `91027f9cdd13b7e76283fec3f2898f59d4b83ec4` to their original Stan programs and,
 for the 100 included entries, a native adapter under `models/`. Several datasets
-share a model body. The catalogue is a source inventory, not 100 numerical tests.
+share a Stan program; there are 79 distinct programs and 79 model bodies. Each
+body uses its own predictors and priors, with broadcasted scalar distributions
+and native multivariate variables and matrix products. Statistical semantics
+follow Stan; model syntax follows RxInfer. Scalar-variable groups use `vcat` to
+form vector-valued nodes, and `getindex` supplies native scalar selectors. The current numerical coverage and required backend
+changes are recorded in [`VALIDATION.md`](VALIDATION.md).
 
 ```julia
 using RxInfer, LogDensityProblems
@@ -16,7 +21,8 @@ LogDensityProblems.logdensity(density, zeros(LogDensityProblems.dimension(densit
 ```
 
 Inputs are ordinary Julia values in a dictionary with string keys. Each adapter
-declares the fields and prepared matrices it needs. `inputs.jl` gives complete
+declares the fields and prepared matrices it needs. NES inputs use `partyid7`;
+the four `kidiq_with_mom_work` inputs use `kid_score`. `inputs.jl` gives complete
 small examples, including distance scaling for Wells. Follow the linked Stan
 transformed-data block for other datasets. No private harness, Wren installation,
 data downloader, or benchmark package is needed.
@@ -39,3 +45,8 @@ they do not establish numerical correctness for the remaining entries.
 The pinned PosteriorDB source and selected public data are distributed under
 the notice in `LICENSE.posteriordb`. `provenance.json` records source revisions
 and hashes. All runtime dependencies are declared in the parent Project.toml.
+
+Only the frozen posterior settings are supported: `prior_only = 0` for Diamonds
+and acceleration splines, Weibull growth (`growthmodel_id = 1`) for the loss
+curve, and the linear Prophet trend. The adapters reject other switch settings.
+The model bodies contain no behavior switches or hand-written running sums.

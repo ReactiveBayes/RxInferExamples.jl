@@ -1,23 +1,58 @@
 {
+  "source_revision": "ccb2d7f5cb3ca48f9275ee1724df1e7dfc77f557",
   "posteriordb_revision": "91027f9cdd13b7e76283fec3f2898f59d4b83ec4",
-  "rxinfer_candidate": "03c8bfe675082752835305a6937aabafbabe04ef",
   "catalogue_entries": 148,
-  "included_entries": 100,
-  "count_semantics": "posterior entries; dataset aliases may share model bodies",
-  "baseline_extraction_revision": "dbc7cb8901d625688b9dbff4ba3bbee1a9205d2f",
-  "binomial_source_revision": "c97f75486fd30e14466b74e092643bbb55cf1d6a",
+  "exported_entries": 100,
+  "exported_model_bodies": 79,
+  "count_semantics": "posterior entries; several datasets share a model body",
   "files": {
-    "models/additional.jl": "04e19c4f4a50f2d9f0f53e51550441adfb40c3612b479f285eed1e2a8a87f79d",
-    "models/binomial.jl": "afbd8f3b049e007e74f93c1bd96546b98308737e56a361ba99e9fc5acee90b81",
-    "models/bounded.jl": "a774f0b314577ebf928e46e33933c575c173508d3ba78908c901326c36004bd6",
-    "models/core.jl": "ebef8fac097ae2e425e636f179117706e44e53d6588ba2fb838afeb704eac682",
-    "models/curve.jl": "36f51aa2dab9b5d476bdba5de3f6a1dc9479cc761c1d21c3ce4f858df24c1444",
-    "models/dogs.jl": "668b8bd689b6adaf0cf5f1f2d8628e25fe380ea5c3a675962a1a6730f77600c8",
-    "models/flat.jl": "c1276cdf48a0f0d56487d38697ad227cd172f1407d0888dd14063656ff188dd0",
-    "models/logit.jl": "c3d60c925f480d835f2a3e369fb0a69b09987ef93a62a473ede0095f2340a71f",
-    "models/prior.jl": "bba018d3a3d0abd9da3d329b4fed945a8f1e6b048de27f490f44c9ee43579a8d",
-    "models/prophet.jl": "bf3648195811e8151a06f589a1385d1efd573a83fcc8c5dd4dbe6a6776d75a1e",
-    "models/radon.jl": "c0fbeea8f4c2b3ddf7bbe2bafe60ee8a42f801f0040bf3eea487ac2f980dca53",
-    "models/regression.jl": "db8da20274d9295d8a573413e8947ae1fa6d853e2cecca2ed4dcd71e5bc308cc"
+    "models/core.jl": {
+      "source": "benchmark/wren/rxinfer_ports.jl",
+      "source_sha256": "485d2378fe221046d8dbb8d747de7804ac8e696fb50b86825bc9389da8ce51fa"
+    },
+    "models/additional.jl": {
+      "source": "benchmark/wren/rxinfer_additional_ports.jl",
+      "source_sha256": "6e51595f5bcbaf7fec7436a711121652cf2b57a5b1896bbfcf2059794226f406"
+    },
+    "models/binomial.jl": {
+      "source": "benchmark/wren/rxinfer_binomial_ports.jl",
+      "source_sha256": "aea723b3e853959931bdac01ca53c836e2990d47ec913c25a149333370a84c20"
+    },
+    "models/bounded.jl": {
+      "source": "benchmark/wren/rxinfer_bounded_ports.jl",
+      "source_sha256": "6262d018ac5bd1a301e2ff52af636ac60d1258d2306e0faade1857bd072ffefc"
+    },
+    "models/curve.jl": {
+      "source": "benchmark/wren/rxinfer_curve_ports.jl",
+      "source_sha256": "8f8917cd8e26d02b83b752142b58a064e3fd1ffab9025c33591b73ef2301ff6f"
+    },
+    "models/dogs.jl": {
+      "source": "benchmark/wren/rxinfer_dogs_ports.jl",
+      "source_sha256": "d7174b9121a43819bb117f6f8e02ca40067c1d7fd9469960769379454471db30"
+    },
+    "models/flat.jl": {
+      "source": "benchmark/wren/rxinfer_flat_ports.jl",
+      "source_sha256": "f5fcdef0c2cd8d3886c8a0ce12eecd1dc8d00f531e3567fdc452f2ad19d6f4d2"
+    },
+    "models/logit.jl": {
+      "source": "benchmark/wren/rxinfer_logit_ports.jl",
+      "source_sha256": "31d68f60789f0b6e5b71460d0376e33ddd4169d4ea08aeca672d997e8a6296ba"
+    },
+    "models/prior.jl": {
+      "source": "benchmark/wren/rxinfer_prior_ports.jl",
+      "source_sha256": "0cdf65b438932798705012c02c296da8030653920b85231c39c64ad5f661e4aa"
+    },
+    "models/prophet.jl": {
+      "source": "benchmark/wren/rxinfer_prophet_ports.jl",
+      "source_sha256": "a1188d557489580efa1ee7b2b2e3d4327189621626c0d3bc1277116ee2cb46bf"
+    },
+    "models/radon.jl": {
+      "source": "benchmark/wren/rxinfer_radon_ports.jl",
+      "source_sha256": "4a2f87edda1b23308a543636637c0d1b9c54cf47603935e3973708ac5ddd7707"
+    },
+    "models/regression.jl": {
+      "source": "benchmark/wren/rxinfer_regression_ports.jl",
+      "source_sha256": "cdb0952de72e78bcaf58b84279667169f37fa8ebcf4888e63d4065f63ab37f87"
+    }
   }
 }

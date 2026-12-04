@@ -1,3 +1,4 @@
+# Native model definitions and their explicit parameter/transform specifications.
 # Native BinomialLogit factors preserve the logit predictor even at extreme
 # values. These models require the RxInfer BinomialLogit backend extension.
 @model function binomial_regression(counts, trials, year, N)
@@ -22,10 +23,10 @@ function port_spellings(::Val{:GLMBinomial}, args)
     ]
 end
 
-@model function surgical_mortality(r, n, N, variance_prior)
+@model function surgical_mortality(r, n, N)
     local b
     mu ~ Normal(mean = 0.0, var = 1000000.0)
-    sigmasq ~ variance_prior
+    sigmasq ~ InverseGamma(0.001, 0.001)
     for i in 1:N
         b[i] ~ Normal(mean = mu, var = sigmasq)
         r[i] ~ BinomialLogit(n[i], b[i])
@@ -34,9 +35,13 @@ end
 
 function port_spellings(::Val{:SurgicalModel}, args)
     r, n = Int.(arg(args, "r")), Int.(arg(args, "n"))
-    generator = surgical_mortality(; n, N = length(r), variance_prior = InverseGamma(0.001, 0.001))
+    generator = surgical_mortality(; n, N = length(r))
     return ["" => (; generator, data = (; r), parameters = (:mu, :sigmasq, :b), transforms = (sigmasq = exp,))]
 end
+
+# Some Wren drafts use precision = 1 / sigmasq. In log coordinates this is
+# exactly a sign reversal with unit absolute Jacobian, including the gradient.
+# Return fresh records; never mutate the shared benchmark input.
 
 @model function seeds_original(n, trials, x1, x2, x1x2, I)
     local b
@@ -68,22 +73,16 @@ end
 end
 
 @model function seeds_centered(n, trials, x1, x2, x1x2, I)
-    local c, total, b
+    local c, b
     alpha0 ~ Normal(mean = 0.0, var = 1.0)
     alpha1 ~ Normal(mean = 0.0, var = 1.0)
     alpha12 ~ Normal(mean = 0.0, var = 1.0)
     alpha2 ~ Normal(mean = 0.0, var = 1.0)
     sigma ~ Cauchy(0.0, 1.0)
+    c ~ MvNormalMeanScalePrecision(zeros(I), 1 / sigma^2)
+    mean_c := mean(c)
     for i in 1:I
-        c[i] ~ Normal(mean = 0.0, var = sigma^2)
-    end
-    total[1] := identity(c[1])
-    for i in 2:I
-        total[i] := total[i - 1] + c[i]
-    end
-    mean_c := total[I] / I
-    for i in 1:I
-        b[i] := c[i] - mean_c
+        b[i] := getindex(c, i) - mean_c
         eta[i] := alpha0 + alpha1 * x1[i] + alpha2 * x2[i] + alpha12 * x1x2[i] + b[i]
         n[i] ~ BinomialLogit(trials[i], eta[i])
     end

@@ -1,15 +1,23 @@
 # Native model definitions and their explicit parameter/transform specifications.
-# Additional native scalar models from the pinned PosteriorDB inventory.
-port_spellings(::Val{:SblrcBLR}, args) = gaussian_regression_spec(args, "X", false, false)
-
+# PosteriorDB: sesame_one_pred_a.stan.
+@model function sesame_one_pred_a(watched, encouraged, N)
+    local beta
+    for k in 1:2
+        beta[k] ~ Uninformative()
+    end
+    sigma ~ Uninformative()
+    for i in 1:N
+        mu[i] := beta[1] + beta[2] * encouraged[i]
+        watched[i] ~ Normal(mean = mu[i], var = sigma^2)
+    end
+end
 function port_spellings(::Val{:SesameOnePred}, args)
     watched = Float64.(arg(args, "watched"))
     encouraged = Float64.(arg(args, "encouraged"))
-    X = hcat(ones(length(watched)), encouraged)
     return [
         "" => (;
-            generator = flat_gaussian_regression(; X, N = length(watched), K = 2, cauchy_scale = false),
-            data = (y = watched,), parameters = (:beta, :sigma), transforms = (sigma = exp,),
+            generator = sesame_one_pred_a(; encouraged, N = length(watched)),
+            data = (; watched), parameters = (:beta, :sigma), transforms = (sigma = exp,),
         ),
     ]
 end

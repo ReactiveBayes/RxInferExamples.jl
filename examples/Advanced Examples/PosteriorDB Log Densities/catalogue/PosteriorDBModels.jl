@@ -1,17 +1,19 @@
 module PosteriorDBModels
 
 using RxInfer
+using Statistics: mean
+using LinearAlgebra: Diagonal, dot
 import TransformVariables
 
 export specification, posterior_ids
 
 # Inputs are ordinary Julia values, with string keys and matrices in their
-# natural shape. Matrices retain their natural shape; inputs are not raw JSON encodings.
+# natural shape. No benchmark-specific JSON decoding or parameter remapping.
 arg(data, name) = data[name]
 
-include("models/binomial.jl")
 include("models/core.jl")
 include("models/additional.jl")
+include("models/binomial.jl")
 include("models/bounded.jl")
 include("models/curve.jl")
 include("models/dogs.jl")
@@ -23,13 +25,9 @@ include("models/radon.jl")
 include("models/regression.jl")
 
 const NATIVE_NAMES = Dict(
-    "GLM_Binomial_data-GLM_Binomial_model" => :GLMBinomial,
-    "seeds_data-seeds_centered_model" => :SeedsCentered,
-    "seeds_data-seeds_model" => :Seeds,
-    "seeds_data-seeds_stanified_model" => :SeedsStanified,
-    "surgical_data-surgical_model" => :SurgicalModel,
     "GLMM_Poisson_data-GLMM_Poisson_model" => :GLMMPoisson,
     "GLMM_data-GLMM1_model" => :GLMM1,
+    "GLM_Binomial_data-GLM_Binomial_model" => :GLMBinomial,
     "GLM_Poisson_Data-GLM_Poisson_model" => :GLMPoisson,
     "Rate_1_data-Rate_1_model" => :Rate1,
     "Rate_2_data-Rate_2_model" => :Rate2,
@@ -113,7 +111,11 @@ const NATIVE_NAMES = Dict(
     "rstan_downloads-prophet" => :Prophet,
     "sblrc-blr" => :SblrcBLR,
     "sblri-blr" => :SblriBLR,
+    "seeds_data-seeds_centered_model" => :SeedsCentered,
+    "seeds_data-seeds_model" => :Seeds,
+    "seeds_data-seeds_stanified_model" => :SeedsStanified,
     "sesame_data-sesame_one_pred_a" => :SesameOnePred,
+    "surgical_data-surgical_model" => :SurgicalModel,
     "wells_data-wells_daae_c_model" => :WellsDAAEC,
     "wells_data-wells_dae_c_model" => :WellsDAEC,
     "wells_data-wells_dae_inter_model" => :WellsDAEInter,

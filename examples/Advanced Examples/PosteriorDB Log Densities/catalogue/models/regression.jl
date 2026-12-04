@@ -1,45 +1,41 @@
 # Native model definitions and their explicit parameter/transform specifications.
-# Scalar graph reductions keep every regression term inside the RxInfer model.
-@model function gaussian_regression(y, X, N, K, intercept, cauchy_scale)
-    local beta, partial
-    for k in 1:K
-        beta[k] ~ Normal(mean = 0.0, var = 100.0)
-    end
-    if intercept
-        alpha ~ Normal(mean = 0.0, var = 100.0)
-    end
-    if cauchy_scale
-        sigma ~ Cauchy(0.0, 2.5)
-    else
-        sigma ~ Normal(mean = 0.0, var = 100.0)
-    end
-    for i in 1:N
-        partial[i, 1] := X[i, 1] * beta[1]
-        for k in 2:K
-            partial[i, k] := partial[i, k - 1] + X[i, k] * beta[k]
-        end
-        if intercept
-            mu[i] := alpha + partial[i, K]
-            y[i] ~ Normal(mean = mu[i], var = sigma^2)
-        else
-            y[i] ~ Normal(mean = partial[i, K], var = sigma^2)
-        end
-    end
+# PosteriorDB: blr.stan (sblri and sblrc share this program).
+@model function blr(y, X, N, D)
+    beta ~ MvNormalMeanScalePrecision(zeros(D), 0.01)
+    sigma ~ Normal(mean = 0.0, var = 100.0)
+    y ~ MvNormalMeanScalePrecision(X * beta, 1 / sigma^2)
 end
-
-function gaussian_regression_spec(args, xname, intercept, cauchy_scale)
-    y = Float64.(arg(args, "y"))
-    X = Float64.(arg(args, xname))
+function port_spellings(::Val{:SblriBLR}, args)
+    y, X = Float64.(arg(args, "y")), Float64.(arg(args, "X"))
     return [
         "" => (;
-            generator = gaussian_regression(; X, N = length(y), K = size(X, 2), intercept, cauchy_scale),
-            data = (; y), parameters = intercept ? (:alpha, :beta, :sigma) : (:beta, :sigma),
-            transforms = (sigma = exp,),
+            generator = blr(; X, N = length(y), D = size(X, 2)),
+            data = (; y), parameters = (:beta, :sigma), transforms = (sigma = exp,),
         ),
     ]
 end
-port_spellings(::Val{:ArK}, args) = gaussian_regression_spec(args, "lags", true, true)
-port_spellings(::Val{:SblriBLR}, args) = gaussian_regression_spec(args, "X", false, false)
+port_spellings(::Val{:SblrcBLR}, args) = port_spellings(Val(:SblriBLR), args)
+
+# PosteriorDB: arK.stan. Its first K observations initialize the lag history.
+@model function arK(y, yobs, K, T)
+    alpha ~ Normal(mean = 0.0, var = 100.0)
+    beta ~ MvNormalMeanScalePrecision(zeros(K), 0.01)
+    sigma ~ Cauchy(0.0, 2.5)
+    for t in (K + 1):T
+        mu[t] := alpha + dot(beta, yobs[(t - 1):-1:(t - K)])
+        y[t] ~ Normal(mean = mu[t], var = sigma^2)
+    end
+end
+function port_spellings(::Val{:ArK}, args)
+    lags = Float64.(arg(args, "lags"))
+    y = vcat(reverse(lags[1, :]), Float64.(arg(args, "y")))
+    return [
+        "" => (;
+            generator = arK(; yobs = y, K = size(lags, 2), T = length(y)),
+            data = (; y), parameters = (:alpha, :beta, :sigma), transforms = (sigma = exp,),
+        ),
+    ]
+end
 
 @model function arma11(y, yobs, N)
     local prediction, residual

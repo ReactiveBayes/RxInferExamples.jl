@@ -1,7 +1,7 @@
 # Native model definitions and their explicit parameter/transform specifications.
 # Stan's positive parameter declarations are supplied as exp transformations
 # to logdensity_model. Untruncated Normal/Cauchy factors retain Stan's target
-# constants; normalized half priors differ by a constant only.
+# constants; Wren's normalized half priors differ by a constant only.
 @model function eight_schools_centered(y, sigma, J)
     mu ~ Normal(mean = 0.0, var = 25.0)
     tau ~ Cauchy(0.0, 5.0)
