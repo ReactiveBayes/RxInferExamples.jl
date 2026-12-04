@@ -40,6 +40,12 @@ outcomes, not steady-state performance measurements. The adapter owner has the
 exact cases. The remaining NES checks and final consolidated acceptance are
 pending.
 
+The adapter owner reproduced the ARMA outcome using a different native spelling
+and an independent reference. The remaining dogfood bound is attributed to
+**Enzyme first-gradient compilation**, tracked upstream as
+`rxinfer-arma11-d-fd28ab85`. The model, adapter and benchmark Enzyme pins are
+retained for acceptance.
+
 Current-Wren input checks separately build specifications for all 60 supported
 entries present in the available `d9cb0ee` records. All 12 entries whose outcome
 names changed pass four current points on registered Enzyme; the four kidscore
