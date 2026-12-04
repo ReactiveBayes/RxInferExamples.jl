@@ -13,13 +13,13 @@ The current-model checks span two local RxInfer 6.2.9 candidates:
 | Candidate and checked group | Registered Enzyme | Dogfood Enzyme |
 | --- | ---: | ---: |
 | `1f183d20`: initial full-catalogue groups | 92 / 103 benchmark entries | 92 / 103 |
-| `1c588928`: eight NES datasets | 8 / 8 | NES1972 timed out; seven not reached |
+| `1c588928`: eight NES datasets | 8 / 8 | 5 / 8; group limit reached at NES1992 |
 | `1c588928`: two horseshoe datasets | 2 / 2 | 2 / 2 |
-| `1c588928`: ARMA(1,1) | First-gradient timeout | First-gradient timeout |
+| `1c588928`: ARMA(1,1) | 1 / 1 | First-gradient timeout at 900 seconds |
 
-Across these recorded candidates, **102 / 103 benchmark entries have four-point
-passes on registered Enzyme and 94 / 103 on dogfood**. The corresponding
-100-entry public subset is **99 / 100 and 91 / 100**: the three excluded
+Across these recorded candidates, **103 / 103 benchmark entries have four-point
+passes on registered Enzyme and 99 / 103 on dogfood**. The corresponding
+100-entry public subset is **100 / 100 and 96 / 100**: the three excluded
 mixture/simplex entries passed the initial candidate. These cumulative counts
 are not a complete acceptance run on one final backend revision.
 
@@ -31,12 +31,14 @@ error in passing entries is 7.41e-14 registered / 1.24e-13 dogfood, below 1e-8;
 the largest relative spread of the fixed density offset is 3.63e-14, below
 1e-10. Reports retain the exact input and source hashes.
 
-On `1c588928`, NES1972 reaches its density on dogfood but the first gradient
-exceeds the 300-second group limit. ARMA now reaches its first density on both
-builds, but its first gradients exceed the 180-second process limits. The host
-was heavily loaded; these are bounded completion outcomes, not steady-state
-performance measurements. The adapter owner has the exact cases. Final
-consolidated acceptance remains pending.
+On `1c588928`, a longer check passes the five dogfood NES datasets from 1972
+through 1988. Their first gradients finish after 305–388 seconds elapsed per
+model. The 1800-second group limit then expires at NES1992; the last two years
+are unattempted. ARMA passes on registered Enzyme but its dogfood first gradient
+exceeds 900 seconds. The host was heavily loaded; these are bounded completion
+outcomes, not steady-state performance measurements. The adapter owner has the
+exact cases. The remaining NES checks and final consolidated acceptance are
+pending.
 
 Current-Wren input checks separately build specifications for all 60 supported
 entries present in the available `d9cb0ee` records. All 12 entries whose outcome
