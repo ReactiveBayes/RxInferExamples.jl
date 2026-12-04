@@ -8,20 +8,22 @@ The current source is `ccb2d7f5cb3ca48f9275ee1724df1e7dfc77f557`. Its adapters
 use current Wren outcome names (`partyid7` and `kid_score`); this name correction
 does not change the statistical model bodies.
 
-The current-model checks span two local RxInfer 6.2.9 candidates:
+All model groups have now been checked on the same local RxInfer 6.2.9 revision,
+`1c5889289f5ee2a50103d5790871363300c79554`:
 
 | Candidate and checked group | Registered Enzyme | Dogfood Enzyme |
 | --- | ---: | ---: |
-| `1f183d20`: initial full-catalogue groups | 92 / 103 benchmark entries | 92 / 103 |
+| `1c588928`: other catalogue entries | 92 / 92 | 92 / 92 |
 | `1c588928`: eight NES datasets | 8 / 8 | 8 / 8 |
 | `1c588928`: two horseshoe datasets | 2 / 2 | 2 / 2 |
 | `1c588928`: ARMA(1,1) | 1 / 1 | First-gradient timeout at 900 seconds |
 
-Across these recorded candidates, **103 / 103 benchmark entries have four-point
+On this revision, **103 / 103 benchmark entries have four-point
 passes on registered Enzyme and 102 / 103 on dogfood**. The corresponding
 100-entry public subset is **100 / 100 and 99 / 100**: the three excluded
-mixture/simplex entries passed the initial candidate. These cumulative counts
-are not a complete acceptance run on one final backend revision.
+mixture/simplex entries pass both builds. Dogfood ARMA remains unaccepted because
+its first gradient exceeds the bound described below. The consolidated reports
+verify identical source, input, verifier and runtime metadata across the groups.
 
 All checks use default evaluation, ordinary first-order ReverseWithPrimal,
 Julia 1.13.1 and one BLAS thread. Registered Enzyme is 0.13.221; dogfood
@@ -36,8 +38,7 @@ first-gradient compilation. The first five take 305–388 seconds elapsed per
 model; a follow-up completes the remaining three and all eight current-input
 datasets. ARMA passes on registered Enzyme but its dogfood first gradient exceeds
 900 seconds. The host was heavily loaded; these are bounded completion outcomes,
-not steady-state performance measurements. Final consolidated acceptance on one
-backend revision remains pending.
+not steady-state performance measurements.
 
 The adapter owner reproduced the ARMA outcome using a different native spelling
 and an independent reference. The remaining dogfood bound is attributed to
@@ -59,11 +60,11 @@ Graph construction alone is not evidence of full density/gradient agreement.
 The checks above use a local adapter candidate that is not yet a published
 setup pin. `setup.jl` still names the previous public 6.2.6 baseline; it cannot
 evaluate this entire catalogue. Pass a reviewed local RxInfer checkout to
-`setup.jl` to test that candidate. The representative exported-example checks passed on the earlier `1f183d20` candidate with both
-Enzyme builds: 330 representative assertions and 995 binomial assertions per
-build. These checks cover source49da50a; the subsequent outcome-name adapter
-correction affects other entries, whose separate current-input checks are
-described above. Publication remains pending.
+`setup.jl` to test that candidate. The exact exported-example tests pass on
+`1c588928` with both Enzyme builds: 330 representative assertions and 995 binomial
+assertions per build. These checks cover the current `ccb2d7f` model source;
+the renamed-input checks are also complete as described above. Publication
+remains pending.
 
 `provenance.json` identifies the exported model-source revision and hashes.
 The export uses upstream-pinned Runic 1.10.0 formatting. Historical scalar or
