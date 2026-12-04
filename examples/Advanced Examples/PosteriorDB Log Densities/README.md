@@ -6,13 +6,17 @@ schools, binomial regression, and ARMA. The separate `catalogue/` library contai
 
 This contribution needs the optional log-density backend in
 [RxInfer PR #713](https://github.com/ReactiveBayes/RxInfer.jl/pull/713), including
-native `BinomialLogit`. The tested candidate is
-`03c8bfe675082752835305a6937aabafbabe04ef` (version 6.2.6), which is not yet
-published. A registered RxInfer installation alone is not sufficient. Once a
-reviewed checkout is available locally, prepare a separate environment:
+native `BinomialLogit`. The tested backend is commit
+[`dc0b215`](https://github.com/nsiccha/RxInfer.jl/commit/dc0b215389d40fd9b40185c38fac6a0ff20db32a)
+(version 6.2.6) on the pull request's branch. Its runtime code is the same as
+`03c8bfe`, the commit named in the catalogue. It is not yet in a registered
+release, so a registered RxInfer installation alone is not sufficient. Check out
+that commit and prepare a separate environment:
 
 ```sh
-julia --startup-file=no setup.jl /path/to/reviewed/RxInfer.jl /path/to/example-env
+git clone https://github.com/nsiccha/RxInfer.jl RxInfer.jl
+git -C RxInfer.jl checkout dc0b215389d40fd9b40185c38fac6a0ff20db32a
+julia --startup-file=no setup.jl RxInfer.jl /path/to/example-env
 julia --startup-file=no --project=/path/to/example-env catalogue/runtests.jl
 ```
 
@@ -29,7 +33,7 @@ processes too; passing `+1.13.1` only to the outer command does not do that.
 The notebook has no `include` calls and can also run in Jupyter. Its project uses
 `own_environment = true` because the required RxInfer floor differs from the
 other notebooks' exact shared compat entries. A version floor alone does not
-identify the unpublished backend; use the stated source candidate for review.
+identify the unreleased backend; use the stated commit.
 The repository's default build and CI resolve registered dependencies, so they
 remain dependent on a release containing the backend. The focused build above
 is separate evidence; it does not establish default CI acceptance.
