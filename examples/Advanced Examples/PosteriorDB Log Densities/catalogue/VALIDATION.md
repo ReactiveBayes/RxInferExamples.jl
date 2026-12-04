@@ -66,6 +66,10 @@ assertions per build. These checks cover the current `ccb2d7f` model source;
 the renamed-input checks are also complete as described above. Publication
 remains pending.
 
+A fresh environment created by the local-checkout setup route also resolves,
+precompiles and passes all 1,325 example assertions with registered Enzyme
+0.13.221. Fetching the exact remote pin remains pending backend publication.
+
 `provenance.json` identifies the exported model-source revision and hashes.
 The export uses upstream-pinned Runic 1.10.0 formatting. Historical scalar or
 provisional-spelling reports and the withdrawn collection patch are not counted
