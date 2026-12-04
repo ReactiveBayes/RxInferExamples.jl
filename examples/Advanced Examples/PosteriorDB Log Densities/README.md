@@ -4,17 +4,16 @@ Open `PosteriorDB Log Densities.ipynb` for a self-contained walkthrough of eight
 schools, binomial regression, and ARMA. The separate `catalogue/` library contains
 100 native adapters and a complete 148-entry PosteriorDB inventory.
 
-The catalogue now has one model body per Stan program. Its natural-spelling
-rewrite is still being validated; see [`catalogue/VALIDATION.md`](catalogue/VALIDATION.md)
-for coverage and the adapter changes it requires.
+The catalogue has one native model body per Stan program. See
+[`catalogue/VALIDATION.md`](catalogue/VALIDATION.md) for its four-point checks
+and the remaining upstream dogfood-Enzyme compilation limit for ARMA.
 
-This contribution needs the optional log-density backend in
-[RxInfer PR #713](https://github.com/ReactiveBayes/RxInfer.jl/pull/713). The current
-catalogue uses native vector forms tested on local 6.2.9 adapter candidates;
-see `catalogue/VALIDATION.md` for exact revisions and remaining checks. These
-candidates are not published yet, so the rewritten catalogue is not ready for
-publication. The earlier notebook baseline was public commit `dc0b215` (6.2.6);
-that baseline does not support the entire revised catalogue.
+This contribution uses the optional log-density backend from the RxInfer fork.
+The project requires version 6.2.9 and pins accepted revision
+`1c5889289f5ee2a50103d5790871363300c79554`, prepared for branch
+`ns/devibe-ldp-batched-vector` on `nsiccha/RxInfer.jl`. Publication of that
+dependency is pending. This branch is separate from the earlier backend in
+[RxInfer PR #713](https://github.com/ReactiveBayes/RxInfer.jl/pull/713).
 
 To test the catalogue with a reviewed local adapter checkout, prepare a separate
 environment:
@@ -22,6 +21,13 @@ environment:
 ```sh
 julia --startup-file=no setup.jl /path/to/reviewed/RxInfer.jl /path/to/example-env
 julia --startup-file=no --project=/path/to/example-env catalogue/runtests.jl
+```
+
+After the backend is public, omit the checkout argument to resolve the exact
+remote pin into a new environment:
+
+```sh
+julia --startup-file=no setup.jl /path/to/example-env
 ```
 
 From the repository root, render only this notebook with the existing builder:
@@ -37,10 +43,9 @@ processes too; passing `+1.13.1` only to the outer command does not do that.
 The notebook has no `include` calls and can also run in Jupyter. Its project uses
 `own_environment = true` because the required RxInfer floor differs from the
 other notebooks' exact shared compat entries. A version floor alone does not
-identify the unreleased backend; use the reviewed checkout documented in the validation record.
-The repository's default build and CI resolve registered dependencies, so they
-remain dependent on a release containing the backend. The focused build above
-is separate evidence; it does not establish default CI acceptance.
+identify this backend; the setup recipe and project source declaration also
+name its exact revision. The focused build above is separate evidence; default
+repository CI acceptance has not been established by these catalogue checks.
 
 The checks cover the six representative models in `catalogue/inputs.jl` and all
 five binomial models, with independent values, gradients, changed graph sizes,

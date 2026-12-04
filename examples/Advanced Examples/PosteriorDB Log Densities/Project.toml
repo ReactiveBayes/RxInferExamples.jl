@@ -9,9 +9,12 @@ RxInfer = "86711068-29c9-4ff7-b620-ae75d7495b3d"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 TransformVariables = "84d833dd-6860-57f9-a1a7-6da5db126cff"
 
+[sources]
+RxInfer = {rev = "1c5889289f5ee2a50103d5790871363300c79554", url = "https://github.com/nsiccha/RxInfer.jl"}
+
 [compat]
 Enzyme = "0.13"
 LogDensityProblems = "2"
-RxInfer = "6.2.6"
+RxInfer = "6.2.9"
 TransformVariables = "0.8.28"
 julia = "1.10"

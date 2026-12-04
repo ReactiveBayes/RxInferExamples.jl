@@ -57,10 +57,10 @@ The latter preserve the original priors while avoiding nested constructors that
 RxInfer would interpret as graph nodes. No core or GraphPPL patch is required.
 Graph construction alone is not evidence of full density/gradient agreement.
 
-The checks above use a local adapter candidate that is not yet a published
-setup pin. `setup.jl` still names the previous public 6.2.6 baseline; it cannot
-evaluate this entire catalogue. Pass a reviewed local RxInfer checkout to
-`setup.jl` to test that candidate. The exact exported-example tests pass on
+The checks above use the accepted adapter revision, whose publication is still
+pending. The project requires RxInfer 6.2.9 and pins `1c588928` in its setup
+recipe and source declaration. Pass the reviewed local RxInfer checkout to
+`setup.jl` until that exact remote revision is public. The exact exported-example tests pass on
 `1c588928` with both Enzyme builds: 330 representative assertions and 995 binomial
 assertions per build. These checks cover the current `ccb2d7f` model source;
 the renamed-input checks are also complete as described above. Publication
