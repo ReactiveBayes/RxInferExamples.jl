@@ -10,24 +10,23 @@ and the remaining upstream dogfood-Enzyme compilation limit for ARMA.
 
 This contribution uses the optional log-density backend from the RxInfer fork.
 The project requires version 6.2.9 and pins accepted revision
-`1c5889289f5ee2a50103d5790871363300c79554`, prepared for branch
-`ns/devibe-ldp-batched-vector` on `nsiccha/RxInfer.jl`. Publication of that
-dependency is pending. This branch is separate from the earlier backend in
+`1c5889289f5ee2a50103d5790871363300c79554`, published on
+[`ns/devibe-ldp-batched-vector`](https://github.com/nsiccha/RxInfer.jl/tree/ns/devibe-ldp-batched-vector).
+This branch is separate from the earlier backend in
 [RxInfer PR #713](https://github.com/ReactiveBayes/RxInfer.jl/pull/713).
 
-To test the catalogue with a reviewed local adapter checkout, prepare a separate
-environment:
-
-```sh
-julia --startup-file=no setup.jl /path/to/reviewed/RxInfer.jl /path/to/example-env
-julia --startup-file=no --project=/path/to/example-env catalogue/runtests.jl
-```
-
-After the backend is public, omit the checkout argument to resolve the exact
-remote pin into a new environment:
+Prepare a new environment from the exact public pin and run the catalogue checks:
 
 ```sh
 julia --startup-file=no setup.jl /path/to/example-env
+julia --startup-file=no --project=/path/to/example-env catalogue/runtests.jl
+```
+
+To review a different local adapter checkout, supply it before the new
+environment path:
+
+```sh
+julia --startup-file=no setup.jl /path/to/reviewed/RxInfer.jl /path/to/example-env
 ```
 
 From the repository root, render only this notebook with the existing builder:

@@ -8,7 +8,7 @@ The current source is `ccb2d7f5cb3ca48f9275ee1724df1e7dfc77f557`. Its adapters
 use current Wren outcome names (`partyid7` and `kid_score`); this name correction
 does not change the statistical model bodies.
 
-All model groups have now been checked on the same local RxInfer 6.2.9 revision,
+All model groups have now been checked on the same RxInfer 6.2.9 revision,
 `1c5889289f5ee2a50103d5790871363300c79554`:
 
 | Candidate and checked group | Registered Enzyme | Dogfood Enzyme |
@@ -57,18 +57,18 @@ The latter preserve the original priors while avoiding nested constructors that
 RxInfer would interpret as graph nodes. No core or GraphPPL patch is required.
 Graph construction alone is not evidence of full density/gradient agreement.
 
-The checks above use the accepted adapter revision, whose publication is still
-pending. The project requires RxInfer 6.2.9 and pins `1c588928` in its setup
-recipe and source declaration. Pass the reviewed local RxInfer checkout to
-`setup.jl` until that exact remote revision is public. The exact exported-example tests pass on
+The checks above use the accepted and published adapter revision. The project
+requires RxInfer 6.2.9 and pins `1c588928` in its setup recipe and source
+declaration. The exact exported-example tests pass on
 `1c588928` with both Enzyme builds: 330 representative assertions and 995 binomial
 assertions per build. These checks cover the current `ccb2d7f` model source;
-the renamed-input checks are also complete as described above. Publication
-remains pending.
+the renamed-input checks are also complete as described above.
 
 A fresh environment created by the local-checkout setup route also resolves,
 precompiles and passes all 1,325 example assertions with registered Enzyme
-0.13.221. Fetching the exact remote pin remains pending backend publication.
+0.13.221. A second fresh environment uses the default remote setup route, fetches
+the exact public GitHub revision (without a local checkout), and also passes all
+1,325 assertions. Its resolved manifest records the full revision and remote URL.
 
 `provenance.json` identifies the exported model-source revision and hashes.
 The export uses upstream-pinned Runic 1.10.0 formatting. Historical scalar or
