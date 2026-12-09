@@ -61,7 +61,7 @@ An example is a tutorial: it teaches a reader how to solve a real problem with R
 - One idea per code cell. Put a short sentence before the cell (why we run it) and a short note after it (what we learned).
 - Put long helper code in a [collapsible block](@ref "Hidden/Collapsible Code Blocks"), with one sentence saying what it does.
 - Every plot gets a sentence saying what to look at.
-- Fix random seeds, so that every run gives the same data and results.
+- Fix random seeds, so that every run gives the same data and results. Prefer `rng = StableRNG(42)` from [StableRNGs.jl](https://github.com/JuliaRandom/StableRNGs.jl), passed to every random draw: unlike Julia's default generator, it gives the same numbers on every Julia version.
 - Use variable names that match the math in the text: if the equations say θ, the code says `θ`.
 
 ## Mathematical Content
