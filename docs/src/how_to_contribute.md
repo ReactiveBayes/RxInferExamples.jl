@@ -27,13 +27,42 @@ If your example cannot be statically generated, put it inside the `interactive` 
    - The `[compat]` section of a notebook's `Project.toml` is respected as Pkg reads it: `RxInfer = "6.2"` allows any version from 6.2.0 below 7.0, and the build takes the latest versions the entries allow. Notebooks that build in the shared environment must give a package the same entry, and a conflict fails the build. Add an entry only for a version the notebook needs
 
 3. **Content Structure**
-   The notebook should have a clear introduction and problem description, model specification with explanations, inference procedure details, results analysis and visualization, and comprehensive comments for readability. It is perfectly fine to use LLMs to come up with a nice narrative and/or story for your example. Please, do **NOT** submit examples with just code. Always add some narrative, which explains _why_ the example is doing what it is doing. If you notice an (old) example without explanations or narrative, please open an issue or (even better!) contribute by opening a PR! The examples in the `examples/Experimental Examples` folder might be less explanatory, but do not specifically put your example in this folder just to avoid writing the explanations!
+   After the title, the notebook has these sections, in this order, as `##` headings:
+
+   1. **Problem**: what we solve and why it matters, in plain words. Show the data or the setting early.
+   2. **Approach**: how this problem is usually solved, the common methods and their difficulties. If relevant, explain what is hard for message passing.
+   3. **Model and inference in RxInfer**: build the model step by step, then run inference.
+   4. **Results**: what the outputs and plots show. Report numbers honestly, without overselling.
+   5. **Limitations and alternatives**: what does not work well (scale, speed, approximations), what could be improved, and when another method or tool is a better fit.
+   6. **References**: the papers, books and documentation the example builds on.
+
+   In a short example a section can be a single paragraph, but keep it. To start from a template, copy the [`docs/example_template`](https://github.com/ReactiveBayes/RxInferExamples.jl/tree/main/docs/example_template) folder into a category folder, then rename the folder and the notebook.
+
+   Please, do **NOT** submit examples with just code. Always add some narrative, which explains _why_ the example is doing what it is doing. It is perfectly fine to use LLMs to come up with a nice narrative and/or story for your example, as long as you review the text (see [Writing style](@ref)). If you notice an (old) example without explanations or narrative, please open an issue or (even better!) contribute by opening a PR! The examples in the `examples/Experimental Examples` folder might be less explanatory, but do not specifically put your example in this folder just to avoid writing the explanations!
 
 4. **Self-Contained Code**
    - Examples must be fully self-contained without using `include()` statements. The `include()` statements cannot be injected in the [HTML version](https://examples.rxinfer.com) of the examples.
    - All code should be directly in the notebook cells
    - Do not reference external Julia files
    - Users should be able to reproduce examples by simply copying and pasting from the documentation
+
+## Writing style
+
+An example is a tutorial: it teaches a reader how to solve a real problem with RxInfer. It is not an API reference, so link to the [RxInfer documentation](https://docs.rxinfer.com/stable/) for API details instead of repeating them.
+
+- Use plain, simple English and short sentences. Avoid a marketing tone.
+- Explain every technical term on first use, in one sentence, or link to an explanation (the RxInfer documentation, a paper). Cut terms the reader does not need.
+- Prefer full words to abbreviations.
+- Do not describe a feature by what it does _not_ need ("no hand-written rules"), unless you first explain why that usually matters.
+- If an LLM drafted the text, review and edit it yourself. Remove changelog phrases ("now uses", "fixed"), chat leftovers ("Sure! Here is..."), and claims the notebook itself does not back up.
+
+## Code and narrative
+
+- One idea per code cell. Put a short sentence before the cell (why we run it) and a short note after it (what we learned).
+- Put long helper code in a [collapsible block](@ref "Hidden/Collapsible Code Blocks"), with one sentence saying what it does.
+- Every plot gets a sentence saying what to look at.
+- Fix random seeds, so that every run gives the same data and results.
+- Use variable names that match the math in the text: if the equations say θ, the code says `θ`.
 
 ## Mathematical Content
 
@@ -138,11 +167,17 @@ Create a `meta.jl` file in your example's directory with:
 return (
     title = "Your Example Title",
     description = """
-    A clear description of what the example demonstrates.
+    Two to three plain sentences: the problem, the method and the result.
     """,
     tags = ["category", "relevant", "tags", "here"]
 )
 ```
+
+The `description` appears in the list of examples and in search results. Write it for a reader who is deciding whether to open the example:
+
+- 2 to 3 plain sentences: the problem, the method and the result.
+- No internal node names, implementation tricks, or lists of features.
+- No accuracy numbers or superlatives.
 
 ### Optional fields
 
@@ -182,7 +217,24 @@ return (
 )
 ```
 
+## Review checklist
+
+Go through this list before you open a pull request; reviewers use it too. You can copy it into the pull request description, where GitHub shows the boxes as checkboxes.
+
+- [ ] Opens with the problem, not implementation details
+- [ ] Explains general approaches before the RxInfer solution
+- [ ] Every technical term is explained or linked on first use
+- [ ] `meta.jl` description is 2 to 3 plain sentences
+- [ ] Each code cell has prose before it; each plot is explained
+- [ ] Helper code is collapsed with a short explanation
+- [ ] Has a "Limitations and alternatives" section
+- [ ] LLM-drafted text reviewed; no chat or draft leftovers
+- [ ] Runs top to bottom with fixed seeds, and the steps in [Testing Your Example](@ref) pass
+- [ ] References included
+
 ## Testing Your Example
+
+The build checks that your notebook runs, not that it reads well: go through the [Review checklist](@ref) as well.
 
 !!! note
     Note that building the examples locally requires `Weave.jl` package to be installed globally in your Julia environment. Use `julia -e 'using Pkg; Pkg.add("Weave")'` to install it.
@@ -196,7 +248,7 @@ return (
    make examples
 
    # Test specific example
-   make example FILTER=YourNotebookName
+   make examples FILTER=YourNotebookName
 
    # Render the documentation
    make docs
@@ -233,6 +285,15 @@ return (
     - Following equation formatting rules
     - Using proper cell types
     - Including all necessary resources
+
+## Good examples to learn from
+
+Tutorials and writing guides from other projects that show the style we aim for:
+
+- [Model building and expansion for golf putting](https://mc-stan.org/learn-stan/case-studies/golf.html) by Andrew Gelman, a Stan case study that improves a simple model step by step as new data shows where it fails.
+- [Robust Statistical Workflow with RStan](https://betanalpha.github.io/assets/case_studies/rstan_workflow.html) by Michael Betancourt, on checking a fit before trusting its results.
+- The [PyMC Jupyter style guide](https://www.pymc.io/projects/docs/en/latest/contributing/jupyter_style.html): rules for example notebooks, many of which apply here too.
+- [The difference between a tutorial and how-to guide](https://diataxis.fr/tutorials-how-to/) from Diátaxis, on why an example should teach rather than only list steps.
 
 ## Getting Help
 
