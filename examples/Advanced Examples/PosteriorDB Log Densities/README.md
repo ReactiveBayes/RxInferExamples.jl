@@ -1,0 +1,53 @@
+# PosteriorDB log-density examples
+
+Open `PosteriorDB Log Densities.ipynb` for a self-contained walkthrough of eight
+schools, binomial regression, and ARMA. The separate `catalogue/` library contains
+100 native adapters and a complete 148-entry PosteriorDB inventory.
+
+The catalogue has one native model body per Stan program. See
+[`catalogue/VALIDATION.md`](catalogue/VALIDATION.md) for its four-point checks
+and the remaining upstream dogfood-Enzyme compilation limit for ARMA.
+
+This contribution uses the optional log-density backend from the RxInfer fork.
+The project requires version 6.2.9 and pins accepted revision
+`1c5889289f5ee2a50103d5790871363300c79554`, published on
+[`ns/devibe-ldp-batched-vector`](https://github.com/nsiccha/RxInfer.jl/tree/ns/devibe-ldp-batched-vector).
+This branch is separate from the earlier backend in
+[RxInfer PR #713](https://github.com/ReactiveBayes/RxInfer.jl/pull/713).
+
+Prepare a new environment from the exact public pin and run the catalogue checks:
+
+```sh
+julia --startup-file=no setup.jl /path/to/example-env
+julia --startup-file=no --project=/path/to/example-env catalogue/runtests.jl
+```
+
+To review a different local adapter checkout, supply it before the new
+environment path:
+
+```sh
+julia --startup-file=no setup.jl /path/to/reviewed/RxInfer.jl /path/to/example-env
+```
+
+From the repository root, render only this notebook with the existing builder:
+
+```sh
+julia --project=examples examples/make.jl --workers=1 --environment=/path/to/example-env PosteriorDB
+```
+
+Use the same Julia version for setup, checks, and rendering. With Juliaup,
+`JULIAUP_CHANNEL=1.13.1` selects the tested runtime for the renderer's child
+processes too; passing `+1.13.1` only to the outer command does not do that.
+
+The notebook has no `include` calls and can also run in Jupyter. Its project uses
+`own_environment = true` because the required RxInfer floor differs from the
+other notebooks' exact shared compat entries. A version floor alone does not
+identify this backend; the setup recipe and project source declaration also
+name its exact revision. The focused build above is separate evidence; default
+repository CI acceptance has not been established by these catalogue checks.
+
+The checks cover the six representative models in `catalogue/inputs.jl` and all
+five binomial models, with independent values, gradients, changed graph sizes,
+and the three small canonical binomial datasets. They do not rerun every
+catalogue entry or measure performance. Mixture and simplex additions need later
+backend features and are outside this contribution.
