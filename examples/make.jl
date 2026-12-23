@@ -383,6 +383,13 @@ end
         execute_in_julia_subprocess(envdir, quote
             using Serialization
             using Weave
+            import RxInfer
+            # The picture of a model is interactive on the page: Weave alone would save it as an image
+            function Base.display(report::Weave.Report, view::RxInfer.GraphPPL.ModelView)
+                html = repr(MIME"text/html"(), view)
+                report.rich_output *= string("\n```@raw html\n", html, "\n```\n")
+                return nothing
+            end
             $wide_output && Weave.set_chunk_defaults!(:wrap => false)
             weave($build_input_path;
                 out_path=$output_path,
