@@ -155,7 +155,7 @@ You can hide complex or supplementary code blocks behind collapsible sections to
 
 ## Visualization and figures
 
-- Show the structure of each model with a cell that ends in `result.model.structure`, where `result` comes from `infer`. If the inference is inside a function, use `visualize(my_model() | (y = data,))`, which does not run it. For a model with `@autoupdates`, use `visualize(result)` or `visualize(my_model() | (y = 1.0,), autoupdates)`: the picture then has an arrow for each update. The site shows the picture as an interactive one.
+- Show the structure of each model with a cell that ends in `result.model.structure`, where `result` comes from `infer`. If the inference is inside a function, use `visualize_model(my_model() | (y = data,))`, which does not run it. For a model with `@autoupdates`, use `visualize_model(result)` or `visualize_model(my_model() | (y = 1.0,), autoupdates)`: the picture then has an arrow for each update. The site shows the picture as an interactive one.
 - All plots rendered with `Plots.jl` should display automatically
 - Asset figures can be saved in the same directory as the notebook and referenced with `![](figure-name.png)`
 - Special figures (e.g., GIFs) should be saved to `generated-in-the-notebook.gif` in the same directory as the notebook
