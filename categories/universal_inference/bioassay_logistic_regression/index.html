@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Bioassay Logistic Regression · RxInfer.jl Examples</title><meta name="title" content="Bioassay Logistic Regression · RxInfer.jl Examples"/><meta property="og:title" content="Bioassay Logistic Regression · RxInfer.jl Examples"/><meta property="twitter:title" content="Bioassay Logistic Regression · RxInfer.jl Examples"/><meta name="description" content="Bioassay Logistic Regression with RxInfer.jl\nThe bioassay logistic regression from Bayesian Data Analysis, fitted without hand-written rules. With fallback = LocalLaplace() the posterior is a Laplace approximation, checked against the exact posterior and evidence on a grid. With fallback = NaturalGradientPropagation() it is the variational Gaussian found by natural-gradient message passing. The example also writes the model with deterministic nodes and fits a Poisson regression with the same keyword.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="og:description" content="Bioassay Logistic Regression with RxInfer.jl\nThe bioassay logistic regression from Bayesian Data Analysis, fitted without hand-written rules. With fallback = LocalLaplace() the posterior is a Laplace approximation, checked against the exact posterior and evidence on a grid. With fallback = NaturalGradientPropagation() it is the variational Gaussian found by natural-gradient message passing. The example also writes the model with deterministic nodes and fits a Poisson regression with the same keyword.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="twitter:description" content="Bioassay Logistic Regression with RxInfer.jl\nThe bioassay logistic regression from Bayesian Data Analysis, fitted without hand-written rules. With fallback = LocalLaplace() the posterior is a Laplace approximation, checked against the exact posterior and evidence on a grid. With fallback = NaturalGradientPropagation() it is the variational Gaussian found by natural-gradient message passing. The example also writes the model with deterministic nodes and fits a Poisson regression with the same keyword.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="og:url" content="https://examples.rxinfer.com/categories/universal_inference/bioassay_logistic_regression/"/><meta property="twitter:url" content="https://examples.rxinfer.com/categories/universal_inference/bioassay_logistic_regression/"/><link rel="canonical" href="https://examples.rxinfer.com/categories/universal_inference/bioassay_logistic_regression/"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-GMFX620VEP"></script><script>  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GMFX620VEP', {'page_path': location.pathname + location.search + location.hash});
+</script><script data-outdated-warner src="../../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../../assets/documenter.js"></script><script src="../../../search_index.js"></script><script src="../../../siteinfo.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../../assets/themeswap.js"></script><link href="../../../assets/theme.css" rel="stylesheet" type="text/css"/><link href="../../../assets/header.css" rel="stylesheet" type="text/css"/><script src="../../../assets/header.js"></script><script src="../../../assets/chat.js"></script><link href="../../../assets/favicon.ico" rel="icon" type="image/x-icon"/>
+    <meta property="og:title" content="Bioassay Logistic Regression - RxInfer Examples">
+    <meta name="description" content="The bioassay logistic regression from Bayesian Data Analysis, fitted without hand-written rules. With fallback = LocalLaplace() the posterior is a Laplace approximation, checked against the exact posterior and evidence on a grid. With fallback = NaturalGradientPropagation() it is the variational Gaussian found by natural-gradient message passing. The example also writes the model with deterministic nodes and fits a Poisson regression with the same keyword.
+">
+    <meta property="og:description" content="The bioassay logistic regression from Bayesian Data Analysis, fitted without hand-written rules. With fallback = LocalLaplace() the posterior is a Laplace approximation, checked against the exact posterior and evidence on a grid. With fallback = NaturalGradientPropagation() it is the variational Gaussian found by natural-gradient message passing. The example also writes the model with deterministic nodes and fits a Poisson regression with the same keyword.
+">
+    <meta name="keywords" content="rxinfer, julia, bayesian inference, examples, probabilistic programming, message passing, probabilistic numerics, variational inference, belief propagation, universal inference, laplace approximation, natural gradient, non-conjugate, logistic regression, poisson regression, rule fallback, deterministic nodes, free energy">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://examples.rxinfer.com/sitemap.xml">
+    </head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../../"><img class="docs-light-only" src="../../../assets/logo.svg" alt="RxInfer.jl Examples logo"/><img class="docs-dark-only" src="../../../assets/logo-dark.svg" alt="RxInfer.jl Examples logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../../../">RxInfer.jl Examples</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../../">Home</a></li><li><a class="tocitem" href="../../../how_to_contribute/">How to contribute</a></li><li><a class="tocitem" href="../../../autogenerated/list_of_examples/">List of Examples</a></li><li><span class="tocitem">Basic Examples</span><ul><li><a class="tocitem" href="../../basic_examples/bayesian_binomial_regression/">Bayesian Binomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_linear_regression/">Bayesian Linear Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_multinomial_regression/">Bayesian Multinomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_networks/">Bayesian Networks</a></li><li><a class="tocitem" href="../../basic_examples/coin_toss_model/">Coin Toss Model</a></li><li><a class="tocitem" href="../../basic_examples/contextual_bandits/">Contextual Bandits</a></li><li><a class="tocitem" href="../../basic_examples/feature_functions_in_bayesian_regression/">Feature Functions In Bayesian Regression</a></li><li><a class="tocitem" href="../../basic_examples/forgetting_factors_for_online_inference/">Forgetting Factors For Online Inference</a></li><li><a class="tocitem" href="../../basic_examples/hidden_markov_model/">Hidden Markov Model</a></li><li><a class="tocitem" href="../../basic_examples/incomplete_data/">Incomplete Data</a></li><li><a class="tocitem" href="../../basic_examples/kalman_filtering_and_smoothing/">Kalman Filtering And Smoothing</a></li><li><a class="tocitem" href="../../basic_examples/pomdp_control/">Pomdp Control</a></li><li><a class="tocitem" href="../../basic_examples/predicting_bike_rental_demand/">Predicting Bike Rental Demand</a></li><li><a class="tocitem" href="../../basic_examples/sentiment_clustering_with_a_custom_text_node/">Sentiment Clustering With A Custom Text Node</a></li><li><a class="tocitem" href="../../basic_examples/t-maze_active_inference/">T-Maze Active Inference</a></li></ul></li><li><span class="tocitem">Advanced Examples</span><ul><li><a class="tocitem" href="../../advanced_examples/active_inference_mountain_car/">Active Inference Mountain Car</a></li><li><a class="tocitem" href="../../advanced_examples/assessing_people_skills/">Assessing People Skills</a></li><li><a class="tocitem" href="../../advanced_examples/autoregressive_active_inference/">Autoregressive Active Inference</a></li><li><a class="tocitem" href="../../advanced_examples/bayesian_structured_time_series/">Bayesian Structured Time Series</a></li><li><a class="tocitem" href="../../advanced_examples/chance_constraints/">Chance Constraints</a></li><li><a class="tocitem" href="../../advanced_examples/conjugate-computational_variational_message_passing/">Conjugate-Computational Variational Message Passing</a></li><li><a class="tocitem" href="../../advanced_examples/drone_dynamics/">Drone Dynamics</a></li><li><a class="tocitem" href="../../advanced_examples/efe_minimization_via_message_passing/">Efe Minimization Via Message Passing</a></li><li><a class="tocitem" href="../../advanced_examples/gp_regression_by_ssm/">Gp Regression By Ssm</a></li><li><a class="tocitem" href="../../advanced_examples/infinite_data_stream/">Infinite Data Stream</a></li><li><a class="tocitem" href="../../advanced_examples/integrating_neural_networks_with_flux.jl_and_lux.jl/">Integrating Neural Networks With Flux.Jl And Lux.Jl</a></li><li><a class="tocitem" href="../../advanced_examples/learning_dynamics_with_vaes/">Learning Dynamics With Vaes</a></li><li><a class="tocitem" href="../../advanced_examples/multi-agent_trajectory_planning/">Multi-Agent Trajectory Planning</a></li><li><a class="tocitem" href="../../advanced_examples/nonlinear_sensor_fusion/">Nonlinear Sensor Fusion</a></li><li><a class="tocitem" href="../../advanced_examples/parameter_optimisation_with_optim.jl/">Parameter Optimisation With Optim.Jl</a></li><li><a class="tocitem" href="../../advanced_examples/robotic_arm/">Robotic Arm</a></li><li><a class="tocitem" href="../../advanced_examples/solving_linear_systems_with_message_passing/">Solving Linear Systems With Message Passing</a></li></ul></li><li><span class="tocitem">Making Inference Faster</span><ul><li><a class="tocitem" href="../../making_inference_faster/caching_matrix_factorizations/">Caching Matrix Factorizations</a></li><li><a class="tocitem" href="../../making_inference_faster/compiling_rxinfer_with_reactant/">Compiling Rxinfer With Reactant</a></li><li><a class="tocitem" href="../../making_inference_faster/global_variables_in_custom_rules/">Global Variables In Custom Rules</a></li></ul></li><li><span class="tocitem">Problem Specific</span><ul><li><a class="tocitem" href="../../problem_specific/autoregressive_models/">Autoregressive Models</a></li><li><a class="tocitem" href="../../problem_specific/gamma_mixture/">Gamma Mixture</a></li><li><a class="tocitem" href="../../problem_specific/gaussian_mixture/">Gaussian Mixture</a></li><li><a class="tocitem" href="../../problem_specific/hierarchical_gaussian_filter/">Hierarchical Gaussian Filter</a></li><li><a class="tocitem" href="../../problem_specific/invertible_neural_network_tutorial/">Invertible Neural Network Tutorial</a></li><li><a class="tocitem" href="../../problem_specific/ising_model/">Ising Model</a></li><li><a class="tocitem" href="../../problem_specific/litter_model/">Litter Model</a></li><li><a class="tocitem" href="../../problem_specific/ode_parameter_estimation/">Ode Parameter Estimation</a></li><li><a class="tocitem" href="../../problem_specific/probit_model/">Probit Model</a></li><li><a class="tocitem" href="../../problem_specific/rts_vs_bifm_smoothing/">Rts Vs Bifm Smoothing</a></li><li><a class="tocitem" href="../../problem_specific/simple_nonlinear_node/">Simple Nonlinear Node</a></li><li><a class="tocitem" href="../../problem_specific/structural_dynamics_with_augmented_kalman_filter/">Structural Dynamics With Augmented Kalman Filter</a></li><li><a class="tocitem" href="../../problem_specific/universal_mixtures/">Universal Mixtures</a></li></ul></li><li><span class="tocitem">Universal Inference</span><ul><li><a class="tocitem" href="../bayesian_neural_network/">Bayesian Neural Network</a></li><li class="is-active"><a class="tocitem" href>Bioassay Logistic Regression</a><ul class="internal"><li><a class="tocitem" href="#The-bioassay-experiment"><span>The bioassay experiment</span></a></li><li><a class="tocitem" href="#What-was-approximated"><span>What was approximated</span></a></li><li><a class="tocitem" href="#Exact-posterior-on-a-grid"><span>Exact posterior on a grid</span></a></li><li><a class="tocitem" href="#The-evidence-and-the-free-energy"><span>The evidence and the free energy</span></a></li><li><a class="tocitem" href="#Natural-gradient-propagation"><span>Natural-gradient propagation</span></a></li><li><a class="tocitem" href="#A-derived-quantity:-the-LD50"><span>A derived quantity: the LD50</span></a></li><li><a class="tocitem" href="#Another-model:-Poisson-regression"><span>Another model: Poisson regression</span></a></li><li><a class="tocitem" href="#The-model-with-deterministic-nodes"><span>The model with deterministic nodes</span></a></li><li><a class="tocitem" href="#Summary"><span>Summary</span></a></li></ul></li><li><a class="tocitem" href="../constrained_variables/">Constrained Variables</a></li><li><a class="tocitem" href="../gaussian_mixture_without_conjugacy/">Gaussian Mixture Without Conjugacy</a></li><li><a class="tocitem" href="../hierarchical_model/">Hierarchical Model</a></li><li><a class="tocitem" href="../inference_report/">Inference Report</a></li><li><a class="tocitem" href="../pendulum_filter_and_smoother/">Pendulum Filter And Smoother</a></li><li><a class="tocitem" href="../poisson_count_series/">Poisson Count Series</a></li><li><a class="tocitem" href="../poisson_regression_of_doctor_visits/">Poisson Regression Of Doctor Visits</a></li><li><a class="tocitem" href="../precision_without_mean_field/">Precision Without Mean Field</a></li><li><a class="tocitem" href="../stochastic_volatility/">Stochastic Volatility</a></li><li><a class="tocitem" href="../tracking_with_a_squared-distance_sensor/">Tracking With A Squared-Distance Sensor</a></li></ul></li><li><span class="tocitem">Experimental Examples</span><ul><li><a class="tocitem" href="../../experimental_examples/bayesian_trust_learning/">Bayesian Trust Learning</a></li><li><a class="tocitem" href="../../experimental_examples/latent_vector_autoregressive_model/">Latent Vector Autoregressive Model</a></li><li><a class="tocitem" href="../../experimental_examples/recurrent_switching_linear_dynamical_system/">Recurrent Switching Linear Dynamical System</a></li></ul></li><li><a class="tocitem" href="../../../how_build_works/">How we build the examples</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Universal Inference</a></li><li class="is-active"><a href>Bioassay Logistic Regression</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Bioassay Logistic Regression</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><div class="admonition is-info" id="Contributing-ed99edef2eb71018"><header class="admonition-header">Contributing<a class="admonition-anchor" href="#Contributing-ed99edef2eb71018" title="Permalink"></a></header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><h1 id="Bioassay-Logistic-Regression"><a class="docs-heading-anchor" href="#Bioassay-Logistic-Regression">Bioassay Logistic Regression</a><a id="Bioassay-Logistic-Regression-1"></a><a class="docs-heading-anchor-permalink" href="#Bioassay-Logistic-Regression" title="Permalink"></a></h1><p>This example opens the <em>Universal Inference</em> section. If every continuous latent variable is approximated by a Gaussian, every factor that has a log-density can send a message, so inference can run in almost any model, at the cost of an approximation. A common way to fit such a Gaussian is the Laplace approximation: find the mode of the local log-density and use the curvature at the mode as the precision.</p><p>In RxInfer this is the keyword <code>fallback = LocalLaplace()</code>. It is a <em>local</em> Laplace approximation: each belief is projected separately, at its own mode. RxInfer uses exact message update rules where a model has them. The keyword adds four things for the rest of the model:</p><ol><li>The <em>rule fallback</em> computes the missing messages, marginals and average energies from the log-densities of the nodes, as expectations over the beliefs of the other variables.</li><li>A <em>form constraint</em> projects each belief that has no closed form onto a Gaussian with the Laplace method, in the unconstrained coordinates of its domain. The beliefs of discrete variables are normalised exactly.</li><li>The expectations are computed by the backends that the loaded packages define, for example Gauss–Hermite quadrature over Gaussians or an exact sum over a categorical distribution. The backends are chosen once per call of <code>infer</code>.</li><li>Where an iterative scheme needs a starting point, each variable is initialised from its prior.</li></ol><p>A rule fallback, form constraint or initialisation that you set yourself takes precedence over the keyword.</p><p>We test it on the bioassay experiment from <em>Bayesian Data Analysis</em> (Gelman et al., 3rd ed., Section 3.7; originally Racine-Poon et al., 1986). Its exact posterior can be computed on a grid, which shows what the Laplace approximation gets right and what it misses.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">using</span> RxInfer, BayesBase, Distributions, LinearAlgebra
+<span class="hljs-keyword">using</span> SpecialFunctions, StatsFuns, StableRNGs, Plots, PrettyTables
+<span class="hljs-keyword">import</span> ExpectationApproximations as EA
+</code></pre><h2 id="The-bioassay-experiment"><a class="docs-heading-anchor" href="#The-bioassay-experiment">The bioassay experiment</a><a id="The-bioassay-experiment-1"></a><a class="docs-heading-anchor-permalink" href="#The-bioassay-experiment" title="Permalink"></a></h2><p>Four groups of five animals received a dose <span>$x_i$</span> (in log g/ml) of a compound, and <span>$y_i$</span> animals died in group <span>$i$</span>:</p><pre><code class="language-julia hljs">x = [-<span class="hljs-number">0.86</span>, -<span class="hljs-number">0.30</span>, -<span class="hljs-number">0.05</span>, <span class="hljs-number">0.73</span>]
+n = [<span class="hljs-number">5</span>, <span class="hljs-number">5</span>, <span class="hljs-number">5</span>, <span class="hljs-number">5</span>]
+y = [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>]
+</code></pre><pre><code class="nohighlight hljs">4-element Vector{Int64}:
+ 0
+ 1
+ 3
+ 5</code></pre><p>The model is a logistic regression with a Gaussian prior on <span>$\theta = (\alpha, \beta)$</span>:</p><p class="math-container">\[\begin{aligned}
+\theta &amp;\sim \mathcal{N}\left(0, \mathrm{diag}(4^2, 20^2)\right),\\
+y_i &amp;\sim \mathrm{Binomial}\left(n_i, \sigma(\alpha + \beta x_i)\right),
+\end{aligned}\]</p><p>where <span>$\sigma$</span> is the logistic function. RxInfer has no conjugate update rules for a binomial likelihood with a logistic link. We write the likelihood as a single stochastic node, <code>BinomialLogistic</code>, a small distribution type that only evaluates the log-likelihood, and we write no message update rules for it. The node has the interfaces <code>out</code> (the count), <code>θ</code>, and the constants <code>x</code> and <code>n</code>.</p><pre><code class="language-julia hljs">logbinomial(n, k) = loggamma(n + <span class="hljs-number">1</span>) - loggamma(k + <span class="hljs-number">1</span>) - loggamma(n - k + <span class="hljs-number">1</span>)
+
+<span class="hljs-keyword">struct</span> BinomialLogistic{T, X, N} &lt;: DiscreteUnivariateDistribution
+    θ::T
+    x::X
+    n::N
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">function</span> BayesBase.logpdf(d::BinomialLogistic, y)
+    η = d.θ[<span class="hljs-number">1</span>] + d.θ[<span class="hljs-number">2</span>] * d.x
+    <span class="hljs-keyword">return</span> -y * log1pexp(-η) - (d.n - y) * log1pexp(η) + logbinomial(d.n, y)
+<span class="hljs-keyword">end</span>
+BayesBase.insupport(::BinomialLogistic, y) = <span class="hljs-literal">true</span>
+
+<span class="hljs-meta">@define_factor_node</span>(node = BinomialLogistic, type = Stochastic, interfaces = [:out, :θ, :x, :n])
+</code></pre><pre><code class="language-julia hljs">prior_θ = MvNormalMeanCovariance(zeros(<span class="hljs-number">2</span>), diagm([<span class="hljs-number">4.0</span>^<span class="hljs-number">2</span>, <span class="hljs-number">20.0</span>^<span class="hljs-number">2</span>]))
+
+<span class="hljs-meta">@model</span> <span class="hljs-keyword">function</span> bioassay(y, x, n, prior)
+    θ ~ prior
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> eachindex(y)
+        y[i] ~ BinomialLogistic(θ, x[i], n[i])
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre><p>Compared with a plain <code>infer</code> call, the call below adds only the keyword <code>fallback</code>. It specifies no rules, constraints, initialisation or iterations. The posterior of <span>$\theta$</span> is the Gaussian prior times four messages from the likelihood nodes. These messages are log-densities with no closed form, and the Laplace projection turns their product with the prior into a Gaussian.</p><p>We also request the free energy, the log-normalisers of the beliefs with <code>logscales = true</code> (used in the section on the evidence), and a report of what the fallback approximated with <code>report = true</code>. With <code>logscales = true</code>, the posterior is returned as an RxInfer marginal. It keeps its log-normaliser and otherwise behaves like its distribution: its moments, density and samples are those of the Gaussian.</p><pre><code class="language-julia hljs">result = infer(
+    model = bioassay(x = x, n = n, prior = prior_θ),
+    data = (y = y,),
+    fallback = LocalLaplace(),
+    free_energy = <span class="hljs-literal">true</span>,
+    logscales = <span class="hljs-literal">true</span>,
+    report = <span class="hljs-literal">true</span>,
+)
+
+q_θ = result.posteriors[:θ]
+</code></pre><pre><code class="nohighlight hljs">Marginal(MvNormalMeanCovariance([0.741551180045927, 7.203588407762143], [0.8761115847116286 2.7148225100255066; 2.7148225100255066 18.580422580561684])) with logscale = -5.360157394069141</code></pre><p>This is the structure of <code>bioassay</code>:</p><pre><code class="language-julia hljs">result.model.structure
+</code></pre><div class="gppl-view" id="gppl-view-0-50afff178dd308b9"><style>.gppl-view{position:relative;border:1px solid #d0d7de;border-radius:8px;background:#fff;overflow:hidden;max-width:100%}
+.gppl-view svg,.gppl-view img{display:block;max-width:100%;margin:0 auto}
+.gppl-view.gppl-live svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gppl-view.gppl-drag svg{cursor:grabbing}
+.gppl-view .gppl-tools{display:none;position:absolute;top:8px;right:8px;gap:4px}
+.gppl-view.gppl-live .gppl-tools{display:flex}
+.gppl-view.gppl-bar{padding-top:40px}
+.gppl-view svg:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+.gppl-view .gppl-note{display:none;position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px}
+.gppl-view .gppl-note.gppl-on{display:block}
+.gppl-view .gppl-tools button{all:unset;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;text-align:center;line-height:26px;font:14px/26px system-ui,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer}
+.gppl-view .gppl-tools button:hover{background:#eaeef2}
+.gppl-view .gppl-tools button:focus-visible{outline:2px solid #0969da}
+.gppl-view [data-node],.gppl-view [data-from]{transition:opacity .12s}
+.gppl-view.gppl-focus [data-node]:not(.gppl-on),.gppl-view.gppl-focus [data-from]:not(.gppl-on){opacity:.18}
+.gppl-view.gppl-dark{background:#0d1117;border-color:#30363d}
+.gppl-dark .gppl-note{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button:hover{background:#30363d}
+.gppl-dark svg [fill="#ffffff"]:not(text){fill:#0d1117}
+.gppl-dark svg [stroke="#ffffff"]{stroke:#0d1117}
+.gppl-dark svg [fill="#ddf4ff"]{fill:#0c2d4a}
+.gppl-dark svg [stroke="#0969da"]{stroke:#4493f8}
+.gppl-dark svg [fill="#d0d7de"]{fill:#3d444d}
+.gppl-dark svg [stroke="#1f2328"]{stroke:#c9d1d9}
+.gppl-dark svg [fill="#1f2328"]{fill:#e6edf3}
+.gppl-dark svg [fill="#57606a"]{fill:#9198a1}
+.gppl-dark svg [stroke="#8d96a0"]{stroke:#656c76}
+.gppl-dark svg [stroke="#6e7781"]{stroke:#8b949e}
+.gppl-dark svg [fill="#6e7781"]{fill:#8b949e}
+.gppl-dark svg [stroke="#8250df"]{stroke:#ab7df8}
+.gppl-dark svg [fill="#8250df"]{fill:#ab7df8}
+.gppl-dark svg [fill="#fff1e5"]{fill:#4a2a10}
+.gppl-dark svg [fill="#bc4c00"]{fill:#ffa657}
+.gppl-dark svg [stroke="#bc4c00"]{stroke:#ffa657}
+.gppl-dark svg [fill="#ffeff7"]{fill:#42182f}
+.gppl-dark svg [fill="#bf3989"]{fill:#ff8bc7}
+.gppl-dark svg [stroke="#bf3989"]{stroke:#ff8bc7}
+.gppl-dark svg [stroke="#1a7f37"]{stroke:#3fb950}
+.gppl-dark svg [fill="#1a7f37"]{fill:#3fb950}
+.gppl-dark svg [fill="#0a5cff"]{fill:#5b93ff}
+.gppl-dark svg [stroke="#0a5cff"]{stroke:#5b93ff}
+.gppl-dark svg [fill="#e6261f"]{fill:#ff6a61}
+.gppl-dark svg [stroke="#e6261f"]{stroke:#ff6a61}
+.gppl-dark svg [fill="#00915a"]{fill:#35c488}
+.gppl-dark svg [stroke="#00915a"]{stroke:#35c488}
+.gppl-dark svg [fill="#c47f00"]{fill:#ffb400}
+.gppl-dark svg [stroke="#c47f00"]{stroke:#ffb400}
+.gppl-dark svg [fill="#8a3ffc"]{fill:#b58cff}
+.gppl-dark svg [stroke="#8a3ffc"]{stroke:#b58cff}
+.gppl-dark svg [fill="#00889e"]{fill:#3cc7dd}
+.gppl-dark svg [stroke="#00889e"]{stroke:#3cc7dd}
+</style><img alt="The structure of the model" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMTYuNCIgaGVpZ2h0PSIzODAuMCIgdmlld0JveD0iLTEyLjAgLTEyLjAgMjE2LjQgMzgwLjAiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsU0ZNb25vLVJlZ3VsYXIsTWVubG8sbW9ub3NwYWNlIj48cmVjdCB4PSItMTIuMCIgeT0iLTEyLjAiIHdpZHRoPSIyMTYuNCIgaGVpZ2h0PSIzODAuMCIgZmlsbD0iI2ZmZmZmZiIvPjxkZWZzPjxtYXJrZXIgaWQ9ImdwcGwtYXJyb3ciIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzZlNzc4MSIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImdwcGwtZWFybGllciIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjODI1MGRmIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1saW5rIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiMxYTdmMzciLz48L21hcmtlcj48L2RlZnM+PHJlY3QgeD0iOC4wIiB5PSIxMzguMCIgd2lkdGg9IjE4Mi40IiBoZWlnaHQ9IjIxOC4wIiByeD0iOCIgZmlsbD0iIzgyNTBkZiIgZmlsbC1vcGFjaXR5PSIwLjA1IiBzdHJva2U9IiM4MjUwZGYiIHN0cm9rZS1vcGFjaXR5PSIwLjUiLz48cGF0aCBkYXRhLWZyb209IjEiIGRhdGEtdG89IjMiIGQ9Ik05Mi41LDMwLjBDOTIuNSw2MC4wIDkyLjUsNjAuMCA5Mi41LDkwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMiIgZGF0YS10bz0iNCIgZD0iTTkyLjUsMjI0LjBDOTIuNSwyNTQuMCA5Mi41LDI1NC4wIDkyLjUsMjg0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMyIgZGF0YS10bz0iMiIgZD0iTTkyLjUsMTIwLjBDOTIuNSwxNTAuMCA5Mi41LDE1MC4wIDkyLjUsMTgwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjx0ZXh0IHg9IjkyLjUiIHk9IjE2OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj7OuDwvdGV4dD48dGV4dCB4PSIxNi4wIiB5PSIzNTAuMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM4MjUwZGYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5mb3IgaSBpbiBlYWNoaW5kZXgoeSkgIMOXIDQ8L3RleHQ+PGcgZGF0YS1ub2RlPSIxIj48dGl0bGU+zrggfiBwcmlvcjwvdGl0bGU+PHJlY3QgeD0iMC4wIiB5PSIwLjAiIHdpZHRoPSIxODUuMCIgaGVpZ2h0PSIzMC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI5Mi41IiB5PSIxOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk12Tm9ybWFsTWVhbkNvdmFyaWFuY2U8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMiI+PHRpdGxlPnlbaV0gfiBCaW5vbWlhbExvZ2lzdGljKM64LCB4W2ldLCBuW2ldKTwvdGl0bGU+PHJlY3QgeD0iMjIuMCIgeT0iMTgwLjAiIHdpZHRoPSIxNDEuMSIgaGVpZ2h0PSI0NC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI5Mi41IiB5PSIxOTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5CaW5vbWlhbExvZ2lzdGljPC90ZXh0Pjx0ZXh0IHg9IjkyLjUiIHk9IjIxMy4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPnggPSDigKYsIG4gPSA1PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjMiPjx0aXRsZT7OuDwvdGl0bGU+PHJlY3QgeD0iNzAuNSIgeT0iOTAuMCIgd2lkdGg9IjQ0LjAiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjkyLjUiIHk9IjEwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPs64PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjQiPjx0aXRsZT55W2ldPC90aXRsZT48cmVjdCB4PSI2MS4zIiB5PSIyODQuMCIgd2lkdGg9IjYyLjQiIGhlaWdodD0iNDQuMCIgcng9IjIyLjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjkyLjUiIHk9IjMwMy4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnlbaV08L3RleHQ+PHRleHQgeD0iOTIuNSIgeT0iMzE3LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+eVsxOjRdPC90ZXh0PjwvZz48L3N2Zz4="><script>(function(){
+const root=document.getElementById("gppl-view-0-50afff178dd308b9");if(!root||root.classList.contains("gppl-live"))return;
+const img=root.querySelector("img");const code=new TextDecoder().decode(Uint8Array.from(atob(img.src.split(",")[1]),c=>c.charCodeAt(0)));
+const parsed=new DOMParser().parseFromString(code,"image/svg+xml");if(parsed.querySelector("parsererror"))return;
+const svg=document.importNode(parsed.documentElement,true);
+svg.querySelectorAll("marker").forEach(m=>{const id=m.id,own=id+"-gppl-view-0-50afff178dd308b9";m.id=own;svg.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(e=>e.setAttribute("marker-end",`url(#${own})`))});
+svg.setAttribute("role","group");svg.setAttribute("aria-label",img.alt+". Arrow keys move the picture, + and - zoom, 0 shows the complete model.");svg.setAttribute("tabindex","0");
+img.replaceWith(svg);
+const parts=[...svg.querySelectorAll("[data-constraints]")],splitTitle="Cut each factor into the clusters of the constraints";let cutted=false;
+const split=()=>{cutted=!cutted;parts.forEach(e=>{if((e.dataset.constraints==="clusters")===cutted)e.removeAttribute("display");else e.setAttribute("display","none")});
+const e=root.querySelector("[data-act=split]");e.textContent=cutted?"Areas":"Clusters";e.title=cutted?"Show the variables that stay joint as areas":splitTitle;e.setAttribute("aria-label",e.title);bar()};
+const tools=document.createElement("div");tools.className="gppl-tools";root.appendChild(tools);
+[["in","+","Zoom in (Ctrl or ⌘ and scroll)"],["out","−","Zoom out"],["fit","Fit","Show the complete model"],["save","↓ SVG","Download the complete picture as an SVG file"],...(parts.length?[["split","Clusters",splitTitle]]:[])].forEach(([act,text,title])=>{
+const e=document.createElement("button");e.dataset.act=act;e.textContent=text;e.title=title;e.setAttribute("aria-label",title);tools.appendChild(e)});
+const b=svg.viewBox.baseVal;const home={x:b.x,y:b.y,w:b.width,h:b.height};let v={...home};
+const height=Math.min(home.h,560);root.style.height=height+"px";root.classList.add("gppl-live");
+const draw=()=>svg.setAttribute("viewBox",[v.x,v.y,v.w,v.h].join(" "));
+const paint=document.createElement("canvas").getContext("2d",{willReadFrequently:true});const page=new AbortController(),watch=[];
+const theme=()=>{if(!root.isConnected){page.abort();watch.forEach(o=>o.disconnect());return}
+paint.fillStyle=getComputedStyle(root.parentElement).color;paint.fillRect(0,0,1,1);const [r,g,b]=paint.getImageData(0,0,1,1).data;root.classList.toggle("gppl-dark",.299*r+.587*g+.114*b>140)};
+const later=()=>{theme();setTimeout(theme,300)};
+theme();addEventListener("load",later,{signal:page.signal});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later,{signal:page.signal});
+[document.documentElement,document.body].forEach(e=>{const o=new MutationObserver(later);o.observe(e,{attributes:true});watch.push(o)});
+const bar=()=>{root.classList.remove("gppl-bar");const t=root.querySelector(".gppl-tools").getBoundingClientRect();if(!t.width)return;const hit=(l,o,r,b)=>r>t.left-6&&l<t.right+6&&b>t.top-6&&o<t.bottom+6;
+const covered=e=>{if(!e.dataset.from){const r=e.getBoundingClientRect();return hit(r.left,r.top,r.right,r.bottom)}const m=e.getScreenCTM(),n=e.getTotalLength();for(let i=0;i<=60;i++){const p=e.getPointAtLength(n*i/60).matrixTransform(m);if(hit(p.x,p.y,p.x,p.y))return true}return false};
+if([...svg.querySelectorAll("g[data-node],text,path[data-from]")].some(covered))root.classList.add("gppl-bar")};
+bar();addEventListener("load",bar,{signal:page.signal});
+const width=root.clientWidth,scale=0.7;if(width&&Math.min(width/home.w,height/home.h)<0.45){v={w:width/scale,h:height/scale,x:0,y:home.y};v.x=home.w<v.w?home.x+(home.w-v.w)/2:home.x;draw()}
+const point=(x,y)=>{const m=svg.getScreenCTM().inverse();return{x:x*m.a+m.e,y:y*m.d+m.f}};
+const zoom=(k,p)=>{const w=Math.min(home.w*4,Math.max(Math.min(home.w/20,(root.clientWidth||home.w)/3),v.w*k));k=w/v.w;v={x:p.x-(p.x-v.x)*k,y:p.y-(p.y-v.y)*k,w:w,h:v.h*k};draw()};
+const center=()=>({x:v.x+v.w/2,y:v.y+v.h/2});
+const save=()=>{const s=svg.cloneNode(true);s.setAttribute("viewBox",[home.x,home.y,home.w,home.h].join(" "));s.setAttribute("width",home.w);s.setAttribute("height",home.h);
+s.style.background="#fff";s.querySelectorAll(".gppl-on").forEach(e=>e.classList.remove("gppl-on"));
+const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"}));
+const a=document.createElement("a");a.href=url;a.download="model.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const act={in:()=>zoom(1/1.3,center()),out:()=>zoom(1.3,center()),fit:()=>{v={...home};draw()},save:save,split:split};
+root.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>act[e.dataset.act]()));
+svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.01),point(e.clientX,e.clientY))},{passive:false});
+svg.addEventListener("dblclick",e=>{e.preventDefault();zoom(e.shiftKey?1.6:1/1.6,point(e.clientX,e.clientY))});
+const fingers=new Map();let dragged=false;
+svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);dragged=true;root.classList.add("gppl-drag")});
+svg.addEventListener("pointermove",e=>{const last=fingers.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(fingers.size===1){const s=svg.getScreenCTM().a;v.x-=(now.x-last.x)/s;v.y-=(now.y-last.y)/s;draw()}
+else{const other=[...fingers].find(([id])=>id!==e.pointerId)[1],far=p=>Math.hypot(p.x-other.x,p.y-other.y);if(far(now)>0)zoom(far(last)/far(now),point((now.x+other.x)/2,(now.y+other.y)/2))}
+fingers.set(e.pointerId,now)});
+const stop=e=>{fingers.delete(e.pointerId);if(!fingers.size){dragged=false;root.classList.remove("gppl-drag")}};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+const move=(x,y)=>()=>{v.x+=x*v.w/10;v.y+=y*v.h/10;draw()};
+const keys={ArrowLeft:move(-1,0),ArrowRight:move(1,0),ArrowUp:move(0,-1),ArrowDown:move(0,1),"+":act.in,"=":act.in,"-":act.out,"0":act.fit};
+svg.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!keys[e.key])return;e.preventDefault();e.stopPropagation();keys[e.key]()});
+const note=document.createElement("div");note.className="gppl-note";note.setAttribute("role","status");root.appendChild(note);
+const tell=text=>{note.textContent=text;note.classList.toggle("gppl-on",!!text)};
+svg.querySelectorAll("[data-mark]").forEach(m=>{const text=m.querySelector("title").textContent;m.setAttribute("tabindex","0");m.setAttribute("role","note");m.setAttribute("aria-label",text);
+m.addEventListener("focus",()=>tell(text));m.addEventListener("blur",()=>tell(""));m.addEventListener("pointerup",()=>tell(text))});
+const nodes=svg.querySelectorAll("[data-node]"),edges=svg.querySelectorAll("[data-from]");
+nodes.forEach(n=>{const i=n.dataset.node;
+n.addEventListener("mouseenter",()=>{if(dragged)return;const on=new Set([i]);edges.forEach(e=>{const t=e.dataset.from===i||e.dataset.to===i;e.classList.toggle("gppl-on",t);if(t){on.add(e.dataset.from);on.add(e.dataset.to)}});nodes.forEach(m=>m.classList.toggle("gppl-on",on.has(m.dataset.node)));root.classList.add("gppl-focus")});
+n.addEventListener("mouseleave",()=>root.classList.remove("gppl-focus"))});
+})();
+</script></div><p>To check the result, we apply the Laplace method directly to the unnormalised log-posterior, written by hand, with the <code>laplace</code> function of ExpectationApproximations.jl, the package that the fallback uses. Message passing assembles the same density, so the two Gaussians should agree up to the tolerance of the Newton search.</p><pre><code class="language-julia hljs">logposterior(θ) = logpdf(prior_θ, θ) + sum(logpdf(BinomialLogistic(θ, x[i], n[i]), y[i]) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> eachindex(y))
+
+q_direct = EA.laplace(logposterior, zeros(<span class="hljs-number">2</span>))
+
+println(<span class="hljs-string">&quot;max |mean difference|       = &quot;</span>, maximum(abs, mean(q_θ) - mean(q_direct.distribution)))
+println(<span class="hljs-string">&quot;max |covariance difference| = &quot;</span>, maximum(abs, cov(q_θ) - cov(q_direct.distribution)))
+</code></pre><pre><code class="nohighlight hljs">max |mean difference|       = 0.0
+max |covariance difference| = 0.0</code></pre><h2 id="What-was-approximated"><a class="docs-heading-anchor" href="#What-was-approximated">What was approximated</a><a id="What-was-approximated-1"></a><a class="docs-heading-anchor-permalink" href="#What-was-approximated" title="Permalink"></a></h2><p>The report lists each approximated posterior, how it was projected, and the nodes that sent messages to it, with the number of messages from an exact rule and from the rule fallback. It also warns about the parts of the inference most likely to be inaccurate. With PrettyTables.jl loaded, it prints as tables.</p><pre><code class="language-julia hljs">result.report.approximations
+</code></pre><pre><code class="nohighlight hljs">  Approximations: 1 of 1 posteriors approximated, no warnings
+                              Approximated posteriors
+╭──────────────────────────────────────┬─────────┬───────┬──────────┬──────────────╮
+│ Messages from                        │ towards │ exact │ fallback │ expectations │
+├──────────────────────────────────────┴─────────┴───────┴──────────┴──────────────┤
+│ θ: Laplace, converged in 10 iterations, log Z = -5.36                            │
+├──────────────────────────────────────┬─────────┬───────┬──────────┬──────────────┤
+│ θ ~ MvNormalMeanCovariance           │ out     │ 1     │ 0        │              │
+│ y[1:4] ~ BinomialLogistic(θ, …, 5.0) │ θ       │ 0     │ 4        │ exact        │
+╰──────────────────────────────────────┴─────────┴───────┴──────────┴──────────────╯
+
+                      Joints and energies by the fallback
+╭──────────────────────────────────────┬────────────────┬───────┬─────────────╮
+│ Node                                 │ computed       │ times │ how         │
+├──────────────────────────────────────┼────────────────┼───────┼─────────────┤
+│ y[1:4] ~ BinomialLogistic(θ, …, 5.0) │ average energy │ 4     │ expectation │
+╰──────────────────────────────────────┴────────────────┴───────┴─────────────╯
+
+    Expectations: DoubleExponential, ExactSum, GaussHermite, UnconstrainedLegendre, QuantileLegendre</code></pre><p>The posterior of <span>$\theta$</span> is the message from the prior, computed by its exact rule, times the four likelihood messages computed by the rule fallback. The expectations in these messages are exact, because the other inputs of the likelihood are data and constants. Laplace&#39;s method converged, and the normaliser it found is the evidence used in the section below. The report raises no diagnostics. Its other section, <code>result.report.timings</code>, shows how the time was spent.</p><h2 id="Exact-posterior-on-a-grid"><a class="docs-heading-anchor" href="#Exact-posterior-on-a-grid">Exact posterior on a grid</a><a id="Exact-posterior-on-a-grid-1"></a><a class="docs-heading-anchor-permalink" href="#Exact-posterior-on-a-grid" title="Permalink"></a></h2><p>With two parameters, the exact posterior can be evaluated on a fine grid. We use it as the ground truth.</p><pre><code class="language-julia hljs">αs = range(-<span class="hljs-number">4</span>, <span class="hljs-number">6</span>; length = <span class="hljs-number">400</span>)
+βs = range(-<span class="hljs-number">10</span>, <span class="hljs-number">40</span>; length = <span class="hljs-number">400</span>)
+logp_grid = [logposterior([α, β]) <span class="hljs-keyword">for</span> α <span class="hljs-keyword">in</span> αs, β <span class="hljs-keyword">in</span> βs]
+p_grid = exp.(logp_grid .- maximum(logp_grid))
+p_grid ./= sum(p_grid)
+
+A = [α <span class="hljs-keyword">for</span> α <span class="hljs-keyword">in</span> αs, β <span class="hljs-keyword">in</span> βs]
+B = [β <span class="hljs-keyword">for</span> α <span class="hljs-keyword">in</span> αs, β <span class="hljs-keyword">in</span> βs]
+grid_mean = [sum(p_grid .* A), sum(p_grid .* B)]
+grid_cov = [sum(p_grid .* (A .- grid_mean[<span class="hljs-number">1</span>]) .* (A .- grid_mean[<span class="hljs-number">1</span>])) sum(p_grid .* (A .- grid_mean[<span class="hljs-number">1</span>]) .* (B .- grid_mean[<span class="hljs-number">2</span>]));
+            sum(p_grid .* (A .- grid_mean[<span class="hljs-number">1</span>]) .* (B .- grid_mean[<span class="hljs-number">2</span>])) sum(p_grid .* (B .- grid_mean[<span class="hljs-number">2</span>]) .* (B .- grid_mean[<span class="hljs-number">2</span>]))]
+
+summary_row(name, m, C) = println(rpad(name, <span class="hljs-number">10</span>),
+    <span class="hljs-string">&quot;E[α] = &quot;</span>, lpad(round(m[<span class="hljs-number">1</span>]; digits = <span class="hljs-number">2</span>), <span class="hljs-number">6</span>), <span class="hljs-string">&quot;   sd(α) = &quot;</span>, lpad(round(sqrt(C[<span class="hljs-number">1</span>, <span class="hljs-number">1</span>]); digits = <span class="hljs-number">2</span>), <span class="hljs-number">5</span>),
+    <span class="hljs-string">&quot;   E[β] = &quot;</span>, lpad(round(m[<span class="hljs-number">2</span>]; digits = <span class="hljs-number">2</span>), <span class="hljs-number">6</span>), <span class="hljs-string">&quot;   sd(β) = &quot;</span>, lpad(round(sqrt(C[<span class="hljs-number">2</span>, <span class="hljs-number">2</span>]); digits = <span class="hljs-number">2</span>), <span class="hljs-number">5</span>),
+    <span class="hljs-string">&quot;   corr = &quot;</span>, round(C[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>] / sqrt(C[<span class="hljs-number">1</span>, <span class="hljs-number">1</span>] * C[<span class="hljs-number">2</span>, <span class="hljs-number">2</span>]); digits = <span class="hljs-number">2</span>))
+
+summary_row(<span class="hljs-string">&quot;grid&quot;</span>, grid_mean, grid_cov)
+summary_row(<span class="hljs-string">&quot;Laplace&quot;</span>, mean(q_θ), cov(q_θ))
+</code></pre><pre><code class="nohighlight hljs">grid      E[α] =    1.1   sd(α) =  0.98   E[β] =  10.35   sd(β) =  4.87   corr = 0.61
+Laplace   E[α] =   0.74   sd(α) =  0.94   E[β] =    7.2   sd(β) =  4.31   corr = 0.67</code></pre><p>The Laplace approximation is centred at the mode. The exact posterior of <span>$\beta$</span> is skewed to the right, so its mean lies above the mode, and its spread is larger than the curvature at the mode suggests. The contour plot shows the same: the Laplace ellipse (dashed) matches the core of the posterior but not the long tail towards large <span>$\beta$</span>. Both densities are drawn relative to their maximum, at the same levels.</p><pre><code class="language-julia hljs">p_laplace = [pdf(q_θ, [α, β]) <span class="hljs-keyword">for</span> α <span class="hljs-keyword">in</span> αs, β <span class="hljs-keyword">in</span> βs]
+
+<span class="hljs-comment"># Both densities relative to their maximum, drawn at the same levels</span>
+levels = [<span class="hljs-number">0.05</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.8</span>]
+plt = contour(αs, βs, (p_grid ./ maximum(p_grid))&#x27;; levels = levels, seriescolor = :blue, colorbar = <span class="hljs-literal">false</span>, linewidth = <span class="hljs-number">2</span>,
+    xlabel = <span class="hljs-string">&quot;α&quot;</span>, ylabel = <span class="hljs-string">&quot;β&quot;</span>, title = <span class="hljs-string">&quot;Bioassay posterior&quot;</span>, xlims = (-<span class="hljs-number">2</span>, <span class="hljs-number">5</span>), ylims = (-<span class="hljs-number">5</span>, <span class="hljs-number">30</span>))
+contour!(plt, αs, βs, (p_laplace ./ maximum(p_laplace))&#x27;; levels = levels, seriescolor = :red, linestyle = :dash, colorbar = <span class="hljs-literal">false</span>, linewidth = <span class="hljs-number">2</span>)
+plot!(plt, [<span class="hljs-literal">NaN</span>], [<span class="hljs-literal">NaN</span>]; color = :blue, linewidth = <span class="hljs-number">2</span>, label = <span class="hljs-string">&quot;exact (grid)&quot;</span>)
+plot!(plt, [<span class="hljs-literal">NaN</span>], [<span class="hljs-literal">NaN</span>]; color = :red, linestyle = :dash, linewidth = <span class="hljs-number">2</span>, label = <span class="hljs-string">&quot;Laplace&quot;</span>)
+plt
+</code></pre><p><img src="Bioassay Logistic Regression_10_1.png" alt/></p><h2 id="The-evidence-and-the-free-energy"><a class="docs-heading-anchor" href="#The-evidence-and-the-free-energy">The evidence and the free energy</a><a id="The-evidence-and-the-free-energy-1"></a><a class="docs-heading-anchor-permalink" href="#The-evidence-and-the-free-energy" title="Permalink"></a></h2><p>The grid also gives the exact log-evidence <span>$\log p(y)$</span>, the logarithm of the normaliser of the posterior. Message passing gives two approximations of it:</p><ul><li>The log-normaliser of the posterior, which <code>infer</code> kept because of <code>logscales = true</code>. Every message from a likelihood node is exact here, so this is the Laplace approximation of the evidence, <span>$\log p(y) \approx \ell(\hat{\theta}) + \frac{d}{2}\log 2\pi - \frac{1}{2}\log\det\left(-\nabla^2 \ell(\hat{\theta})\right)$</span>.</li><li>The free energy <span>$F[q] = -\log p(y) + \mathrm{KL}\left(q(\theta) \,\|\, p(\theta \mid y)\right)$</span>. It is an upper bound on <span>$-\log p(y)$</span> and exceeds it by the divergence of the Gaussian from the exact posterior.</li></ul><pre><code class="language-julia hljs">logevidence_laplace = getlogscale(q_θ)
+free_energy = only(result.free_energy)
+
+cell_area = step(αs) * step(βs)
+logevidence_grid = maximum(logp_grid) + log(sum(exp.(logp_grid .- maximum(logp_grid))) * cell_area)
+
+println(<span class="hljs-string">&quot;-log p(y):  grid = &quot;</span>, round(-logevidence_grid; digits = <span class="hljs-number">3</span>), <span class="hljs-string">&quot;,  Laplace = &quot;</span>, round(-logevidence_laplace; digits = <span class="hljs-number">3</span>), <span class="hljs-string">&quot;,  free energy = &quot;</span>, round(free_energy; digits = <span class="hljs-number">3</span>))
+println(<span class="hljs-string">&quot;KL(q || exact posterior) = &quot;</span>, round(free_energy + logevidence_grid; digits = <span class="hljs-number">3</span>))
+</code></pre><pre><code class="nohighlight hljs">-log p(y):  grid = 5.3,  Laplace = 5.36,  free energy = 6.407
+KL(q || exact posterior) = 1.107</code></pre><p>The Laplace evidence is close to the exact one. The free energy is about one nat above it. That gap is the divergence of the Gaussian from the exact posterior, which is not zero because the Gaussian misses the skew of the posterior.</p><h2 id="Natural-gradient-propagation"><a class="docs-heading-anchor" href="#Natural-gradient-propagation">Natural-gradient propagation</a><a id="Natural-gradient-propagation-1"></a><a class="docs-heading-anchor-permalink" href="#Natural-gradient-propagation" title="Permalink"></a></h2><p>The Laplace Gaussian is centred at the mode of the posterior and uses the curvature there. Variational inference chooses a different Gaussian: the one that minimises <span>$\mathrm{KL}(q \,\|\, p(\theta \mid y))$</span>, or equivalently maximises the evidence lower bound. <code>fallback = NaturalGradientPropagation()</code> uses the same exact rules as before and finds this Gaussian by natural-gradient message passing (Lukashchuk et al., <em>Information Geometry of Message Passing</em>, arXiv:2608.15922):</p><ul><li>Each likelihood message, a log-density <span>$\ell_i(\theta)$</span>, gets a <em>site</em> on its edge to <span>$\theta$</span>. A site is a Gaussian, from the same family as the prior of <span>$\theta$</span>. The posterior <span>$q$</span> is the prior times the four sites.</li><li>At each iteration, each site moves towards its target. In natural parameters the target is <span>$\eta^\star_i = G(q)^{-1}\,\mathrm{Cov}_q[T(\theta), \ell_i(\theta)]$</span>, the natural gradient of <span>$\mathbb{E}_q[\ell_i]$</span>, where <span>$T$</span> is the sufficient statistic of the Gaussian and <span>$G$</span> its Fisher information. For a Gaussian, Stein&#39;s lemma reduces this to expectations of the values of <span>$\ell_i$</span> over <span>$q$</span>, which are computed by Gauss–Hermite quadrature without derivatives.</li><li>The move is a damped heavy-ball step, <span>$v \leftarrow \beta v + \alpha(\eta^\star_i - \eta_i)$</span> and <span>$\eta_i \leftarrow \eta_i + v$</span>, with the step size <code>alpha = 0.5</code> and the momentum <code>beta = 0.2</code> by default. The step is halved if it would make the posterior improper.</li></ul><p>At the fixed point each site equals its target, and the posterior is a stationary point of the free energy over Gaussians. With one latent variable, this is the Gaussian closest to the posterior. It is also the fixed point of conjugate-computation variational inference (CVI), which this scheme replaces in RxInfer. A site moves one step per iteration, so the call sets <code>iterations</code>. The free energy is the Bethe free energy, with the average energies of the likelihood nodes under <span>$q$</span>. With one latent variable it equals the negative evidence lower bound, so the fixed point has the lowest free energy that a Gaussian can reach.</p><pre><code class="language-julia hljs">result_ngmp = infer(
+    model = bioassay(x = x, n = n, prior = prior_θ),
+    data = (y = y,),
+    fallback = NaturalGradientPropagation(),
+    iterations = <span class="hljs-number">50</span>,
+    free_energy = <span class="hljs-literal">true</span>,
+    report = <span class="hljs-literal">true</span>,
+)
+q_ngmp = last(result_ngmp.posteriors[:θ])
+free_energy_ngmp = last(result_ngmp.free_energy)
+
+summary_row(<span class="hljs-string">&quot;grid&quot;</span>, grid_mean, grid_cov)
+summary_row(<span class="hljs-string">&quot;Laplace&quot;</span>, mean(q_θ), cov(q_θ))
+summary_row(<span class="hljs-string">&quot;NGMP&quot;</span>, mean(q_ngmp), cov(q_ngmp))
+println(<span class="hljs-string">&quot;-log p(y) = &quot;</span>, round(-logevidence_grid; digits = <span class="hljs-number">3</span>), <span class="hljs-string">&quot;;  free energy: Laplace = &quot;</span>, round(free_energy; digits = <span class="hljs-number">3</span>), <span class="hljs-string">&quot;, NGMP = &quot;</span>, round(free_energy_ngmp; digits = <span class="hljs-number">3</span>))
+</code></pre><pre><code class="nohighlight hljs">grid      E[α] =    1.1   sd(α) =  0.98   E[β] =  10.35   sd(β) =  4.87   corr = 0.61
+Laplace   E[α] =   0.74   sd(α) =  0.94   E[β] =    7.2   sd(β) =  4.31   corr = 0.67
+NGMP      E[α] =   1.12   sd(α) =   0.9   E[β] =  10.29   sd(β) =  3.66   corr = 0.54
+-log p(y) = 5.3;  free energy: Laplace = 6.407, NGMP = 5.436</code></pre><p>The free energy decreases as the sites move and settles within about thirty iterations:</p><pre><code class="language-julia hljs">plot(result_ngmp.free_energy; marker = :circle, color = :red, label = <span class="hljs-string">&quot;NaturalGradientPropagation()&quot;</span>, xlabel = <span class="hljs-string">&quot;iteration&quot;</span>, ylabel = <span class="hljs-string">&quot;free energy&quot;</span>, size = (<span class="hljs-number">800</span>, <span class="hljs-number">350</span>))
+hline!([free_energy]; color = :blue, linestyle = :dash, label = <span class="hljs-string">&quot;LocalLaplace()&quot;</span>)
+hline!([-logevidence_grid]; color = :black, linestyle = :dot, label = <span class="hljs-string">&quot;-log p(y), grid&quot;</span>)
+</code></pre><p><img src="Bioassay Logistic Regression_13_1.png" alt/></p><p>As with the Laplace approximation, ExpectationApproximations.jl can check the result: <code>gaussian_variational</code> maximises the evidence lower bound of the hand-written log-posterior directly, with Newton&#39;s method over the mean of the Gaussian and the Cholesky factor of its covariance. Message passing should reach the same Gaussian, up to the quadrature error of the two methods, and its free energy should be the negative of that bound.</p><pre><code class="language-julia hljs">q_best = EA.gaussian_variational(logposterior, zeros(<span class="hljs-number">2</span>))
+
+println(<span class="hljs-string">&quot;max |mean difference|       = &quot;</span>, maximum(abs, mean(q_ngmp) - mean(q_best.distribution)))
+println(<span class="hljs-string">&quot;max |covariance difference| = &quot;</span>, maximum(abs, cov(q_ngmp) - cov(q_best.distribution)))
+println(<span class="hljs-string">&quot;free energy = &quot;</span>, round(free_energy_ngmp; digits = <span class="hljs-number">6</span>), <span class="hljs-string">&quot;,  -ELBO of the best Gaussian = &quot;</span>, round(-q_best.logZ; digits = <span class="hljs-number">6</span>))
+</code></pre><pre><code class="nohighlight hljs">max |mean difference|       = 7.106740330797834e-5
+max |covariance difference| = 0.00030326819224235635
+free energy = 5.436214,  -ELBO of the best Gaussian = 5.436214</code></pre><p>The report lists the sites and their steps, four sites over fifty iterations, and shows that every site has settled at its target:</p><pre><code class="language-julia hljs">result_ngmp.report.approximations
+</code></pre><pre><code class="nohighlight hljs">  Approximations: 1 of 1 posteriors approximated, no warnings
+                              Approximated posteriors
+╭──────────────────────────────────────┬─────────┬───────┬──────────┬──────────────╮
+│ Messages from                        │ towards │ exact │ fallback │ expectations │
+├──────────────────────────────────────┴─────────┴───────┴──────────┴──────────────┤
+│ θ: natural-gradient propagation, 4 sites, 200 steps                              │
+├──────────────────────────────────────┬─────────┬───────┬──────────┬──────────────┤
+│ θ ~ MvNormalMeanCovariance           │ out     │ 1     │ 0        │              │
+│ y[1:4] ~ BinomialLogistic(θ, …, 5.0) │ θ       │ 0     │ 200      │ exact        │
+╰──────────────────────────────────────┴─────────┴───────┴──────────┴──────────────╯
+
+                      Joints and energies by the fallback
+╭──────────────────────────────────────┬────────────────┬───────┬─────────────╮
+│ Node                                 │ computed       │ times │ how         │
+├──────────────────────────────────────┼────────────────┼───────┼─────────────┤
+│ y[1:4] ~ BinomialLogistic(θ, …, 5.0) │ average energy │ 200   │ expectation │
+╰──────────────────────────────────────┴────────────────┴───────┴─────────────╯
+
+    Expectations: DoubleExponential, ExactSum, GaussHermite, UnconstrainedLegendre, QuantileLegendre</code></pre><p>The variational Gaussian moves towards the heavier tail of the posterior of <span>$\beta$</span>. Its mean is close to the exact one, while the Laplace mean is about a third too low, and its free energy is within about 0.14 nat of <span>$-\log p(y)$</span>, compared with one nat for Laplace. Its spread is smaller than the exact one. This is a known property of <span>$\mathrm{KL}(q \,\|\, p)$</span>, which penalises mass where the posterior has little. The approximation is still a symmetric Gaussian, so it cannot represent the skew.</p><h2 id="A-derived-quantity:-the-LD50"><a class="docs-heading-anchor" href="#A-derived-quantity:-the-LD50">A derived quantity: the LD50</a><a id="A-derived-quantity:-the-LD50-1"></a><a class="docs-heading-anchor-permalink" href="#A-derived-quantity:-the-LD50" title="Permalink"></a></h2><p>The quantity of interest in the original study is the LD50, the dose at which the probability of death is 50%, <span>$\mathrm{LD50} = -\alpha / \beta$</span>. It is a nonlinear function of <span>$\theta$</span>, so we compare its distribution under the exact posterior (sampled from the grid) and under the Laplace approximation, keeping only samples with <span>$\beta &gt; 0$</span> as in the book.</p><pre><code class="language-julia hljs">rng = StableRNG(<span class="hljs-number">42</span>)
+nsamples = <span class="hljs-number">10_000</span>
+idx = rand(rng, Categorical(vec(p_grid)), nsamples)
+ld50_grid = [-A[i] / B[i] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> idx <span class="hljs-keyword">if</span> B[i] &gt; <span class="hljs-number">0</span>]
+ld50_laplace = [-θ[<span class="hljs-number">1</span>] / θ[<span class="hljs-number">2</span>] <span class="hljs-keyword">for</span> θ <span class="hljs-keyword">in</span> eachcol(rand(rng, q_θ, nsamples)) <span class="hljs-keyword">if</span> θ[<span class="hljs-number">2</span>] &gt; <span class="hljs-number">0</span>]
+
+histogram(ld50_grid; bins = range(-<span class="hljs-number">0.6</span>, <span class="hljs-number">0.6</span>; length = <span class="hljs-number">61</span>), normalize = :pdf, alpha = <span class="hljs-number">0.5</span>, label = <span class="hljs-string">&quot;exact (grid)&quot;</span>, xlabel = <span class="hljs-string">&quot;LD50&quot;</span>, title = <span class="hljs-string">&quot;Posterior of the LD50&quot;</span>)
+histogram!(ld50_laplace; bins = range(-<span class="hljs-number">0.6</span>, <span class="hljs-number">0.6</span>; length = <span class="hljs-number">61</span>), normalize = :pdf, alpha = <span class="hljs-number">0.5</span>, label = <span class="hljs-string">&quot;Laplace&quot;</span>)
+</code></pre><p><img src="Bioassay Logistic Regression_16_1.png" alt/></p><pre><code class="language-julia hljs">p_positive_laplace = <span class="hljs-number">1</span> - cdf(Normal(mean(q_θ)[<span class="hljs-number">2</span>], sqrt(cov(q_θ)[<span class="hljs-number">2</span>, <span class="hljs-number">2</span>])), <span class="hljs-number">0</span>)
+interval_grid, interval_laplace = quantile(ld50_grid, [<span class="hljs-number">0.05</span>, <span class="hljs-number">0.95</span>]), quantile(ld50_laplace, [<span class="hljs-number">0.05</span>, <span class="hljs-number">0.95</span>])
+println(<span class="hljs-string">&quot;P(β &gt; 0):  grid = &quot;</span>, round(sum(p_grid[B .&gt; <span class="hljs-number">0</span>]); digits = <span class="hljs-number">4</span>), <span class="hljs-string">&quot;,  Laplace = &quot;</span>, round(p_positive_laplace; digits = <span class="hljs-number">4</span>))
+println(<span class="hljs-string">&quot;LD50 median:  grid = &quot;</span>, round(median(ld50_grid); digits = <span class="hljs-number">3</span>), <span class="hljs-string">&quot;,  Laplace = &quot;</span>, round(median(ld50_laplace); digits = <span class="hljs-number">3</span>))
+println(<span class="hljs-string">&quot;LD50 90% interval:  grid = &quot;</span>, round.(interval_grid; digits = <span class="hljs-number">3</span>), <span class="hljs-string">&quot;,  Laplace = &quot;</span>, round.(interval_laplace; digits = <span class="hljs-number">3</span>))
+</code></pre><pre><code class="nohighlight hljs">P(β &gt; 0):  grid = 1.0,  Laplace = 0.9527
+LD50 median:  grid = -0.105,  Laplace = -0.105
+LD50 90% interval:  grid = [-0.246, 0.065],  Laplace = [-0.292, 0.203]</code></pre><p>The medians agree, but the Laplace interval for the LD50 is wider than the exact one. The Gaussian is symmetric around the mode of <span>$\beta$</span>, so it puts a few percent of its mass near and below <span>$\beta = 0$</span>, a region that the data rule out, and dividing by small values of <span>$\beta$</span> spreads the LD50 out.</p><h2 id="Another-model:-Poisson-regression"><a class="docs-heading-anchor" href="#Another-model:-Poisson-regression">Another model: Poisson regression</a><a id="Another-model:-Poisson-regression-1"></a><a class="docs-heading-anchor-permalink" href="#Another-model:-Poisson-regression" title="Permalink"></a></h2><p>The fallback does not depend on the model being a logistic regression. As a second model, we fit a Poisson regression with a log link, <span>$y_i \sim \mathrm{Poisson}(\exp(a + b t_i))$</span>, on simulated counts. The only new code is the likelihood node.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">struct</span> PoissonLogLinear{T, X} &lt;: DiscreteUnivariateDistribution
+    θ::T
+    t::X
+<span class="hljs-keyword">end</span>
+
+BayesBase.logpdf(d::PoissonLogLinear, y) = (η = d.θ[<span class="hljs-number">1</span>] + d.θ[<span class="hljs-number">2</span>] * d.t; y * η - exp(η) - loggamma(y + <span class="hljs-number">1</span>))
+BayesBase.insupport(::PoissonLogLinear, y) = <span class="hljs-literal">true</span>
+
+<span class="hljs-meta">@define_factor_node</span>(node = PoissonLogLinear, type = Stochastic, interfaces = [:out, :θ, :t])
+
+<span class="hljs-meta">@model</span> <span class="hljs-keyword">function</span> poisson_regression(y, t, prior)
+    θ ~ prior
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> eachindex(y)
+        y[i] ~ PoissonLogLinear(θ, t[i])
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+θ_true = [<span class="hljs-number">0.5</span>, <span class="hljs-number">1.2</span>]
+t = collect(range(-<span class="hljs-number">1</span>, <span class="hljs-number">1.5</span>; length = <span class="hljs-number">30</span>))
+counts = [rand(rng, Poisson(exp(θ_true[<span class="hljs-number">1</span>] + θ_true[<span class="hljs-number">2</span>] * ti))) <span class="hljs-keyword">for</span> ti <span class="hljs-keyword">in</span> t]
+
+result_poisson = infer(
+    model = poisson_regression(t = t, prior = MvNormalMeanCovariance(zeros(<span class="hljs-number">2</span>), diagm([<span class="hljs-number">10.0</span>, <span class="hljs-number">10.0</span>]))),
+    data = (y = counts,),
+    fallback = LocalLaplace(),
+)
+
+q_poisson = result_poisson.posteriors[:θ]
+println(<span class="hljs-string">&quot;true θ = &quot;</span>, θ_true, <span class="hljs-string">&quot;,  posterior mean = &quot;</span>, round.(mean(q_poisson); digits = <span class="hljs-number">3</span>), <span class="hljs-string">&quot;,  posterior sd = &quot;</span>, round.(sqrt.(diag(cov(q_poisson))); digits = <span class="hljs-number">3</span>))
+</code></pre><pre><code class="nohighlight hljs">true θ = [0.5, 1.2],  posterior mean = [0.307, 1.411],  posterior sd = [0.192, 0.18]</code></pre><p>This is the structure of <code>poisson_regression</code>:</p><pre><code class="language-julia hljs">result_poisson.model.structure
+</code></pre><div class="gppl-view" id="gppl-view-1-7813be5d46952b33"><style>.gppl-view{position:relative;border:1px solid #d0d7de;border-radius:8px;background:#fff;overflow:hidden;max-width:100%}
+.gppl-view svg,.gppl-view img{display:block;max-width:100%;margin:0 auto}
+.gppl-view.gppl-live svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gppl-view.gppl-drag svg{cursor:grabbing}
+.gppl-view .gppl-tools{display:none;position:absolute;top:8px;right:8px;gap:4px}
+.gppl-view.gppl-live .gppl-tools{display:flex}
+.gppl-view.gppl-bar{padding-top:40px}
+.gppl-view svg:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+.gppl-view .gppl-note{display:none;position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px}
+.gppl-view .gppl-note.gppl-on{display:block}
+.gppl-view .gppl-tools button{all:unset;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;text-align:center;line-height:26px;font:14px/26px system-ui,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer}
+.gppl-view .gppl-tools button:hover{background:#eaeef2}
+.gppl-view .gppl-tools button:focus-visible{outline:2px solid #0969da}
+.gppl-view [data-node],.gppl-view [data-from]{transition:opacity .12s}
+.gppl-view.gppl-focus [data-node]:not(.gppl-on),.gppl-view.gppl-focus [data-from]:not(.gppl-on){opacity:.18}
+.gppl-view.gppl-dark{background:#0d1117;border-color:#30363d}
+.gppl-dark .gppl-note{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button:hover{background:#30363d}
+.gppl-dark svg [fill="#ffffff"]:not(text){fill:#0d1117}
+.gppl-dark svg [stroke="#ffffff"]{stroke:#0d1117}
+.gppl-dark svg [fill="#ddf4ff"]{fill:#0c2d4a}
+.gppl-dark svg [stroke="#0969da"]{stroke:#4493f8}
+.gppl-dark svg [fill="#d0d7de"]{fill:#3d444d}
+.gppl-dark svg [stroke="#1f2328"]{stroke:#c9d1d9}
+.gppl-dark svg [fill="#1f2328"]{fill:#e6edf3}
+.gppl-dark svg [fill="#57606a"]{fill:#9198a1}
+.gppl-dark svg [stroke="#8d96a0"]{stroke:#656c76}
+.gppl-dark svg [stroke="#6e7781"]{stroke:#8b949e}
+.gppl-dark svg [fill="#6e7781"]{fill:#8b949e}
+.gppl-dark svg [stroke="#8250df"]{stroke:#ab7df8}
+.gppl-dark svg [fill="#8250df"]{fill:#ab7df8}
+.gppl-dark svg [fill="#fff1e5"]{fill:#4a2a10}
+.gppl-dark svg [fill="#bc4c00"]{fill:#ffa657}
+.gppl-dark svg [stroke="#bc4c00"]{stroke:#ffa657}
+.gppl-dark svg [fill="#ffeff7"]{fill:#42182f}
+.gppl-dark svg [fill="#bf3989"]{fill:#ff8bc7}
+.gppl-dark svg [stroke="#bf3989"]{stroke:#ff8bc7}
+.gppl-dark svg [stroke="#1a7f37"]{stroke:#3fb950}
+.gppl-dark svg [fill="#1a7f37"]{fill:#3fb950}
+.gppl-dark svg [fill="#0a5cff"]{fill:#5b93ff}
+.gppl-dark svg [stroke="#0a5cff"]{stroke:#5b93ff}
+.gppl-dark svg [fill="#e6261f"]{fill:#ff6a61}
+.gppl-dark svg [stroke="#e6261f"]{stroke:#ff6a61}
+.gppl-dark svg [fill="#00915a"]{fill:#35c488}
+.gppl-dark svg [stroke="#00915a"]{stroke:#35c488}
+.gppl-dark svg [fill="#c47f00"]{fill:#ffb400}
+.gppl-dark svg [stroke="#c47f00"]{stroke:#ffb400}
+.gppl-dark svg [fill="#8a3ffc"]{fill:#b58cff}
+.gppl-dark svg [stroke="#8a3ffc"]{stroke:#b58cff}
+.gppl-dark svg [fill="#00889e"]{fill:#3cc7dd}
+.gppl-dark svg [stroke="#00889e"]{stroke:#3cc7dd}
+</style><img alt="The structure of the model" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMjIuOCIgaGVpZ2h0PSIzODAuMCIgdmlld0JveD0iLTEyLjAgLTEyLjAgMjIyLjggMzgwLjAiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsU0ZNb25vLVJlZ3VsYXIsTWVubG8sbW9ub3NwYWNlIj48cmVjdCB4PSItMTIuMCIgeT0iLTEyLjAiIHdpZHRoPSIyMjIuOCIgaGVpZ2h0PSIzODAuMCIgZmlsbD0iI2ZmZmZmZiIvPjxkZWZzPjxtYXJrZXIgaWQ9ImdwcGwtYXJyb3ciIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzZlNzc4MSIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImdwcGwtZWFybGllciIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjODI1MGRmIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1saW5rIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiMxYTdmMzciLz48L21hcmtlcj48L2RlZnM+PHJlY3QgeD0iOC4wIiB5PSIxMzguMCIgd2lkdGg9IjE4OC44IiBoZWlnaHQ9IjIxOC4wIiByeD0iOCIgZmlsbD0iIzgyNTBkZiIgZmlsbC1vcGFjaXR5PSIwLjA1IiBzdHJva2U9IiM4MjUwZGYiIHN0cm9rZS1vcGFjaXR5PSIwLjUiLz48cGF0aCBkYXRhLWZyb209IjEiIGRhdGEtdG89IjMiIGQ9Ik05Mi41LDMwLjBDOTIuNSw2MC4wIDkyLjUsNjAuMCA5Mi41LDkwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMiIgZGF0YS10bz0iNCIgZD0iTTkyLjUsMjI0LjBDOTIuNSwyNTQuMCA5Mi41LDI1NC4wIDkyLjUsMjg0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMyIgZGF0YS10bz0iMiIgZD0iTTkyLjUsMTIwLjBDOTIuNSwxNTAuMCA5Mi41LDE1MC4wIDkyLjUsMTgwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjx0ZXh0IHg9IjkyLjUiIHk9IjE2OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj7OuDwvdGV4dD48dGV4dCB4PSIxNi4wIiB5PSIzNTAuMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM4MjUwZGYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5mb3IgaSBpbiBlYWNoaW5kZXgoeSkgIMOXIDMwPC90ZXh0PjxnIGRhdGEtbm9kZT0iMSI+PHRpdGxlPs64IH4gcHJpb3I8L3RpdGxlPjxyZWN0IHg9IjAuMCIgeT0iMC4wIiB3aWR0aD0iMTg1LjAiIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iOTIuNSIgeT0iMTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5Ndk5vcm1hbE1lYW5Db3ZhcmlhbmNlPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjIiPjx0aXRsZT55W2ldIH4gUG9pc3NvbkxvZ0xpbmVhcijOuCwgdFtpXSk8L3RpdGxlPjxyZWN0IHg9IjIyLjAiIHk9IjE4MC4wIiB3aWR0aD0iMTQxLjEiIGhlaWdodD0iNDQuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iOTIuNSIgeT0iMTk5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+UG9pc3NvbkxvZ0xpbmVhcjwvdGV4dD48dGV4dCB4PSI5Mi41IiB5PSIyMTMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj50ID0g4oCmPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjMiPjx0aXRsZT7OuDwvdGl0bGU+PHJlY3QgeD0iNzAuNSIgeT0iOTAuMCIgd2lkdGg9IjQ0LjAiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjkyLjUiIHk9IjEwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPs64PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjQiPjx0aXRsZT55W2ldPC90aXRsZT48cmVjdCB4PSI1OC4xIiB5PSIyODQuMCIgd2lkdGg9IjY4LjgiIGhlaWdodD0iNDQuMCIgcng9IjIyLjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjkyLjUiIHk9IjMwMy4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnlbaV08L3RleHQ+PHRleHQgeD0iOTIuNSIgeT0iMzE3LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+eVsxOjMwXTwvdGV4dD48L2c+PC9zdmc+"><script>(function(){
+const root=document.getElementById("gppl-view-1-7813be5d46952b33");if(!root||root.classList.contains("gppl-live"))return;
+const img=root.querySelector("img");const code=new TextDecoder().decode(Uint8Array.from(atob(img.src.split(",")[1]),c=>c.charCodeAt(0)));
+const parsed=new DOMParser().parseFromString(code,"image/svg+xml");if(parsed.querySelector("parsererror"))return;
+const svg=document.importNode(parsed.documentElement,true);
+svg.querySelectorAll("marker").forEach(m=>{const id=m.id,own=id+"-gppl-view-1-7813be5d46952b33";m.id=own;svg.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(e=>e.setAttribute("marker-end",`url(#${own})`))});
+svg.setAttribute("role","group");svg.setAttribute("aria-label",img.alt+". Arrow keys move the picture, + and - zoom, 0 shows the complete model.");svg.setAttribute("tabindex","0");
+img.replaceWith(svg);
+const parts=[...svg.querySelectorAll("[data-constraints]")],splitTitle="Cut each factor into the clusters of the constraints";let cutted=false;
+const split=()=>{cutted=!cutted;parts.forEach(e=>{if((e.dataset.constraints==="clusters")===cutted)e.removeAttribute("display");else e.setAttribute("display","none")});
+const e=root.querySelector("[data-act=split]");e.textContent=cutted?"Areas":"Clusters";e.title=cutted?"Show the variables that stay joint as areas":splitTitle;e.setAttribute("aria-label",e.title);bar()};
+const tools=document.createElement("div");tools.className="gppl-tools";root.appendChild(tools);
+[["in","+","Zoom in (Ctrl or ⌘ and scroll)"],["out","−","Zoom out"],["fit","Fit","Show the complete model"],["save","↓ SVG","Download the complete picture as an SVG file"],...(parts.length?[["split","Clusters",splitTitle]]:[])].forEach(([act,text,title])=>{
+const e=document.createElement("button");e.dataset.act=act;e.textContent=text;e.title=title;e.setAttribute("aria-label",title);tools.appendChild(e)});
+const b=svg.viewBox.baseVal;const home={x:b.x,y:b.y,w:b.width,h:b.height};let v={...home};
+const height=Math.min(home.h,560);root.style.height=height+"px";root.classList.add("gppl-live");
+const draw=()=>svg.setAttribute("viewBox",[v.x,v.y,v.w,v.h].join(" "));
+const paint=document.createElement("canvas").getContext("2d",{willReadFrequently:true});const page=new AbortController(),watch=[];
+const theme=()=>{if(!root.isConnected){page.abort();watch.forEach(o=>o.disconnect());return}
+paint.fillStyle=getComputedStyle(root.parentElement).color;paint.fillRect(0,0,1,1);const [r,g,b]=paint.getImageData(0,0,1,1).data;root.classList.toggle("gppl-dark",.299*r+.587*g+.114*b>140)};
+const later=()=>{theme();setTimeout(theme,300)};
+theme();addEventListener("load",later,{signal:page.signal});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later,{signal:page.signal});
+[document.documentElement,document.body].forEach(e=>{const o=new MutationObserver(later);o.observe(e,{attributes:true});watch.push(o)});
+const bar=()=>{root.classList.remove("gppl-bar");const t=root.querySelector(".gppl-tools").getBoundingClientRect();if(!t.width)return;const hit=(l,o,r,b)=>r>t.left-6&&l<t.right+6&&b>t.top-6&&o<t.bottom+6;
+const covered=e=>{if(!e.dataset.from){const r=e.getBoundingClientRect();return hit(r.left,r.top,r.right,r.bottom)}const m=e.getScreenCTM(),n=e.getTotalLength();for(let i=0;i<=60;i++){const p=e.getPointAtLength(n*i/60).matrixTransform(m);if(hit(p.x,p.y,p.x,p.y))return true}return false};
+if([...svg.querySelectorAll("g[data-node],text,path[data-from]")].some(covered))root.classList.add("gppl-bar")};
+bar();addEventListener("load",bar,{signal:page.signal});
+const width=root.clientWidth,scale=0.7;if(width&&Math.min(width/home.w,height/home.h)<0.45){v={w:width/scale,h:height/scale,x:0,y:home.y};v.x=home.w<v.w?home.x+(home.w-v.w)/2:home.x;draw()}
+const point=(x,y)=>{const m=svg.getScreenCTM().inverse();return{x:x*m.a+m.e,y:y*m.d+m.f}};
+const zoom=(k,p)=>{const w=Math.min(home.w*4,Math.max(Math.min(home.w/20,(root.clientWidth||home.w)/3),v.w*k));k=w/v.w;v={x:p.x-(p.x-v.x)*k,y:p.y-(p.y-v.y)*k,w:w,h:v.h*k};draw()};
+const center=()=>({x:v.x+v.w/2,y:v.y+v.h/2});
+const save=()=>{const s=svg.cloneNode(true);s.setAttribute("viewBox",[home.x,home.y,home.w,home.h].join(" "));s.setAttribute("width",home.w);s.setAttribute("height",home.h);
+s.style.background="#fff";s.querySelectorAll(".gppl-on").forEach(e=>e.classList.remove("gppl-on"));
+const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"}));
+const a=document.createElement("a");a.href=url;a.download="model.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const act={in:()=>zoom(1/1.3,center()),out:()=>zoom(1.3,center()),fit:()=>{v={...home};draw()},save:save,split:split};
+root.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>act[e.dataset.act]()));
+svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.01),point(e.clientX,e.clientY))},{passive:false});
+svg.addEventListener("dblclick",e=>{e.preventDefault();zoom(e.shiftKey?1.6:1/1.6,point(e.clientX,e.clientY))});
+const fingers=new Map();let dragged=false;
+svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);dragged=true;root.classList.add("gppl-drag")});
+svg.addEventListener("pointermove",e=>{const last=fingers.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(fingers.size===1){const s=svg.getScreenCTM().a;v.x-=(now.x-last.x)/s;v.y-=(now.y-last.y)/s;draw()}
+else{const other=[...fingers].find(([id])=>id!==e.pointerId)[1],far=p=>Math.hypot(p.x-other.x,p.y-other.y);if(far(now)>0)zoom(far(last)/far(now),point((now.x+other.x)/2,(now.y+other.y)/2))}
+fingers.set(e.pointerId,now)});
+const stop=e=>{fingers.delete(e.pointerId);if(!fingers.size){dragged=false;root.classList.remove("gppl-drag")}};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+const move=(x,y)=>()=>{v.x+=x*v.w/10;v.y+=y*v.h/10;draw()};
+const keys={ArrowLeft:move(-1,0),ArrowRight:move(1,0),ArrowUp:move(0,-1),ArrowDown:move(0,1),"+":act.in,"=":act.in,"-":act.out,"0":act.fit};
+svg.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!keys[e.key])return;e.preventDefault();e.stopPropagation();keys[e.key]()});
+const note=document.createElement("div");note.className="gppl-note";note.setAttribute("role","status");root.appendChild(note);
+const tell=text=>{note.textContent=text;note.classList.toggle("gppl-on",!!text)};
+svg.querySelectorAll("[data-mark]").forEach(m=>{const text=m.querySelector("title").textContent;m.setAttribute("tabindex","0");m.setAttribute("role","note");m.setAttribute("aria-label",text);
+m.addEventListener("focus",()=>tell(text));m.addEventListener("blur",()=>tell(""));m.addEventListener("pointerup",()=>tell(text))});
+const nodes=svg.querySelectorAll("[data-node]"),edges=svg.querySelectorAll("[data-from]");
+nodes.forEach(n=>{const i=n.dataset.node;
+n.addEventListener("mouseenter",()=>{if(dragged)return;const on=new Set([i]);edges.forEach(e=>{const t=e.dataset.from===i||e.dataset.to===i;e.classList.toggle("gppl-on",t);if(t){on.add(e.dataset.from);on.add(e.dataset.to)}});nodes.forEach(m=>m.classList.toggle("gppl-on",on.has(m.dataset.node)));root.classList.add("gppl-focus")});
+n.addEventListener("mouseleave",()=>root.classList.remove("gppl-focus"))});
+})();
+</script></div><pre><code class="language-julia hljs">ts = range(-<span class="hljs-number">1</span>, <span class="hljs-number">1.5</span>; length = <span class="hljs-number">100</span>)
+draws = rand(rng, q_poisson, <span class="hljs-number">200</span>)
+rates = [exp(θ[<span class="hljs-number">1</span>] + θ[<span class="hljs-number">2</span>] * τ) <span class="hljs-keyword">for</span> τ <span class="hljs-keyword">in</span> ts, θ <span class="hljs-keyword">in</span> eachcol(draws)]
+lower, upper = [quantile(r, <span class="hljs-number">0.05</span>) <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> eachrow(rates)], [quantile(r, <span class="hljs-number">0.95</span>) <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> eachrow(rates)]
+middle = [exp(mean(q_poisson)[<span class="hljs-number">1</span>] + mean(q_poisson)[<span class="hljs-number">2</span>] * τ) <span class="hljs-keyword">for</span> τ <span class="hljs-keyword">in</span> ts]
+
+plot(ts, middle; ribbon = (middle .- lower, upper .- middle), fillalpha = <span class="hljs-number">0.3</span>, label = <span class="hljs-string">&quot;posterior rate (90%)&quot;</span>, xlabel = <span class="hljs-string">&quot;t&quot;</span>, ylabel = <span class="hljs-string">&quot;count&quot;</span>)
+plot!(ts, exp.(θ_true[<span class="hljs-number">1</span>] .+ θ_true[<span class="hljs-number">2</span>] .* ts); color = :black, linestyle = :dash, label = <span class="hljs-string">&quot;true rate&quot;</span>)
+scatter!(t, counts; label = <span class="hljs-string">&quot;observed counts&quot;</span>, color = :gray)
+</code></pre><p><img src="Bioassay Logistic Regression_20_1.png" alt/></p><h2 id="The-model-with-deterministic-nodes"><a class="docs-heading-anchor" href="#The-model-with-deterministic-nodes">The model with deterministic nodes</a><a id="The-model-with-deterministic-nodes-1"></a><a class="docs-heading-anchor-permalink" href="#The-model-with-deterministic-nodes" title="Permalink"></a></h2><p>The <code>BinomialLogistic</code> node combines the logistic function and the binomial. The model can also be written as it is on paper, with the probability of death a deterministic function of <span>$\theta$</span>, <span>$p = \sigma(\alpha + \beta x)$</span>. RxInfer has no binomial node, so each group of five animals becomes five Bernoulli trials. This gives the same posterior, because the binomial coefficient does not depend on <span>$\theta$</span>.</p><p>Two deterministic nodes are now between <span>$\theta$</span> and the data: RxInfer&#39;s <code>dot</code> node for the linear predictor, and a Delta node for <code>logistic</code>, a function that no package declares as a node. Both use the same rule fallback, which propagates the message from the observation back through their functions. <code>dot</code> still uses its exact rules where its messages are Gaussian, as in the direction from <span>$\theta$</span> towards the data. The posterior should equal the one from <code>BinomialLogistic</code>.</p><pre><code class="language-julia hljs">doses = reduce(vcat, [fill(x[i], n[i]) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> eachindex(x)])
+deaths = reduce(vcat, [[ones(y[i]); zeros(n[i] - y[i])] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> eachindex(x)])
+
+<span class="hljs-meta">@model</span> <span class="hljs-keyword">function</span> bioassay_trials(y, doses, prior)
+    θ ~ prior
+    <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> eachindex(y)
+        p[j] := logistic(dot([<span class="hljs-number">1.0</span>, doses[j]], θ))
+        y[j] ~ Bernoulli(p[j])
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+result_trials = infer(
+    model = bioassay_trials(doses = doses, prior = prior_θ),
+    data = (y = deaths,),
+    fallback = LocalLaplace(),
+    free_energy = <span class="hljs-literal">true</span>,
+    report = <span class="hljs-literal">true</span>,
+)
+
+q_trials = result_trials.posteriors[:θ]
+println(<span class="hljs-string">&quot;max |mean difference to the fused node|       = &quot;</span>, maximum(abs, mean(q_trials) - mean(q_θ)))
+println(<span class="hljs-string">&quot;max |covariance difference to the fused node| = &quot;</span>, maximum(abs, cov(q_trials) - cov(q_θ)))
+</code></pre><pre><code class="nohighlight hljs">max |mean difference to the fused node|       = 4.063782199636989e-9
+max |covariance difference to the fused node| = 2.536334875458124e-8</code></pre><p>This is the structure of <code>bioassay_trials</code>:</p><pre><code class="language-julia hljs">result_trials.model.structure
+</code></pre><div class="gppl-view" id="gppl-view-2-522b0055c4467cdf"><style>.gppl-view{position:relative;border:1px solid #d0d7de;border-radius:8px;background:#fff;overflow:hidden;max-width:100%}
+.gppl-view svg,.gppl-view img{display:block;max-width:100%;margin:0 auto}
+.gppl-view.gppl-live svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gppl-view.gppl-drag svg{cursor:grabbing}
+.gppl-view .gppl-tools{display:none;position:absolute;top:8px;right:8px;gap:4px}
+.gppl-view.gppl-live .gppl-tools{display:flex}
+.gppl-view.gppl-bar{padding-top:40px}
+.gppl-view svg:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+.gppl-view .gppl-note{display:none;position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px}
+.gppl-view .gppl-note.gppl-on{display:block}
+.gppl-view .gppl-tools button{all:unset;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;text-align:center;line-height:26px;font:14px/26px system-ui,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer}
+.gppl-view .gppl-tools button:hover{background:#eaeef2}
+.gppl-view .gppl-tools button:focus-visible{outline:2px solid #0969da}
+.gppl-view [data-node],.gppl-view [data-from]{transition:opacity .12s}
+.gppl-view.gppl-focus [data-node]:not(.gppl-on),.gppl-view.gppl-focus [data-from]:not(.gppl-on){opacity:.18}
+.gppl-view.gppl-dark{background:#0d1117;border-color:#30363d}
+.gppl-dark .gppl-note{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button:hover{background:#30363d}
+.gppl-dark svg [fill="#ffffff"]:not(text){fill:#0d1117}
+.gppl-dark svg [stroke="#ffffff"]{stroke:#0d1117}
+.gppl-dark svg [fill="#ddf4ff"]{fill:#0c2d4a}
+.gppl-dark svg [stroke="#0969da"]{stroke:#4493f8}
+.gppl-dark svg [fill="#d0d7de"]{fill:#3d444d}
+.gppl-dark svg [stroke="#1f2328"]{stroke:#c9d1d9}
+.gppl-dark svg [fill="#1f2328"]{fill:#e6edf3}
+.gppl-dark svg [fill="#57606a"]{fill:#9198a1}
+.gppl-dark svg [stroke="#8d96a0"]{stroke:#656c76}
+.gppl-dark svg [stroke="#6e7781"]{stroke:#8b949e}
+.gppl-dark svg [fill="#6e7781"]{fill:#8b949e}
+.gppl-dark svg [stroke="#8250df"]{stroke:#ab7df8}
+.gppl-dark svg [fill="#8250df"]{fill:#ab7df8}
+.gppl-dark svg [fill="#fff1e5"]{fill:#4a2a10}
+.gppl-dark svg [fill="#bc4c00"]{fill:#ffa657}
+.gppl-dark svg [stroke="#bc4c00"]{stroke:#ffa657}
+.gppl-dark svg [fill="#ffeff7"]{fill:#42182f}
+.gppl-dark svg [fill="#bf3989"]{fill:#ff8bc7}
+.gppl-dark svg [stroke="#bf3989"]{stroke:#ff8bc7}
+.gppl-dark svg [stroke="#1a7f37"]{stroke:#3fb950}
+.gppl-dark svg [fill="#1a7f37"]{fill:#3fb950}
+.gppl-dark svg [fill="#0a5cff"]{fill:#5b93ff}
+.gppl-dark svg [stroke="#0a5cff"]{stroke:#5b93ff}
+.gppl-dark svg [fill="#e6261f"]{fill:#ff6a61}
+.gppl-dark svg [stroke="#e6261f"]{stroke:#ff6a61}
+.gppl-dark svg [fill="#00915a"]{fill:#35c488}
+.gppl-dark svg [stroke="#00915a"]{stroke:#35c488}
+.gppl-dark svg [fill="#c47f00"]{fill:#ffb400}
+.gppl-dark svg [stroke="#c47f00"]{stroke:#ffb400}
+.gppl-dark svg [fill="#8a3ffc"]{fill:#b58cff}
+.gppl-dark svg [stroke="#8a3ffc"]{stroke:#b58cff}
+.gppl-dark svg [fill="#00889e"]{fill:#3cc7dd}
+.gppl-dark svg [stroke="#00889e"]{stroke:#3cc7dd}
+</style><img alt="The structure of the model" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDguNCIgaGVpZ2h0PSI3MzguMCIgdmlld0JveD0iLTEyLjAgLTEyLjAgMjQ4LjQgNzM4LjAiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsU0ZNb25vLVJlZ3VsYXIsTWVubG8sbW9ub3NwYWNlIj48cmVjdCB4PSItMTIuMCIgeT0iLTEyLjAiIHdpZHRoPSIyNDguNCIgaGVpZ2h0PSI3MzguMCIgZmlsbD0iI2ZmZmZmZiIvPjxkZWZzPjxtYXJrZXIgaWQ9ImdwcGwtYXJyb3ciIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzZlNzc4MSIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImdwcGwtZWFybGllciIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjODI1MGRmIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1saW5rIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiMxYTdmMzciLz48L21hcmtlcj48L2RlZnM+PHJlY3QgeD0iMzMuNiIgeT0iMTM4LjAiIHdpZHRoPSIxODguOCIgaGVpZ2h0PSI1NzYuMCIgcng9IjgiIGZpbGw9IiM4MjUwZGYiIGZpbGwtb3BhY2l0eT0iMC4wNSIgc3Ryb2tlPSIjODI1MGRmIiBzdHJva2Utb3BhY2l0eT0iMC41Ii8+PHBhdGggZGF0YS1mcm9tPSIxIiBkYXRhLXRvPSI1IiBkPSJNOTIuNSwzMC4wQzkyLjUsNjAuMCA5Mi41LDYwLjAgOTIuNSw5MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjIiIGRhdGEtdG89IjciIGQ9Ik05Mi41LDIyNC4wQzkyLjUsMjU0LjAgOTIuNSwyNTQuMCA5Mi41LDI4NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjMiIGRhdGEtdG89IjYiIGQ9Ik05Mi41LDM4OC4wQzkyLjUsNDE4LjAgOTIuNSw0MTguMCA5Mi41LDQ0OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjQiIGRhdGEtdG89IjgiIGQ9Ik05Mi41LDU4Mi4wQzkyLjUsNjEyLjAgOTIuNSw2MTIuMCA5Mi41LDY0Mi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjUiIGRhdGEtdG89IjIiIGQ9Ik05Mi41LDEyMC4wQzkyLjUsMTUwLjAgOTIuNSwxNTAuMCA5Mi41LDE4MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjciIGRhdGEtdG89IjMiIGQ9Ik05Mi41LDI5OC4wQzkyLjUsMzI4LjAgOTIuNSwzMjguMCA5Mi41LDM1OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjYiIGRhdGEtdG89IjQiIGQ9Ik05Mi41LDQ5Mi4wQzkyLjUsNTIyLjAgOTIuNSw1MjIuMCA5Mi41LDU1Mi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48dGV4dCB4PSI5Mi41IiB5PSIxNjkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW4yPC90ZXh0Pjx0ZXh0IHg9IjkyLjUiIHk9IjM0Ny4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjwvdGV4dD48dGV4dCB4PSI5Mi41IiB5PSI1NDEuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+cDwvdGV4dD48dGV4dCB4PSI0MS42IiB5PSI3MDguMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM4MjUwZGYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5mb3IgaiBpbiBlYWNoaW5kZXgoeSkgIMOXIDIwPC90ZXh0PjxnIGRhdGEtbm9kZT0iMSI+PHRpdGxlPs64IH4gcHJpb3I8L3RpdGxlPjxyZWN0IHg9IjAuMCIgeT0iMC4wIiB3aWR0aD0iMTg1LjAiIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iOTIuNSIgeT0iMTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5Ndk5vcm1hbE1lYW5Db3ZhcmlhbmNlPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjIiPjx0aXRsZT5wW2pdIDo9IGxvZ2lzdGljKGRvdChbMS4wLCBkb3Nlc1tqXV0sIM64KSk8L3RpdGxlPjxyZWN0IHg9IjU4LjEiIHk9IjE4MC4wIiB3aWR0aD0iNjguOCIgaGVpZ2h0PSI0NC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI5Mi41IiB5PSIxOTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5kb3Q8L3RleHQ+PHRleHQgeD0iOTIuNSIgeT0iMjEzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+aW4xID0g4oCmPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjMiPjx0aXRsZT5wW2pdIDo9IGxvZ2lzdGljKGRvdChbMS4wLCBkb3Nlc1tqXV0sIM64KSk8L3RpdGxlPjxyZWN0IHg9IjUxLjIiIHk9IjM1OC4wIiB3aWR0aD0iODIuNiIgaGVpZ2h0PSIzMC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI5Mi41IiB5PSIzNzcuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5sb2dpc3RpYzwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI0Ij48dGl0bGU+eVtqXSB+IEJlcm5vdWxsaShwW2pdKTwvdGl0bGU+PHJlY3QgeD0iNDcuNiIgeT0iNTUyLjAiIHdpZHRoPSI4OS45IiBoZWlnaHQ9IjMwLjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjkyLjUiIHk9IjU3MS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPkJlcm5vdWxsaTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI1Ij48dGl0bGU+zrg8L3RpdGxlPjxyZWN0IHg9IjcwLjUiIHk9IjkwLjAiIHdpZHRoPSI0NC4wIiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI5Mi41IiB5PSIxMDkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij7OuDwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI2Ij48dGl0bGU+cFtqXTwvdGl0bGU+PHJlY3QgeD0iNTguMSIgeT0iNDQ4LjAiIHdpZHRoPSI2OC44IiBoZWlnaHQ9IjQ0LjAiIHJ4PSIyMi4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI5Mi41IiB5PSI0NjcuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5wW2pdPC90ZXh0Pjx0ZXh0IHg9IjkyLjUiIHk9IjQ4MS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPnBbMToyMF08L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iNyI+PHRpdGxlPjwvdGl0bGU+PHJlY3QgeD0iODUuNSIgeT0iMjg0LjAiIHdpZHRoPSIxNC4wIiBoZWlnaHQ9IjE0LjAiIHJ4PSI3LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzhkOTZhMCIgb3BhY2l0eT0iMSIvPjwvZz48ZyBkYXRhLW5vZGU9IjgiPjx0aXRsZT55W2pdPC90aXRsZT48cmVjdCB4PSI1OC4xIiB5PSI2NDIuMCIgd2lkdGg9IjY4LjgiIGhlaWdodD0iNDQuMCIgcng9IjIyLjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjkyLjUiIHk9IjY2MS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnlbal08L3RleHQ+PHRleHQgeD0iOTIuNSIgeT0iNjc1LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+eVsxOjIwXTwvdGV4dD48L2c+PC9zdmc+"><script>(function(){
+const root=document.getElementById("gppl-view-2-522b0055c4467cdf");if(!root||root.classList.contains("gppl-live"))return;
+const img=root.querySelector("img");const code=new TextDecoder().decode(Uint8Array.from(atob(img.src.split(",")[1]),c=>c.charCodeAt(0)));
+const parsed=new DOMParser().parseFromString(code,"image/svg+xml");if(parsed.querySelector("parsererror"))return;
+const svg=document.importNode(parsed.documentElement,true);
+svg.querySelectorAll("marker").forEach(m=>{const id=m.id,own=id+"-gppl-view-2-522b0055c4467cdf";m.id=own;svg.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(e=>e.setAttribute("marker-end",`url(#${own})`))});
+svg.setAttribute("role","group");svg.setAttribute("aria-label",img.alt+". Arrow keys move the picture, + and - zoom, 0 shows the complete model.");svg.setAttribute("tabindex","0");
+img.replaceWith(svg);
+const parts=[...svg.querySelectorAll("[data-constraints]")],splitTitle="Cut each factor into the clusters of the constraints";let cutted=false;
+const split=()=>{cutted=!cutted;parts.forEach(e=>{if((e.dataset.constraints==="clusters")===cutted)e.removeAttribute("display");else e.setAttribute("display","none")});
+const e=root.querySelector("[data-act=split]");e.textContent=cutted?"Areas":"Clusters";e.title=cutted?"Show the variables that stay joint as areas":splitTitle;e.setAttribute("aria-label",e.title);bar()};
+const tools=document.createElement("div");tools.className="gppl-tools";root.appendChild(tools);
+[["in","+","Zoom in (Ctrl or ⌘ and scroll)"],["out","−","Zoom out"],["fit","Fit","Show the complete model"],["save","↓ SVG","Download the complete picture as an SVG file"],...(parts.length?[["split","Clusters",splitTitle]]:[])].forEach(([act,text,title])=>{
+const e=document.createElement("button");e.dataset.act=act;e.textContent=text;e.title=title;e.setAttribute("aria-label",title);tools.appendChild(e)});
+const b=svg.viewBox.baseVal;const home={x:b.x,y:b.y,w:b.width,h:b.height};let v={...home};
+const height=Math.min(home.h,560);root.style.height=height+"px";root.classList.add("gppl-live");
+const draw=()=>svg.setAttribute("viewBox",[v.x,v.y,v.w,v.h].join(" "));
+const paint=document.createElement("canvas").getContext("2d",{willReadFrequently:true});const page=new AbortController(),watch=[];
+const theme=()=>{if(!root.isConnected){page.abort();watch.forEach(o=>o.disconnect());return}
+paint.fillStyle=getComputedStyle(root.parentElement).color;paint.fillRect(0,0,1,1);const [r,g,b]=paint.getImageData(0,0,1,1).data;root.classList.toggle("gppl-dark",.299*r+.587*g+.114*b>140)};
+const later=()=>{theme();setTimeout(theme,300)};
+theme();addEventListener("load",later,{signal:page.signal});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later,{signal:page.signal});
+[document.documentElement,document.body].forEach(e=>{const o=new MutationObserver(later);o.observe(e,{attributes:true});watch.push(o)});
+const bar=()=>{root.classList.remove("gppl-bar");const t=root.querySelector(".gppl-tools").getBoundingClientRect();if(!t.width)return;const hit=(l,o,r,b)=>r>t.left-6&&l<t.right+6&&b>t.top-6&&o<t.bottom+6;
+const covered=e=>{if(!e.dataset.from){const r=e.getBoundingClientRect();return hit(r.left,r.top,r.right,r.bottom)}const m=e.getScreenCTM(),n=e.getTotalLength();for(let i=0;i<=60;i++){const p=e.getPointAtLength(n*i/60).matrixTransform(m);if(hit(p.x,p.y,p.x,p.y))return true}return false};
+if([...svg.querySelectorAll("g[data-node],text,path[data-from]")].some(covered))root.classList.add("gppl-bar")};
+bar();addEventListener("load",bar,{signal:page.signal});
+const width=root.clientWidth,scale=0.7;if(width&&Math.min(width/home.w,height/home.h)<0.45){v={w:width/scale,h:height/scale,x:0,y:home.y};v.x=home.w<v.w?home.x+(home.w-v.w)/2:home.x;draw()}
+const point=(x,y)=>{const m=svg.getScreenCTM().inverse();return{x:x*m.a+m.e,y:y*m.d+m.f}};
+const zoom=(k,p)=>{const w=Math.min(home.w*4,Math.max(Math.min(home.w/20,(root.clientWidth||home.w)/3),v.w*k));k=w/v.w;v={x:p.x-(p.x-v.x)*k,y:p.y-(p.y-v.y)*k,w:w,h:v.h*k};draw()};
+const center=()=>({x:v.x+v.w/2,y:v.y+v.h/2});
+const save=()=>{const s=svg.cloneNode(true);s.setAttribute("viewBox",[home.x,home.y,home.w,home.h].join(" "));s.setAttribute("width",home.w);s.setAttribute("height",home.h);
+s.style.background="#fff";s.querySelectorAll(".gppl-on").forEach(e=>e.classList.remove("gppl-on"));
+const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"}));
+const a=document.createElement("a");a.href=url;a.download="model.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const act={in:()=>zoom(1/1.3,center()),out:()=>zoom(1.3,center()),fit:()=>{v={...home};draw()},save:save,split:split};
+root.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>act[e.dataset.act]()));
+svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.01),point(e.clientX,e.clientY))},{passive:false});
+svg.addEventListener("dblclick",e=>{e.preventDefault();zoom(e.shiftKey?1.6:1/1.6,point(e.clientX,e.clientY))});
+const fingers=new Map();let dragged=false;
+svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);dragged=true;root.classList.add("gppl-drag")});
+svg.addEventListener("pointermove",e=>{const last=fingers.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(fingers.size===1){const s=svg.getScreenCTM().a;v.x-=(now.x-last.x)/s;v.y-=(now.y-last.y)/s;draw()}
+else{const other=[...fingers].find(([id])=>id!==e.pointerId)[1],far=p=>Math.hypot(p.x-other.x,p.y-other.y);if(far(now)>0)zoom(far(last)/far(now),point((now.x+other.x)/2,(now.y+other.y)/2))}
+fingers.set(e.pointerId,now)});
+const stop=e=>{fingers.delete(e.pointerId);if(!fingers.size){dragged=false;root.classList.remove("gppl-drag")}};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+const move=(x,y)=>()=>{v.x+=x*v.w/10;v.y+=y*v.h/10;draw()};
+const keys={ArrowLeft:move(-1,0),ArrowRight:move(1,0),ArrowUp:move(0,-1),ArrowDown:move(0,1),"+":act.in,"=":act.in,"-":act.out,"0":act.fit};
+svg.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!keys[e.key])return;e.preventDefault();e.stopPropagation();keys[e.key]()});
+const note=document.createElement("div");note.className="gppl-note";note.setAttribute("role","status");root.appendChild(note);
+const tell=text=>{note.textContent=text;note.classList.toggle("gppl-on",!!text)};
+svg.querySelectorAll("[data-mark]").forEach(m=>{const text=m.querySelector("title").textContent;m.setAttribute("tabindex","0");m.setAttribute("role","note");m.setAttribute("aria-label",text);
+m.addEventListener("focus",()=>tell(text));m.addEventListener("blur",()=>tell(""));m.addEventListener("pointerup",()=>tell(text))});
+const nodes=svg.querySelectorAll("[data-node]"),edges=svg.querySelectorAll("[data-from]");
+nodes.forEach(n=>{const i=n.dataset.node;
+n.addEventListener("mouseenter",()=>{if(dragged)return;const on=new Set([i]);edges.forEach(e=>{const t=e.dataset.from===i||e.dataset.to===i;e.classList.toggle("gppl-on",t);if(t){on.add(e.dataset.from);on.add(e.dataset.to)}});nodes.forEach(m=>m.classList.toggle("gppl-on",on.has(m.dataset.node)));root.classList.add("gppl-focus")});
+n.addEventListener("mouseleave",()=>root.classList.remove("gppl-focus"))});
+})();
+</script></div><p>The report of this model shows how the two deterministic nodes were handled:</p><ul><li>Towards its output, <code>dot</code> uses its exact rule, because its input there is the Gaussian message from <span>$\theta$</span>.</li><li>Towards <span>$\theta$</span>, the rule fallback runs. The message there comes from <code>logistic</code> and is a log-density.</li></ul><p>The note in the report says why that message was not projected: the likelihood of a single Bernoulli observation has no mode.</p><p>The header of <span>$\theta$</span> gives a log-normaliser, <code>log Z</code>, of about 4.59, which is not the log-evidence of these trials. Each message towards <span>$\theta$</span> is the message of a <code>Bernoulli</code> node towards <span>$p$</span>, the density <span>$\mathrm{Beta}(2, 1)$</span> or <span>$\mathrm{Beta}(1, 2)$</span>, pulled back through <code>logistic</code>, and keeps the normalising constant of that Beta, a factor of 2. Laplace&#39;s normaliser includes these 20 factors: it is the Laplace evidence of the trials, about <span>$-9.27$</span> (the <span>$-5.36$</span> of the first model without the binomial coefficients, <span>$\log 50$</span>), plus <span>$20 \log 2 \approx 13.86$</span>.</p><pre><code class="language-julia hljs">result_trials.report.approximations
+</code></pre><pre><code class="nohighlight hljs">  Approximations: 22 of 22 posteriors approximated, no warnings, 1 note
+                                                 Diagnostics
+╭──────┬───────────────┬─────────────────────────────────────────────────────────────────────────────────────╮
+│      │ where         │ what                                                                                │
+├──────┼───────────────┼─────────────────────────────────────────────────────────────────────────────────────┤
+│ note │ · (anonymous) │ 20 messages had no mode and stayed log-densities, pulled back through the next node │
+╰──────┴───────────────┴─────────────────────────────────────────────────────────────────────────────────────╯
+
+                                     Approximated posteriors
+╭──────────────────────────────┬─────────┬───────┬──────────┬───────────────────────────────────╮
+│ Messages from                │ towards │ exact │ fallback │ expectations                      │
+├──────────────────────────────┴─────────┴───────┴──────────┴───────────────────────────────────┤
+│ · (anonymous): Laplace, converged in 3 iterations, log Z = 0.6723                             │
+├──────────────────────────────┬─────────┬───────┬──────────┬───────────────────────────────────┤
+│ · := dot(…, θ)               │ out     │ 20    │ 0        │                                   │
+│ p[1:20] := logistic(·)       │ in[1]   │ 0     │ 20       │                                   │
+├──────────────────────────────┴─────────┴───────┴──────────┴───────────────────────────────────┤
+│ p[1:20]: Laplace, 20 of 20 converged, 4 to 9 iterations                                       │
+├──────────────────────────────┬─────────┬───────┬──────────┬───────────────────────────────────┤
+│ y[1:20] ~ Bernoulli(p[1:20]) │ p       │ 20    │ 0        │                                   │
+│ p[1:20] := logistic(·)       │ out     │ 0     │ 20       │ NormalMeanVariance → GaussHermite │
+├──────────────────────────────┴─────────┴───────┴──────────┴───────────────────────────────────┤
+│ θ: Laplace, converged in 9 iterations, log Z = 4.591                                          │
+├──────────────────────────────┬─────────┬───────┬──────────┬───────────────────────────────────┤
+│ θ ~ MvNormalMeanCovariance   │ out     │ 2     │ 0        │                                   │
+│ · := dot(…, θ)               │ in2     │ 0     │ 20       │ exact                             │
+╰──────────────────────────────┴─────────┴───────┴──────────┴───────────────────────────────────╯
+
+                        Joints and energies by the fallback
+╭────────────────────────┬─────────────────────┬───────┬──────────────────────────╮
+│ Node                   │ computed            │ times │ how                      │
+├────────────────────────┼─────────────────────┼───────┼──────────────────────────┤
+│ p[1:20] := logistic(·) │ joint of (in)       │ 20    │ joint Laplace, converged │
+│ · := dot(…, θ)         │ joint of (in1, in2) │ 20    │ joint Laplace, converged │
+╰────────────────────────┴─────────────────────┴───────┴──────────────────────────╯
+
+    Expectations: DoubleExponential, ExactSum, GaussHermite, UnconstrainedLegendre, QuantileLegendre</code></pre><p>This version of the model also has a free energy. The belief of each <span>$p_j$</span> is a product of the Gaussian that the Delta node sends and the Beta that the <code>Bernoulli</code> node sends, and its domain is the narrower of the two, the interval <span>$(0, 1)$</span>, so its Laplace approximation is a logit-normal and the average energy of the <code>Bernoulli</code> node, which needs <span>$\mathbb{E}[\log p]$</span>, is defined. The trials leave out the binomial coefficients of the first model, <span>$\log 50$</span> in total, so the two free energies are comparable once those are added:</p><pre><code class="language-julia hljs">free_energy_trials = last(result_trials.free_energy)
+println(<span class="hljs-string">&quot;free energy: trials = &quot;</span>, round(free_energy_trials; digits = <span class="hljs-number">3</span>), <span class="hljs-string">&quot;,  first model + log 50 = &quot;</span>, round(free_energy + log(<span class="hljs-number">50</span>); digits = <span class="hljs-number">3</span>))
+</code></pre><pre><code class="nohighlight hljs">free energy: trials = 11.384,  first model + log 50 = 10.319</code></pre><p>The free energy of the trials is about one nat higher. It is a Bethe free energy over <span>$\theta$</span> and over the 20 probabilities and linear predictors, whose beliefs <code>LocalLaplace()</code> projects one at a time, so they need not agree with the belief of <span>$\theta$</span>. In the first model, <span>$\theta$</span> is the only latent variable, and the free energy is that of its Gaussian alone.</p><h2 id="Summary"><a class="docs-heading-anchor" href="#Summary">Summary</a><a id="Summary-1"></a><a class="docs-heading-anchor-permalink" href="#Summary" title="Permalink"></a></h2><p>With one keyword, RxInfer ran a Laplace approximation in two non-conjugate models without hand-written message update rules, constraints or initialisation, and <code>report = true</code> showed what was approximated. The result agrees with a Laplace approximation of the hand-written posterior to numerical precision, and the log-normaliser of the posterior is the Laplace approximation of the evidence. With <code>fallback = NaturalGradientPropagation()</code>, the result is the variational Gaussian that <code>gaussian_variational</code> finds by hand, which has a lower free energy.</p><p>The Laplace approximation is centred at the mode and uses the local curvature, so it misses the skew of the posterior in <span>$\beta$</span>. It underestimates the posterior mean of <span>$\beta$</span> by about a third, and its free energy is about one nat above the exact <span>$-\log p(y)$</span>. Because a Gaussian is symmetric, it also puts a few percent of its mass on <span>$\beta &lt; 0$</span>, which the data rule out, and this widens the interval of the LD50. The variational Gaussian from <code>NaturalGradientPropagation()</code> moves the mean of <span>$\beta$</span> close to the exact one. Expectation propagation, <code>fallback = ExpectationPropagation()</code>, matches the moments of each likelihood message against the rest of the posterior; the <em>Poisson Count Series</em> and <em>Stochastic Volatility</em> examples use it.</p><p>Two limitations remain:</p><ul><li>In the model written with deterministic nodes, the free energy is a Bethe free energy over beliefs projected one at a time, about one nat above that of the first model. RxInfer also has no <code>Binomial</code> node, so the trials are observed one by one.</li><li><p class="math-container">\[\theta\]</p>is a single two-dimensional variable. With separate scalar variables <span>$\alpha$</span> and <span>$\beta$</span>, the graph would have loops, and the messages between them would not carry their strong posterior correlation.</li></ul><hr/><div class="admonition is-info" id="Contributing-ed99edef2eb71018"><header class="admonition-header">Contributing<a class="admonition-anchor" href="#Contributing-ed99edef2eb71018" title="Permalink"></a></header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><div class="admonition is-compat" id="Environment-ff396b893972ebd3"><header class="admonition-header">Environment<a class="admonition-anchor" href="#Environment-ff396b893972ebd3" title="Permalink"></a></header><div class="admonition-body"><p>This example was executed in a clean, isolated environment. Below are the exact package versions used:</p><p>For reproducibility:</p><ul><li>Use the same package versions when running locally</li><li>Report any issues with package compatibility</li></ul></div></div><pre><code class="nohighlight hljs">Status `/tmp/jl_0pngd6/Project.toml`
+  [b4ee3484] BayesBase v1.7.0
+⌃ [31c24e10] Distributions v0.25.134
+  [9cdca625] ExpectationApproximations v1.2.0
+  [91a5bcdd] Plots v1.41.11
+  [08abe8d2] PrettyTables v3.5.1
+  [86711068] RxInfer v6.4.0
+  [276daf66] SpecialFunctions v2.9.2
+  [860ef19b] StableRNGs v1.1.0
+⌅ [4c63d2b9] StatsFuns v1.5.3
+  [37e2e46d] LinearAlgebra v1.13.0
+Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated`
+</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../bayesian_neural_network/">« Bayesian Neural Network</a><a class="docs-footer-nextpage" href="../constrained_variables/">Constrained Variables »</a><div class="flexbox-break"></div><p class="footer-message">Created in <a href="https://biaslab.github.io/">BIASlab</a>, maintained by <a href="https://github.com/ReactiveBayes">ReactiveBayes</a>, powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 25 December 2026 15:32">Friday 25 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

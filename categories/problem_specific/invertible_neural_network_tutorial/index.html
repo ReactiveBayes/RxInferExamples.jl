@@ -1,36 +1,41 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Invertible Neural Network Tutorial · RxInfer.jl Examples</title><meta name="title" content="Invertible Neural Network Tutorial · RxInfer.jl Examples"/><meta property="og:title" content="Invertible Neural Network Tutorial · RxInfer.jl Examples"/><meta property="twitter:title" content="Invertible Neural Network Tutorial · RxInfer.jl Examples"/><meta name="description" content="A repository of examples and tutorials for RxInfer.jl, a Julia package for reactive message passing inference in probabilistic models."/><meta property="og:description" content="A repository of examples and tutorials for RxInfer.jl, a Julia package for reactive message passing inference in probabilistic models."/><meta property="twitter:description" content="A repository of examples and tutorials for RxInfer.jl, a Julia package for reactive message passing inference in probabilistic models."/><meta property="og:url" content="https://examples.rxinfer.ml/categories/problem_specific/invertible_neural_network_tutorial/"/><meta property="twitter:url" content="https://examples.rxinfer.ml/categories/problem_specific/invertible_neural_network_tutorial/"/><link rel="canonical" href="https://examples.rxinfer.ml/categories/problem_specific/invertible_neural_network_tutorial/"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-GMFX620VEP"></script><script>  window.dataLayer = window.dataLayer || [];
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Invertible Neural Network Tutorial · RxInfer.jl Examples</title><meta name="title" content="Invertible Neural Network Tutorial · RxInfer.jl Examples"/><meta property="og:title" content="Invertible Neural Network Tutorial · RxInfer.jl Examples"/><meta property="twitter:title" content="Invertible Neural Network Tutorial · RxInfer.jl Examples"/><meta name="description" content="Invertible neural networks: a tutorial with RxInfer.jl\nAn example of variational Bayesian Inference with invertible neural networks. Reference: Bart van Erp, Hybrid Inference with Invertible Neural Networks in Factor Graphs.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="og:description" content="Invertible neural networks: a tutorial with RxInfer.jl\nAn example of variational Bayesian Inference with invertible neural networks. Reference: Bart van Erp, Hybrid Inference with Invertible Neural Networks in Factor Graphs.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="twitter:description" content="Invertible neural networks: a tutorial with RxInfer.jl\nAn example of variational Bayesian Inference with invertible neural networks. Reference: Bart van Erp, Hybrid Inference with Invertible Neural Networks in Factor Graphs.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="og:url" content="https://examples.rxinfer.com/categories/problem_specific/invertible_neural_network_tutorial/"/><meta property="twitter:url" content="https://examples.rxinfer.com/categories/problem_specific/invertible_neural_network_tutorial/"/><link rel="canonical" href="https://examples.rxinfer.com/categories/problem_specific/invertible_neural_network_tutorial/"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-GMFX620VEP"></script><script>  window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-GMFX620VEP', {'page_path': location.pathname + location.search + location.hash});
-</script><script data-outdated-warner src="../../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.050/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../../assets/documenter.js"></script><script src="../../../search_index.js"></script><script src="../../../siteinfo.js"></script><script src="../../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../../assets/themeswap.js"></script><link href="../../../assets/theme.css" rel="stylesheet" type="text/css"/><link href="../../../assets/header.css" rel="stylesheet" type="text/css"/><script src="../../../assets/header.js"></script><script src="../../../assets/chat.js"></script><link href="../../../assets/favicon.ico" rel="icon" type="image/x-icon"/>
+</script><script data-outdated-warner src="../../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../../assets/documenter.js"></script><script src="../../../search_index.js"></script><script src="../../../siteinfo.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../../assets/themeswap.js"></script><link href="../../../assets/theme.css" rel="stylesheet" type="text/css"/><link href="../../../assets/header.css" rel="stylesheet" type="text/css"/><script src="../../../assets/header.js"></script><script src="../../../assets/chat.js"></script><link href="../../../assets/favicon.ico" rel="icon" type="image/x-icon"/>
     <meta property="og:title" content="Invertible neural networks: a tutorial - RxInfer Examples">
     <meta name="description" content="An example of variational Bayesian Inference with invertible neural networks. Reference: Bart van Erp, Hybrid Inference with Invertible Neural Networks in Factor Graphs.
 ">
     <meta property="og:description" content="An example of variational Bayesian Inference with invertible neural networks. Reference: Bart van Erp, Hybrid Inference with Invertible Neural Networks in Factor Graphs.
 ">
     <meta name="keywords" content="rxinfer, julia, bayesian inference, examples, probabilistic programming, message passing, probabilistic numerics, variational inference, belief propagation, problem specific, neural networks, invertible networks, hybrid inference">
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://examples.rxinfer.ml/sitemap.xml">
-    </head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../../"><img class="docs-light-only" src="../../../assets/logo.svg" alt="RxInfer.jl Examples logo"/><img class="docs-dark-only" src="../../../assets/logo-dark.svg" alt="RxInfer.jl Examples logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../../../">RxInfer.jl Examples</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../../">Home</a></li><li><a class="tocitem" href="../../../how_to_contribute/">How to contribute</a></li><li><a class="tocitem" href="../../../autogenerated/list_of_examples/">List of Examples</a></li><li><span class="tocitem">Basic Examples</span><ul><li><a class="tocitem" href="../../basic_examples/bayesian_binomial_regression/">Bayesian Binomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_linear_regression/">Bayesian Linear Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_multinomial_regression/">Bayesian Multinomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/coin_toss_model/">Coin Toss Model</a></li><li><a class="tocitem" href="../../basic_examples/feature_functions_in_bayesian_regression/">Feature Functions In Bayesian Regression</a></li><li><a class="tocitem" href="../../basic_examples/hidden_markov_model/">Hidden Markov Model</a></li><li><a class="tocitem" href="../../basic_examples/kalman_filtering_and_smoothing/">Kalman Filtering And Smoothing</a></li><li><a class="tocitem" href="../../basic_examples/pomdp_control/">Pomdp Control</a></li><li><a class="tocitem" href="../../basic_examples/predicting_bike_rental_demand/">Predicting Bike Rental Demand</a></li></ul></li><li><span class="tocitem">Advanced Examples</span><ul><li><a class="tocitem" href="../../advanced_examples/active_inference_mountain_car/">Active Inference Mountain Car</a></li><li><a class="tocitem" href="../../advanced_examples/advanced_tutorial/">Advanced Tutorial</a></li><li><a class="tocitem" href="../../advanced_examples/assessing_people_skills/">Assessing People Skills</a></li><li><a class="tocitem" href="../../advanced_examples/chance_constraints/">Chance Constraints</a></li><li><a class="tocitem" href="../../advanced_examples/conjugate-computational_variational_message_passing/">Conjugate-Computational Variational Message Passing</a></li><li><a class="tocitem" href="../../advanced_examples/drone_dynamics/">Drone Dynamics</a></li><li><a class="tocitem" href="../../advanced_examples/global_parameter_optimisation/">Global Parameter Optimisation</a></li><li><a class="tocitem" href="../../advanced_examples/gp_regression_by_ssm/">Gp Regression By Ssm</a></li><li><a class="tocitem" href="../../advanced_examples/infinite_data_stream/">Infinite Data Stream</a></li><li><a class="tocitem" href="../../advanced_examples/multi-agent_trajectory_planning/">Multi-Agent Trajectory Planning</a></li><li><a class="tocitem" href="../../advanced_examples/nonlinear_sensor_fusion/">Nonlinear Sensor Fusion</a></li><li><a class="tocitem" href="../../advanced_examples/robotic_arm/">Robotic Arm</a></li></ul></li><li><span class="tocitem">Problem Specific</span><ul><li><a class="tocitem" href="../autoregressive_models/">Autoregressive Models</a></li><li><a class="tocitem" href="../gamma_mixture/">Gamma Mixture</a></li><li><a class="tocitem" href="../gaussian_mixture/">Gaussian Mixture</a></li><li><a class="tocitem" href="../hierarchical_gaussian_filter/">Hierarchical Gaussian Filter</a></li><li class="is-active"><a class="tocitem" href>Invertible Neural Network Tutorial</a><ul class="internal"><li><a class="tocitem" href="#Introduction"><span>Introduction</span></a></li><li><a class="tocitem" href="#Model-specification"><span>Model specification</span></a></li><li><a class="tocitem" href="#Model-compilation"><span>Model compilation</span></a></li><li><a class="tocitem" href="#Probabilistic-inference"><span>Probabilistic inference</span></a></li><li><a class="tocitem" href="#Parameter-estimation"><span>Parameter estimation</span></a></li></ul></li><li><a class="tocitem" href="../litter_model/">Litter Model</a></li><li><a class="tocitem" href="../ode_parameter_estimation/">Ode Parameter Estimation</a></li><li><a class="tocitem" href="../probit_model/">Probit Model</a></li><li><a class="tocitem" href="../rts_vs_bifm_smoothing/">Rts Vs Bifm Smoothing</a></li><li><a class="tocitem" href="../simple_nonlinear_node/">Simple Nonlinear Node</a></li><li><a class="tocitem" href="../structural_dynamics_with_augmented_kalman_filter/">Structural Dynamics With Augmented Kalman Filter</a></li><li><a class="tocitem" href="../universal_mixtures/">Universal Mixtures</a></li></ul></li><li><a class="tocitem" href="../../../how_build_works/">How we build the examples</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Problem Specific</a></li><li class="is-active"><a href>Invertible Neural Network Tutorial</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Invertible Neural Network Tutorial</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl/blob/main/docs/src/categories/problem_specific/invertible_neural_network_tutorial/index.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><div class="admonition is-info"><header class="admonition-header">Contributing</header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><h1 id="Invertible-neural-networks:-a-tutorial"><a class="docs-heading-anchor" href="#Invertible-neural-networks:-a-tutorial">Invertible neural networks: a tutorial</a><a id="Invertible-neural-networks:-a-tutorial-1"></a><a class="docs-heading-anchor-permalink" href="#Invertible-neural-networks:-a-tutorial" title="Permalink"></a></h1><p><em>Table of contents</em></p><ol><li><a href="#Introduction">Introduction</a></li><li><a href="#Model-specification">Model specification</a></li><li><a href="#Model-compilation">Model compilation</a></li><li><a href="#Probabilistic-inference">Probabilistic inference</a></li><li><a href="#Parameter-estimation">Parameter estimation</a></li></ol><h2 id="Introduction"><a class="docs-heading-anchor" href="#Introduction">Introduction</a><a id="Introduction-1"></a><a class="docs-heading-anchor-permalink" href="#Introduction" title="Permalink"></a></h2><h3 id="Load-required-packages"><a class="docs-heading-anchor" href="#Load-required-packages">Load required packages</a><a id="Load-required-packages-1"></a><a class="docs-heading-anchor-permalink" href="#Load-required-packages" title="Permalink"></a></h3><p>Before we can start, we need to import some packages:</p><pre><code class="language-julia hljs">using RxInfer
-using Random
-using StableRNGs
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://examples.rxinfer.com/sitemap.xml">
+    </head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../../"><img class="docs-light-only" src="../../../assets/logo.svg" alt="RxInfer.jl Examples logo"/><img class="docs-dark-only" src="../../../assets/logo-dark.svg" alt="RxInfer.jl Examples logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../../../">RxInfer.jl Examples</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../../">Home</a></li><li><a class="tocitem" href="../../../how_to_contribute/">How to contribute</a></li><li><a class="tocitem" href="../../../autogenerated/list_of_examples/">List of Examples</a></li><li><span class="tocitem">Basic Examples</span><ul><li><a class="tocitem" href="../../basic_examples/bayesian_binomial_regression/">Bayesian Binomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_linear_regression/">Bayesian Linear Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_multinomial_regression/">Bayesian Multinomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_networks/">Bayesian Networks</a></li><li><a class="tocitem" href="../../basic_examples/coin_toss_model/">Coin Toss Model</a></li><li><a class="tocitem" href="../../basic_examples/contextual_bandits/">Contextual Bandits</a></li><li><a class="tocitem" href="../../basic_examples/feature_functions_in_bayesian_regression/">Feature Functions In Bayesian Regression</a></li><li><a class="tocitem" href="../../basic_examples/forgetting_factors_for_online_inference/">Forgetting Factors For Online Inference</a></li><li><a class="tocitem" href="../../basic_examples/hidden_markov_model/">Hidden Markov Model</a></li><li><a class="tocitem" href="../../basic_examples/incomplete_data/">Incomplete Data</a></li><li><a class="tocitem" href="../../basic_examples/kalman_filtering_and_smoothing/">Kalman Filtering And Smoothing</a></li><li><a class="tocitem" href="../../basic_examples/pomdp_control/">Pomdp Control</a></li><li><a class="tocitem" href="../../basic_examples/predicting_bike_rental_demand/">Predicting Bike Rental Demand</a></li><li><a class="tocitem" href="../../basic_examples/sentiment_clustering_with_a_custom_text_node/">Sentiment Clustering With A Custom Text Node</a></li><li><a class="tocitem" href="../../basic_examples/t-maze_active_inference/">T-Maze Active Inference</a></li></ul></li><li><span class="tocitem">Advanced Examples</span><ul><li><a class="tocitem" href="../../advanced_examples/active_inference_mountain_car/">Active Inference Mountain Car</a></li><li><a class="tocitem" href="../../advanced_examples/assessing_people_skills/">Assessing People Skills</a></li><li><a class="tocitem" href="../../advanced_examples/autoregressive_active_inference/">Autoregressive Active Inference</a></li><li><a class="tocitem" href="../../advanced_examples/bayesian_structured_time_series/">Bayesian Structured Time Series</a></li><li><a class="tocitem" href="../../advanced_examples/chance_constraints/">Chance Constraints</a></li><li><a class="tocitem" href="../../advanced_examples/conjugate-computational_variational_message_passing/">Conjugate-Computational Variational Message Passing</a></li><li><a class="tocitem" href="../../advanced_examples/drone_dynamics/">Drone Dynamics</a></li><li><a class="tocitem" href="../../advanced_examples/efe_minimization_via_message_passing/">Efe Minimization Via Message Passing</a></li><li><a class="tocitem" href="../../advanced_examples/gp_regression_by_ssm/">Gp Regression By Ssm</a></li><li><a class="tocitem" href="../../advanced_examples/infinite_data_stream/">Infinite Data Stream</a></li><li><a class="tocitem" href="../../advanced_examples/integrating_neural_networks_with_flux.jl_and_lux.jl/">Integrating Neural Networks With Flux.Jl And Lux.Jl</a></li><li><a class="tocitem" href="../../advanced_examples/learning_dynamics_with_vaes/">Learning Dynamics With Vaes</a></li><li><a class="tocitem" href="../../advanced_examples/multi-agent_trajectory_planning/">Multi-Agent Trajectory Planning</a></li><li><a class="tocitem" href="../../advanced_examples/nonlinear_sensor_fusion/">Nonlinear Sensor Fusion</a></li><li><a class="tocitem" href="../../advanced_examples/parameter_optimisation_with_optim.jl/">Parameter Optimisation With Optim.Jl</a></li><li><a class="tocitem" href="../../advanced_examples/robotic_arm/">Robotic Arm</a></li><li><a class="tocitem" href="../../advanced_examples/solving_linear_systems_with_message_passing/">Solving Linear Systems With Message Passing</a></li></ul></li><li><span class="tocitem">Making Inference Faster</span><ul><li><a class="tocitem" href="../../making_inference_faster/caching_matrix_factorizations/">Caching Matrix Factorizations</a></li><li><a class="tocitem" href="../../making_inference_faster/compiling_rxinfer_with_reactant/">Compiling Rxinfer With Reactant</a></li><li><a class="tocitem" href="../../making_inference_faster/global_variables_in_custom_rules/">Global Variables In Custom Rules</a></li></ul></li><li><span class="tocitem">Problem Specific</span><ul><li><a class="tocitem" href="../autoregressive_models/">Autoregressive Models</a></li><li><a class="tocitem" href="../gamma_mixture/">Gamma Mixture</a></li><li><a class="tocitem" href="../gaussian_mixture/">Gaussian Mixture</a></li><li><a class="tocitem" href="../hierarchical_gaussian_filter/">Hierarchical Gaussian Filter</a></li><li class="is-active"><a class="tocitem" href>Invertible Neural Network Tutorial</a><ul class="internal"><li><a class="tocitem" href="#Introduction"><span>Introduction</span></a></li><li><a class="tocitem" href="#Model-specification"><span>Model specification</span></a></li><li><a class="tocitem" href="#Model-compilation"><span>Model compilation</span></a></li><li><a class="tocitem" href="#Probabilistic-inference"><span>Probabilistic inference</span></a></li><li><a class="tocitem" href="#Parameter-estimation"><span>Parameter estimation</span></a></li></ul></li><li><a class="tocitem" href="../ising_model/">Ising Model</a></li><li><a class="tocitem" href="../litter_model/">Litter Model</a></li><li><a class="tocitem" href="../ode_parameter_estimation/">Ode Parameter Estimation</a></li><li><a class="tocitem" href="../probit_model/">Probit Model</a></li><li><a class="tocitem" href="../rts_vs_bifm_smoothing/">Rts Vs Bifm Smoothing</a></li><li><a class="tocitem" href="../simple_nonlinear_node/">Simple Nonlinear Node</a></li><li><a class="tocitem" href="../structural_dynamics_with_augmented_kalman_filter/">Structural Dynamics With Augmented Kalman Filter</a></li><li><a class="tocitem" href="../universal_mixtures/">Universal Mixtures</a></li></ul></li><li><span class="tocitem">Universal Inference</span><ul><li><a class="tocitem" href="../../universal_inference/bayesian_neural_network/">Bayesian Neural Network</a></li><li><a class="tocitem" href="../../universal_inference/bioassay_logistic_regression/">Bioassay Logistic Regression</a></li><li><a class="tocitem" href="../../universal_inference/constrained_variables/">Constrained Variables</a></li><li><a class="tocitem" href="../../universal_inference/gaussian_mixture_without_conjugacy/">Gaussian Mixture Without Conjugacy</a></li><li><a class="tocitem" href="../../universal_inference/hierarchical_model/">Hierarchical Model</a></li><li><a class="tocitem" href="../../universal_inference/inference_report/">Inference Report</a></li><li><a class="tocitem" href="../../universal_inference/pendulum_filter_and_smoother/">Pendulum Filter And Smoother</a></li><li><a class="tocitem" href="../../universal_inference/poisson_count_series/">Poisson Count Series</a></li><li><a class="tocitem" href="../../universal_inference/poisson_regression_of_doctor_visits/">Poisson Regression Of Doctor Visits</a></li><li><a class="tocitem" href="../../universal_inference/precision_without_mean_field/">Precision Without Mean Field</a></li><li><a class="tocitem" href="../../universal_inference/stochastic_volatility/">Stochastic Volatility</a></li><li><a class="tocitem" href="../../universal_inference/tracking_with_a_squared-distance_sensor/">Tracking With A Squared-Distance Sensor</a></li></ul></li><li><span class="tocitem">Experimental Examples</span><ul><li><a class="tocitem" href="../../experimental_examples/bayesian_trust_learning/">Bayesian Trust Learning</a></li><li><a class="tocitem" href="../../experimental_examples/latent_vector_autoregressive_model/">Latent Vector Autoregressive Model</a></li><li><a class="tocitem" href="../../experimental_examples/recurrent_switching_linear_dynamical_system/">Recurrent Switching Linear Dynamical System</a></li></ul></li><li><a class="tocitem" href="../../../how_build_works/">How we build the examples</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Problem Specific</a></li><li class="is-active"><a href>Invertible Neural Network Tutorial</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Invertible Neural Network Tutorial</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><div class="admonition is-info" id="Contributing-ed99edef2eb71018"><header class="admonition-header">Contributing<a class="admonition-anchor" href="#Contributing-ed99edef2eb71018" title="Permalink"></a></header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><h1 id="Invertible-neural-networks:-a-tutorial"><a class="docs-heading-anchor" href="#Invertible-neural-networks:-a-tutorial">Invertible neural networks: a tutorial</a><a id="Invertible-neural-networks:-a-tutorial-1"></a><a class="docs-heading-anchor-permalink" href="#Invertible-neural-networks:-a-tutorial" title="Permalink"></a></h1><p><em>Table of contents</em></p><ol><li><a href="#Introduction">Introduction</a></li><li><a href="#Model-specification">Model specification</a></li><li><a href="#Model-compilation">Model compilation</a></li><li><a href="#Probabilistic-inference">Probabilistic inference</a></li><li><a href="#Parameter-estimation">Parameter estimation</a></li></ol><h2 id="Introduction"><a class="docs-heading-anchor" href="#Introduction">Introduction</a><a id="Introduction-1"></a><a class="docs-heading-anchor-permalink" href="#Introduction" title="Permalink"></a></h2><h3 id="Load-required-packages"><a class="docs-heading-anchor" href="#Load-required-packages">Load required packages</a><a id="Load-required-packages-1"></a><a class="docs-heading-anchor-permalink" href="#Load-required-packages" title="Permalink"></a></h3><p>Before we can start, we need to import some packages:</p><pre><code class="language-julia hljs"><span class="hljs-keyword">using</span> RxInfer
+<span class="hljs-keyword">using</span> Random
+<span class="hljs-keyword">using</span> StableRNGs
 
-using ReactiveMP        # ReactiveMP is included in RxInfer, but we explicitly use some of its functionality
-using LinearAlgebra     # only used for some matrix specifics
-using Plots             # only used for visualisation
-using Distributions     # only used for sampling from multivariate distributions
-using Optim             # only used for parameter optimisation</code></pre><h2 id="Model-specification"><a class="docs-heading-anchor" href="#Model-specification">Model specification</a><a id="Model-specification-1"></a><a class="docs-heading-anchor-permalink" href="#Model-specification" title="Permalink"></a></h2><p>Specifying an invertible neural network model is easy. The general recipe looks like follows: <code>model = FlowModel(input_dim, (layer1(options), layer2(options), ...))</code>. Here the first argument corresponds to the input dimension of the model and the second argument is a tuple of layers. An example model can be defined as </p><pre><code class="language-julia hljs">model = FlowModel(2,
+<span class="hljs-keyword">using</span> FlowMessagePassingRules   <span class="hljs-comment"># the Flow node, its flow models and layers</span>
+<span class="hljs-keyword">using</span> LinearAlgebra     <span class="hljs-comment"># only used for some matrix specifics</span>
+<span class="hljs-keyword">using</span> Plots             <span class="hljs-comment"># only used for visualisation</span>
+<span class="hljs-keyword">using</span> Distributions     <span class="hljs-comment"># only used for sampling from multivariate distributions</span>
+<span class="hljs-keyword">using</span> Optim             <span class="hljs-comment"># only used for parameter optimisation</span>
+<span class="hljs-keyword">using</span> ADTypes           <span class="hljs-comment"># only used to specify the automatic differentiation backend for Optim</span>
+<span class="hljs-keyword">using</span> ForwardDiff       <span class="hljs-comment"># only used for automatic differentiation in the parameter optimisation</span>
+</code></pre><h2 id="Model-specification"><a class="docs-heading-anchor" href="#Model-specification">Model specification</a><a id="Model-specification-1"></a><a class="docs-heading-anchor-permalink" href="#Model-specification" title="Permalink"></a></h2><p>Specifying an invertible neural network model is easy. The general recipe looks like follows: <code>model = FlowModel(input_dim, (layer1(options), layer2(options), ...))</code>. Here the first argument corresponds to the input dimension of the model and the second argument is a tuple of layers. An example model can be defined as </p><pre><code class="language-julia hljs">model = FlowModel(<span class="hljs-number">2</span>,
     (
         AdditiveCouplingLayer(PlanarFlow()),
-        AdditiveCouplingLayer(PlanarFlow(); permute=false)
+        AdditiveCouplingLayer(PlanarFlow(); permute=<span class="hljs-literal">false</span>)
     )
-);</code></pre><p>Alternatively, the <code>input_dim</code> can also be passed as an <code>InputLayer</code> layer as </p><pre><code class="language-julia hljs">model = FlowModel(
+);
+</code></pre><p>Alternatively, the <code>input_dim</code> can also be passed as an <code>InputLayer</code> layer as </p><pre><code class="language-julia hljs">model = FlowModel(
     (
-        InputLayer(2),
+        InputLayer(<span class="hljs-number">2</span>),
         AdditiveCouplingLayer(PlanarFlow()),
-        AdditiveCouplingLayer(PlanarFlow(); permute=false)
+        AdditiveCouplingLayer(PlanarFlow(); permute=<span class="hljs-literal">false</span>)
     )
-);</code></pre><p>In the above <code>AdditiveCouplingLayer</code> layers the input <span>${\bf{x}} = [x_1, x_2, \ldots, x_N]$</span> is partitioned into chunks of unit length. These partitions are additively coupled to an output <span>${\bf{y}} = [y_1, y_2, \ldots, y_N]$</span> as </p><p class="math-container">\[\begin{aligned}
+);
+</code></pre><p>In the above <code>AdditiveCouplingLayer</code> layers the input <span>${\bf{x}} = [x_1, x_2, \ldots, x_N]$</span> is partitioned into chunks of unit length. These partitions are additively coupled to an output <span>${\bf{y}} = [y_1, y_2, \ldots, y_N]$</span> as </p><p class="math-container">\[\begin{aligned}
     y_1 &amp;= x_1 \\
     y_2 &amp;= x_2 + f_1(x_1) \\
     \vdots \\
@@ -42,260 +47,513 @@ using Optim             # only used for parameter optimisation</code></pre><h2 i
     x_N &amp;= y_N - f_{N-1}(x_{N-1})
 \end{aligned}\]</p><p class="math-container">\[f_n\]</p><p>is an arbitrarily complex function, here chosen to be a <code>PlanarFlow</code>, but this can be interchanged for any function or neural network. The <code>permute</code> keyword argument (which defaults to <code>true</code>) specifies whether the output of this layer should be randomly permuted or shuffled. This makes sure that the first element is also transformed in consecutive layers.</p><p>A permutation layer can also be added by itself as a <code>PermutationLayer</code> layer with a custom permutation matrix if desired.</p><pre><code class="language-julia hljs">model = FlowModel(
     (
-        InputLayer(2),
-        AdditiveCouplingLayer(PlanarFlow(); permute=false),
-        PermutationLayer(PermutationMatrix(2)),
-        AdditiveCouplingLayer(PlanarFlow(); permute=false)
+        InputLayer(<span class="hljs-number">2</span>),
+        AdditiveCouplingLayer(PlanarFlow(); permute=<span class="hljs-literal">false</span>),
+        PermutationLayer(PermutationMatrix(<span class="hljs-number">2</span>)),
+        AdditiveCouplingLayer(PlanarFlow(); permute=<span class="hljs-literal">false</span>)
     )
-);</code></pre><h2 id="Model-compilation"><a class="docs-heading-anchor" href="#Model-compilation">Model compilation</a><a id="Model-compilation-1"></a><a class="docs-heading-anchor-permalink" href="#Model-compilation" title="Permalink"></a></h2><p>In the current models, the layers are setup to work with the passed input dimension. This means that the function <span>$f_n$</span> is repeated <code>input_dim-1</code> times for each of the partitions. Furthermore the permutation layers are set up with proper permutation matrices. If we print the model we get</p><pre><code class="language-julia hljs">model</code></pre><pre><code class="nohighlight hljs">ReactiveMP.FlowModel{3, Tuple{ReactiveMP.AdditiveCouplingLayerEmpty{Tuple{R
-eactiveMP.PlanarFlowEmpty{1}}}, ReactiveMP.PermutationLayer{Int64}, Reactiv
-eMP.AdditiveCouplingLayerEmpty{Tuple{ReactiveMP.PlanarFlowEmpty{1}}}}}(2, (
-ReactiveMP.AdditiveCouplingLayerEmpty{Tuple{ReactiveMP.PlanarFlowEmpty{1}}}
-(2, (ReactiveMP.PlanarFlowEmpty{1}(),), 1), ReactiveMP.PermutationLayer{Int
-64}(2, [0 1; 1 0]), ReactiveMP.AdditiveCouplingLayerEmpty{Tuple{ReactiveMP.
-PlanarFlowEmpty{1}}}(2, (ReactiveMP.PlanarFlowEmpty{1}(),), 1)))</code></pre><p>The text below describes the terms above. Please note the distinction in typing and elements, i.e. <code>FlowModel{types}(elements)</code>:</p><ul><li><code>FlowModel</code> - specifies that we are dealing with a flow model.</li><li><code>3</code> - Number of layers.</li><li><code>Tuple{AdditiveCouplingLayerEmpty{...},PermutationLayer{Int64},AdditiveCouplingLayerEmpty{...}}</code> - tuple of layer types.</li><li><code>Tuple{ReactiveMP.PlanarFlowEmpty{1},ReactiveMP.PlanarFlowEmpty{1}}</code> - tuple of functions <span>$f_n$</span>.</li><li><code>PermutationLayer{Int64}(2, [0 1; 1 0])</code> - permutation layer with input dimension 2 and permutation matrix <code>[0 1; 1 0]</code>.</li></ul><p>From inspection we can see that the <code>AdditiveCouplingLayerEmpty</code> and <code>PlanarFlowEmpty</code> objects are different than before. They are initialized for the correct dimension, but they do not have any parameters registered to them. This is by design to allow for separating the model specification from potential optimization procedures. Before we perform inference in this model, the parameters should be initialized. We can randomly initialize the parameters as</p><pre><code class="language-julia hljs">compiled_model = compile(model)</code></pre><pre><code class="nohighlight hljs">ReactiveMP.CompiledFlowModel{3, Tuple{ReactiveMP.AdditiveCouplingLayer{Tupl
-e{ReactiveMP.PlanarFlow{Float64, Float64}}}, ReactiveMP.PermutationLayer{In
-t64}, ReactiveMP.AdditiveCouplingLayer{Tuple{ReactiveMP.PlanarFlow{Float64,
- Float64}}}}}(2, (ReactiveMP.AdditiveCouplingLayer{Tuple{ReactiveMP.PlanarF
-low{Float64, Float64}}}(2, (ReactiveMP.PlanarFlow{Float64, Float64}(0.90034
-71948047783, -0.7599184059109225, 0.0038441640370240463),), 1), ReactiveMP.
-PermutationLayer{Int64}(2, [0 1; 1 0]), ReactiveMP.AdditiveCouplingLayer{Tu
-ple{ReactiveMP.PlanarFlow{Float64, Float64}}}(2, (ReactiveMP.PlanarFlow{Flo
-at64, Float64}(-0.39913131905279925, -0.6569490065153973, -0.08759672253233
-154),), 1)))</code></pre><p>Now we can see that random parameters have been assigned to the individual functions inside of our model. Alternatively if we would like to pass our own parameters, then this is also possible. You can easily find the required number of parameters using the <code>nr_params(model)</code> function.</p><pre><code class="language-julia hljs">compiled_model = compile(model, randn(StableRNG(321), nr_params(model)))</code></pre><pre><code class="nohighlight hljs">ReactiveMP.CompiledFlowModel{3, Tuple{ReactiveMP.AdditiveCouplingLayer{Tupl
-e{ReactiveMP.PlanarFlow{Float64, Float64}}}, ReactiveMP.PermutationLayer{In
-t64}, ReactiveMP.AdditiveCouplingLayer{Tuple{ReactiveMP.PlanarFlow{Float64,
- Float64}}}}}(2, (ReactiveMP.AdditiveCouplingLayer{Tuple{ReactiveMP.PlanarF
-low{Float64, Float64}}}(2, (ReactiveMP.PlanarFlow{Float64, Float64}(0.72964
-12319250487, -0.9767336128037319, -0.4749869451771002),), 1), ReactiveMP.Pe
-rmutationLayer{Int64}(2, [0 1; 1 0]), ReactiveMP.AdditiveCouplingLayer{Tupl
-e{ReactiveMP.PlanarFlow{Float64, Float64}}}(2, (ReactiveMP.PlanarFlow{Float
-64, Float64}(0.3490911082645933, -0.8184067956921087, -1.4578214732352386),
-), 1)))</code></pre><h2 id="Probabilistic-inference"><a class="docs-heading-anchor" href="#Probabilistic-inference">Probabilistic inference</a><a id="Probabilistic-inference-1"></a><a class="docs-heading-anchor-permalink" href="#Probabilistic-inference" title="Permalink"></a></h2><p>We can perform inference in our compiled model through standard usage of <code>RxInfer</code> and its underlying <code>ReactiveMP</code> inference engine. Let&#39;s first generate some random 2D data which has been sampled from a standard normal distribution and is consecutively passed through an invertible neural network. Using the <code>forward(model, data)</code> function we can propagate data in the forward direction.</p><pre><code class="language-julia hljs">function generate_data(nr_samples::Int64, model::CompiledFlowModel; seed = 123)
+);
+</code></pre><h2 id="Model-compilation"><a class="docs-heading-anchor" href="#Model-compilation">Model compilation</a><a id="Model-compilation-1"></a><a class="docs-heading-anchor-permalink" href="#Model-compilation" title="Permalink"></a></h2><p>In the current models, the layers are setup to work with the passed input dimension. This means that the function <span>$f_n$</span> is repeated <code>input_dim-1</code> times for each of the partitions. Furthermore the permutation layers are set up with proper permutation matrices. If we print the model we get</p><pre><code class="language-julia hljs">model
+</code></pre><pre><code class="nohighlight hljs">FlowMessagePassingRules.FlowModel{3, Tuple{FlowMessagePassingRules.Additive
+CouplingLayerEmpty{Tuple{FlowMessagePassingRules.PlanarFlowEmpty{1}}}, Flow
+MessagePassingRules.PermutationLayer{Int64}, FlowMessagePassingRules.Additi
+veCouplingLayerEmpty{Tuple{FlowMessagePassingRules.PlanarFlowEmpty{1}}}}}(2
+, (FlowMessagePassingRules.AdditiveCouplingLayerEmpty{Tuple{FlowMessagePass
+ingRules.PlanarFlowEmpty{1}}}(2, (FlowMessagePassingRules.PlanarFlowEmpty{1
+}(),), 1), FlowMessagePassingRules.PermutationLayer{Int64}(2, [0 1; 1 0]), 
+FlowMessagePassingRules.AdditiveCouplingLayerEmpty{Tuple{FlowMessagePassing
+Rules.PlanarFlowEmpty{1}}}(2, (FlowMessagePassingRules.PlanarFlowEmpty{1}()
+,), 1)))</code></pre><p>The text below describes the terms above. Please note the distinction in typing and elements, i.e. <code>FlowModel{types}(elements)</code>:</p><ul><li><code>FlowModel</code> - specifies that we are dealing with a flow model.</li><li><code>3</code> - Number of layers.</li><li><code>Tuple{AdditiveCouplingLayerEmpty{...},PermutationLayer{Int64},AdditiveCouplingLayerEmpty{...}}</code> - tuple of layer types.</li><li><code>Tuple{FlowMessagePassingRules.PlanarFlowEmpty{1},FlowMessagePassingRules.PlanarFlowEmpty{1}}</code> - tuple of functions <span>$f_n$</span>.</li><li><code>PermutationLayer{Int64}(2, [0 1; 1 0])</code> - permutation layer with input dimension 2 and permutation matrix <code>[0 1; 1 0]</code>.</li></ul><p>From inspection we can see that the <code>AdditiveCouplingLayerEmpty</code> and <code>PlanarFlowEmpty</code> objects are different than before. They are initialized for the correct dimension, but they do not have any parameters registered to them. This is by design to allow for separating the model specification from potential optimization procedures. Before we perform inference in this model, the parameters should be initialized. We can randomly initialize the parameters as</p><pre><code class="language-julia hljs">compiled_model = compile(model)
+</code></pre><pre><code class="nohighlight hljs">FlowMessagePassingRules.CompiledFlowModel{3, Tuple{FlowMessagePassingRules.
+AdditiveCouplingLayer{Tuple{FlowMessagePassingRules.PlanarFlow{Float64, Flo
+at64}}}, FlowMessagePassingRules.PermutationLayer{Int64}, FlowMessagePassin
+gRules.AdditiveCouplingLayer{Tuple{FlowMessagePassingRules.PlanarFlow{Float
+64, Float64}}}}}(2, (FlowMessagePassingRules.AdditiveCouplingLayer{Tuple{Fl
+owMessagePassingRules.PlanarFlow{Float64, Float64}}}(2, (FlowMessagePassing
+Rules.PlanarFlow{Float64, Float64}(-2.307360303243966, 0.9007460388940574, 
+-1.2637666622992325),), 1), FlowMessagePassingRules.PermutationLayer{Int64}
+(2, [0 1; 1 0]), FlowMessagePassingRules.AdditiveCouplingLayer{Tuple{FlowMe
+ssagePassingRules.PlanarFlow{Float64, Float64}}}(2, (FlowMessagePassingRule
+s.PlanarFlow{Float64, Float64}(-0.18213413269832354, -1.403225009764443, 0.
+9986655428819381),), 1)))</code></pre><p>Now we can see that random parameters have been assigned to the individual functions inside of our model. Alternatively if we would like to pass our own parameters, then this is also possible. You can easily find the required number of parameters using the <code>nr_params(model)</code> function.</p><pre><code class="language-julia hljs">compiled_model = compile(model, randn(StableRNG(<span class="hljs-number">321</span>), nr_params(model)))
+</code></pre><pre><code class="nohighlight hljs">FlowMessagePassingRules.CompiledFlowModel{3, Tuple{FlowMessagePassingRules.
+AdditiveCouplingLayer{Tuple{FlowMessagePassingRules.PlanarFlow{Float64, Flo
+at64}}}, FlowMessagePassingRules.PermutationLayer{Int64}, FlowMessagePassin
+gRules.AdditiveCouplingLayer{Tuple{FlowMessagePassingRules.PlanarFlow{Float
+64, Float64}}}}}(2, (FlowMessagePassingRules.AdditiveCouplingLayer{Tuple{Fl
+owMessagePassingRules.PlanarFlow{Float64, Float64}}}(2, (FlowMessagePassing
+Rules.PlanarFlow{Float64, Float64}(0.7296412319250487, -0.9767336128037319,
+ -0.4749869451771002),), 1), FlowMessagePassingRules.PermutationLayer{Int64
+}(2, [0 1; 1 0]), FlowMessagePassingRules.AdditiveCouplingLayer{Tuple{FlowM
+essagePassingRules.PlanarFlow{Float64, Float64}}}(2, (FlowMessagePassingRul
+es.PlanarFlow{Float64, Float64}(0.3490911082645933, -0.8184067956921087, -1
+.4578214732352386),), 1)))</code></pre><h2 id="Probabilistic-inference"><a class="docs-heading-anchor" href="#Probabilistic-inference">Probabilistic inference</a><a id="Probabilistic-inference-1"></a><a class="docs-heading-anchor-permalink" href="#Probabilistic-inference" title="Permalink"></a></h2><p>We can perform inference in our compiled model through standard usage of <code>RxInfer</code> and its underlying <code>ReactiveMP</code> inference engine. Let&#39;s first generate some random 2D data which has been sampled from a standard normal distribution and is consecutively passed through an invertible neural network. Using the <code>forward(model, data)</code> function we can propagate data in the forward direction.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">function</span> generate_data(nr_samples::<span class="hljs-built_in">Int64</span>, model::CompiledFlowModel; seed = <span class="hljs-number">123</span>)
 
     rng = StableRNG(seed)
     
-    # specify latent sampling distribution
-    dist = MvNormal([1.5, 0.5], I)
+    <span class="hljs-comment"># specify latent sampling distribution</span>
+    dist = MvNormal([<span class="hljs-number">1.5</span>, <span class="hljs-number">0.5</span>], I)
 
-    # sample from the latent distribution
+    <span class="hljs-comment"># sample from the latent distribution</span>
     x = rand(rng, dist, nr_samples)
 
-    # transform data
-    y = zeros(Float64, size(x))
-    for k = 1:nr_samples
-        y[:,k] .= ReactiveMP.forward(model, x[:,k])
-    end
+    <span class="hljs-comment"># transform data</span>
+    y = zeros(<span class="hljs-built_in">Float64</span>, size(x))
+    <span class="hljs-keyword">for</span> k = <span class="hljs-number">1</span>:nr_samples
+        y[:,k] .= FlowMessagePassingRules.forward(model, x[:,k])
+    <span class="hljs-keyword">end</span>
 
-    # return data
-    return y, x
+    <span class="hljs-comment"># return data</span>
+    <span class="hljs-keyword">return</span> y, x
 
-end;</code></pre><pre><code class="language-julia hljs"># generate data
-y, x = generate_data(1000, compiled_model)
+<span class="hljs-keyword">end</span>;
+</code></pre><pre><code class="language-julia hljs"><span class="hljs-comment"># generate data</span>
+y, x = generate_data(<span class="hljs-number">1000</span>, compiled_model)
 
-# plot generated data
-p1 = scatter(x[1,:], x[2,:], alpha=0.3, title=&quot;Original data&quot;, size=(800,400))
-p2 = scatter(y[1,:], y[2,:], alpha=0.3, title=&quot;Transformed data&quot;, size=(800,400))
-plot(p1, p2, legend = false)</code></pre><p><img src="Invertible Neural Network Tutorial_9_1.png" alt/></p><p>The probabilistic model for doing inference can be described as </p><pre><code class="language-julia hljs">@model function invertible_neural_network(y)
+<span class="hljs-comment"># plot generated data</span>
+p1 = scatter(x[<span class="hljs-number">1</span>,:], x[<span class="hljs-number">2</span>,:], alpha=<span class="hljs-number">0.3</span>, title=<span class="hljs-string">&quot;Original data&quot;</span>, size=(<span class="hljs-number">800</span>,<span class="hljs-number">400</span>))
+p2 = scatter(y[<span class="hljs-number">1</span>,:], y[<span class="hljs-number">2</span>,:], alpha=<span class="hljs-number">0.3</span>, title=<span class="hljs-string">&quot;Transformed data&quot;</span>, size=(<span class="hljs-number">800</span>,<span class="hljs-number">400</span>))
+plot(p1, p2, legend = <span class="hljs-literal">false</span>)
+</code></pre><p><img src="Invertible Neural Network Tutorial_9_1.png" alt/></p><p>The probabilistic model for doing inference can be described as </p><pre><code class="language-julia hljs"><span class="hljs-meta">@model</span> <span class="hljs-keyword">function</span> invertible_neural_network(y)
 
-    # specify prior
-    z_μ ~ MvNormalMeanCovariance(zeros(2), huge*diagm(ones(2)))
-    z_Λ ~ Wishart(2.0, tiny*diagm(ones(2)))
+    <span class="hljs-comment"># specify prior</span>
+    z_μ ~ MvNormalMeanCovariance(zeros(<span class="hljs-number">2</span>), huge*diagm(ones(<span class="hljs-number">2</span>)))
+    z_Λ ~ Wishart(<span class="hljs-number">2.0</span>, tiny*diagm(ones(<span class="hljs-number">2</span>)))
 
-    # specify observations
-    for k in eachindex(y)
+    <span class="hljs-comment"># specify observations</span>
+    <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> eachindex(y)
 
-        # specify latent state
+        <span class="hljs-comment"># specify latent state</span>
         x[k] ~ MvNormalMeanPrecision(z_μ, z_Λ)
 
-        # specify transformed latent value
+        <span class="hljs-comment"># specify transformed latent value</span>
         y_lat[k] ~ Flow(x[k])
 
-        # specify observations
-        y[k] ~ MvNormalMeanCovariance(y_lat[k], tiny*diagm(ones(2)))
+        <span class="hljs-comment"># specify observations</span>
+        y[k] ~ MvNormalMeanCovariance(y_lat[k], tiny*diagm(ones(<span class="hljs-number">2</span>)))
 
-    end
+    <span class="hljs-keyword">end</span>
 
-end;</code></pre><p>Here the model is passed inside a meta data object of the flow node. Inference then resorts to</p><pre><code class="language-julia hljs">observations = [y[:,k] for k=1:size(y,2)]
+<span class="hljs-keyword">end</span>;
+</code></pre><p>Here the model is passed to the algorithm of the flow node, <code>FlowApproximation</code>. Inference then resorts to</p><pre><code class="language-julia hljs">observations = [y[:,k] <span class="hljs-keyword">for</span> k=<span class="hljs-number">1</span>:size(y,<span class="hljs-number">2</span>)]
 
 fmodel         = invertible_neural_network()
 data           = (y = observations, )
-initialization = @initialization begin 
-    q(z_μ) = MvNormalMeanCovariance(zeros(2), huge*diagm(ones(2)))
-    q(z_Λ) = Wishart(2.0, tiny*diagm(ones(2)))
-end
+initialization = <span class="hljs-meta">@initialization</span> <span class="hljs-keyword">begin</span> 
+    q(z_μ) = MvNormalMeanCovariance(zeros(<span class="hljs-number">2</span>), huge*diagm(ones(<span class="hljs-number">2</span>)))
+    q(z_Λ) = Wishart(<span class="hljs-number">2.0</span>, tiny*diagm(ones(<span class="hljs-number">2</span>)))
+<span class="hljs-keyword">end</span>
 returnvars     = (z_μ = KeepLast(), z_Λ = KeepLast(), x = KeepLast(), y_lat = KeepLast())
 
-constraints = @constraints begin
+constraints = <span class="hljs-meta">@constraints</span> <span class="hljs-keyword">begin</span>
     q(z_μ, x, z_Λ) = q(z_μ)q(z_Λ)q(x)
-end
+<span class="hljs-keyword">end</span>
 
-@meta function fmeta(model)
-    compiled_model = compile(model, randn(StableRNG(321), nr_params(model)))
-    Flow(y_lat, x) -&gt; FlowMeta(compiled_model) # defaults to FlowMeta(compiled_model; approximation=Linearization()). 
-                                               # other approximation methods can be e.g. FlowMeta(compiled_model; approximation=Unscented(input_dim))
-end
+<span class="hljs-meta">@algorithm</span> <span class="hljs-keyword">function</span> falgorithm(model)
+    compiled_model = compile(model, randn(StableRNG(<span class="hljs-number">321</span>), nr_params(model)))
+    Flow(y_lat, x) -&gt; FlowApproximation(compiled_model) <span class="hljs-comment"># defaults to FlowApproximation(compiled_model; method = Linearization()). </span>
+                                                        <span class="hljs-comment"># other approximation methods can be e.g. FlowApproximation(compiled_model; method = Unscented())</span>
+<span class="hljs-keyword">end</span>
 
-# First execution is slow due to Julia&#39;s initial compilation 
+<span class="hljs-comment"># First execution is slow due to Julia&#x27;s initial compilation </span>
 result = infer(
     model          = fmodel, 
     data           = data,
     constraints    = constraints,
-    meta           = fmeta(model),
+    algorithm      = falgorithm(model),
     initialization = initialization,
     returnvars     = returnvars,
-    free_energy    = true,
-    iterations     = 10, 
-    showprogress   = false
-)</code></pre><pre><code class="nohighlight hljs">Inference results:
+    free_energy    = <span class="hljs-literal">true</span>,
+    iterations     = <span class="hljs-number">10</span>, 
+    showprogress   = <span class="hljs-literal">false</span>
+)
+</code></pre><pre><code class="nohighlight hljs">Inference results:
   Posteriors       | available for (z_μ, z_Λ, y_lat, x)
-  Free Energy:     | Real[29485.3, 23762.9, 23570.6, 23570.6, 23570.6, 2357
-0.6, 23570.6, 23570.6, 23570.6, 23570.6]</code></pre><pre><code class="language-julia hljs">fe_flow = result.free_energy
+  Free Energy:     | [29485.3, 23762.9, 23570.6, 23570.6, 23570.6, 23570.6,
+ 23570.6, 23570.6, 23570.6, 23570.6]</code></pre><p>This is the structure of <code>invertible_neural_network</code>:</p><pre><code class="language-julia hljs">result.model.structure
+</code></pre><div class="gppl-view" id="gppl-view-0-427e60a6d3df733e"><style>.gppl-view{position:relative;border:1px solid #d0d7de;border-radius:8px;background:#fff;overflow:hidden;max-width:100%}
+.gppl-view svg,.gppl-view img{display:block;max-width:100%;margin:0 auto}
+.gppl-view.gppl-live svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gppl-view.gppl-drag svg{cursor:grabbing}
+.gppl-view .gppl-tools{display:none;position:absolute;top:8px;right:8px;gap:4px}
+.gppl-view.gppl-live .gppl-tools{display:flex}
+.gppl-view.gppl-bar{padding-top:40px}
+.gppl-view svg:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+.gppl-view .gppl-note{display:none;position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px}
+.gppl-view .gppl-note.gppl-on{display:block}
+.gppl-view .gppl-tools button{all:unset;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;text-align:center;line-height:26px;font:14px/26px system-ui,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer}
+.gppl-view .gppl-tools button:hover{background:#eaeef2}
+.gppl-view .gppl-tools button:focus-visible{outline:2px solid #0969da}
+.gppl-view [data-node],.gppl-view [data-from]{transition:opacity .12s}
+.gppl-view.gppl-focus [data-node]:not(.gppl-on),.gppl-view.gppl-focus [data-from]:not(.gppl-on){opacity:.18}
+.gppl-view.gppl-dark{background:#0d1117;border-color:#30363d}
+.gppl-dark .gppl-note{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button:hover{background:#30363d}
+.gppl-dark svg [fill="#ffffff"]:not(text){fill:#0d1117}
+.gppl-dark svg [stroke="#ffffff"]{stroke:#0d1117}
+.gppl-dark svg [fill="#ddf4ff"]{fill:#0c2d4a}
+.gppl-dark svg [stroke="#0969da"]{stroke:#4493f8}
+.gppl-dark svg [fill="#d0d7de"]{fill:#3d444d}
+.gppl-dark svg [stroke="#1f2328"]{stroke:#c9d1d9}
+.gppl-dark svg [fill="#1f2328"]{fill:#e6edf3}
+.gppl-dark svg [fill="#57606a"]{fill:#9198a1}
+.gppl-dark svg [stroke="#8d96a0"]{stroke:#656c76}
+.gppl-dark svg [stroke="#6e7781"]{stroke:#8b949e}
+.gppl-dark svg [fill="#6e7781"]{fill:#8b949e}
+.gppl-dark svg [stroke="#8250df"]{stroke:#ab7df8}
+.gppl-dark svg [fill="#8250df"]{fill:#ab7df8}
+.gppl-dark svg [fill="#fff1e5"]{fill:#4a2a10}
+.gppl-dark svg [fill="#bc4c00"]{fill:#ffa657}
+.gppl-dark svg [stroke="#bc4c00"]{stroke:#ffa657}
+.gppl-dark svg [fill="#ffeff7"]{fill:#42182f}
+.gppl-dark svg [fill="#bf3989"]{fill:#ff8bc7}
+.gppl-dark svg [stroke="#bf3989"]{stroke:#ff8bc7}
+.gppl-dark svg [stroke="#1a7f37"]{stroke:#3fb950}
+.gppl-dark svg [fill="#1a7f37"]{fill:#3fb950}
+.gppl-dark svg [fill="#0a5cff"]{fill:#5b93ff}
+.gppl-dark svg [stroke="#0a5cff"]{stroke:#5b93ff}
+.gppl-dark svg [fill="#e6261f"]{fill:#ff6a61}
+.gppl-dark svg [stroke="#e6261f"]{stroke:#ff6a61}
+.gppl-dark svg [fill="#00915a"]{fill:#35c488}
+.gppl-dark svg [stroke="#00915a"]{stroke:#35c488}
+.gppl-dark svg [fill="#c47f00"]{fill:#ffb400}
+.gppl-dark svg [stroke="#c47f00"]{stroke:#ffb400}
+.gppl-dark svg [fill="#8a3ffc"]{fill:#b58cff}
+.gppl-dark svg [stroke="#8a3ffc"]{stroke:#b58cff}
+.gppl-dark svg [fill="#00889e"]{fill:#3cc7dd}
+.gppl-dark svg [stroke="#00889e"]{stroke:#3cc7dd}
+</style><img alt="The structure of the model" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NzIuNyIgaGVpZ2h0PSI5NDUuMCIgdmlld0JveD0iLTIyLjAgLTIyLjAgNDcyLjcgOTQ1LjAiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsU0ZNb25vLVJlZ3VsYXIsTWVubG8sbW9ub3NwYWNlIj48cmVjdCB4PSItMjIuMCIgeT0iLTIyLjAiIHdpZHRoPSI0NzIuNyIgaGVpZ2h0PSI5NDUuMCIgZmlsbD0iI2ZmZmZmZiIvPjxkZWZzPjxtYXJrZXIgaWQ9ImdwcGwtYXJyb3ciIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzZlNzc4MSIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImdwcGwtZWFybGllciIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjODI1MGRmIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1saW5rIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiMxYTdmMzciLz48L21hcmtlcj48bWFya2VyIGlkPSJncHBsLWFyZWEtMGE1Y2ZmIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iMy40IiBtYXJrZXJIZWlnaHQ9IjMuNCIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjMGE1Y2ZmIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1hcmVhLWU2MjYxZiIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjMuNCIgbWFya2VySGVpZ2h0PSIzLjQiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iI2U2MjYxZiIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImdwcGwtYXJlYS0wMDkxNWEiIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSIzLjQiIG1hcmtlckhlaWdodD0iMy40IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiMwMDkxNWEiLz48L21hcmtlcj48L2RlZnM+PHJlY3QgeD0iMTExLjQiIHk9IjE5Mi4wIiB3aWR0aD0iMzE1LjMiIGhlaWdodD0iNzA5LjAiIHJ4PSI4IiBmaWxsPSIjODI1MGRmIiBmaWxsLW9wYWNpdHk9IjAuMDUiIHN0cm9rZT0iIzgyNTBkZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNSIvPjxnIGRhdGEtY29uc3RyYWludHM9ImFyZWFzIiBvcGFjaXR5PSIwLjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIxNDkuMCIgeT0iMTE0LjAiIHdpZHRoPSI2Ni4wIiBoZWlnaHQ9IjUwLjAiIHJ4PSIyNC4wIiBmaWxsPSIjMGE1Y2ZmIiBzdHJva2U9Im5vbmUiLz48L2c+PGcgZGF0YS1jb25zdHJhaW50cz0iYXJlYXMiIG9wYWNpdHk9IjAuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjIyMC45IiB5PSIxMTQuMCIgd2lkdGg9IjY2LjAiIGhlaWdodD0iNTAuMCIgcng9IjI0LjAiIGZpbGw9IiNlNjI2MWYiIHN0cm9rZT0ibm9uZSIvPjwvZz48ZyBkYXRhLWNvbnN0cmFpbnRzPSJhcmVhcyIgb3BhY2l0eT0iMC4yIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDkxNWEiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTY3LjEiIHk9IjMzNC4wIiB3aWR0aD0iMTAxLjYiIGhlaWdodD0iNjQuMCIgcng9IjI0LjAiIGZpbGw9IiMwMDkxNWEiIHN0cm9rZT0ibm9uZSIvPjxyZWN0IHg9IjE1NC4zIiB5PSI1NzEuMCIgd2lkdGg9IjEyNy4zIiBoZWlnaHQ9IjY0LjAiIHJ4PSIyNC4wIiBmaWxsPSIjMDA5MTVhIiBzdHJva2U9Im5vbmUiLz48cmVjdCB4PSIxODguMyIgeT0iNDY2LjUiIHdpZHRoPSI1OS4zIiBoZWlnaHQ9IjM2LjAiIHJ4PSI4LjAiIGZpbGw9IiMwMDkxNWEiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik0yMTcuOSw0OTkuNUMyMTcuOSw1MDAuMiAyMTcuOSw1MDAuMiAyMTcuOSw1MDEuMEMyMTcuOSw1NDEuMCAyMTcuOSw1NDEuMCAyMTcuOSw1ODEuMCIvPjxwYXRoIGQ9Ik0yMTcuOSwzODguMEMyMTcuOSw0MjguMCAyMTcuOSw0MjguMCAyMTcuOSw0NjguMEMyMTcuOSw0NjguOCAyMTcuOSw0NjguOCAyMTcuOSw0NjkuNSIvPjwvZz48cGF0aCBkYXRhLWZyb209IjEiIGRhdGEtdG89IjYiIGQ9Ik0xMDguMSw0NC4wQzEwOC4xLDg0LjAgMTgyLjAsODQuMCAxODIuMCwxMjQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGE1Y2ZmIiBzdHJva2Utd2lkdGg9IjIuNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtMGE1Y2ZmKSIvPjxwYXRoIGRhdGEtZnJvbT0iMiIgZGF0YS10bz0iNyIgZD0iTTMyNy44LDQ0LjBDMzI3LjgsODQuMCAyNTMuOSw4NC4wIDI1My45LDEyNC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMi40IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS1lNjI2MWYpIi8+PHBhdGggZGF0YS1mcm9tPSIzIiBkYXRhLXRvPSI4IiBkPSJNMjE3LjksMjY0LjBDMjE3LjksMzA0LjAgMjE3LjksMzA0LjAgMjE3LjksMzQ0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwOTE1YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtMDA5MTVhKSIvPjxwYXRoIGRhdGEtZnJvbT0iNCIgZGF0YS10bz0iOSIgZD0iTTIxNy45LDQ5OS41QzIxNy45LDUwMC4yIDIxNy45LDUwMC4yIDIxNy45LDUwMS4wQzIxNy45LDU0MS4wIDIxNy45LDU0MS4wIDIxNy45LDU4MS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDkxNWEiIHN0cm9rZS13aWR0aD0iMi40IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS0wMDkxNWEpIi8+PHBhdGggZGF0YS1mcm9tPSI1IiBkYXRhLXRvPSIxMCIgZD0iTTIxNy45LDc0OS4wQzIxNy45LDc4OS4wIDIxNy45LDc4OS4wIDIxNy45LDgyOS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjYiIGRhdGEtdG89IjMiIGQ9Ik0xODIuMCwxNTQuMEMxODIuMCwxOTQuMCAyMDMuOSwxOTQuMCAyMDMuOSwyMzQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGE1Y2ZmIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNyA1IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS0wYTVjZmYpIi8+PHBhdGggZGF0YS1mcm9tPSI3IiBkYXRhLXRvPSIzIiBkPSJNMjUzLjksMTU0LjBDMjUzLjksMTk0LjAgMjMxLjksMTk0LjAgMjMxLjksMjM0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtZTYyNjFmKSIvPjxwYXRoIGRhdGEtZnJvbT0iOCIgZGF0YS10bz0iNCIgZD0iTTIxNy45LDM4OC4wQzIxNy45LDQyOC4wIDIxNy45LDQyOC4wIDIxNy45LDQ2OC4wQzIxNy45LDQ2OC44IDIxNy45LDQ2OC44IDIxNy45LDQ2OS41IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDkxNWEiIHN0cm9rZS13aWR0aD0iMi40IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS0wMDkxNWEpIi8+PHBhdGggZGF0YS1mcm9tPSI5IiBkYXRhLXRvPSI1IiBkPSJNMjE3LjksNjI1LjBDMjE3LjksNjY1LjAgMjE3LjksNjY1LjAgMjE3LjksNzA1LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwOTE1YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLTAwOTE1YSkiLz48cGF0aCBkYXRhLWZyb209IjMiIGRhdGEtdG89IjgiIGQ9Ik0yMjUuOSwyOTAuOEwyMDkuOSwyOTYuNCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjgiLz48cGF0aCBkYXRhLWZyb209IjMiIGRhdGEtdG89IjgiIGQ9Ik0yMjUuOSwyOTAuOEwyMDkuOSwyOTYuNCIgc3Ryb2tlPSIjMDA5MTVhIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZGF0YS1mcm9tPSI2IiBkYXRhLXRvPSIzIiBkPSJNMTkyLjgsMjEyLjZMMjA2LjAsMjAxLjkiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PHBhdGggZGF0YS1mcm9tPSI2IiBkYXRhLXRvPSIzIiBkPSJNMTkyLjgsMjEyLjZMMjA2LjAsMjAxLjkiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGRhdGEtZnJvbT0iNyIgZGF0YS10bz0iMyIgZD0iTTIyOC4wLDIwNy4yTDI0NC45LDIwNy4zIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iOCIvPjxwYXRoIGRhdGEtZnJvbT0iNyIgZGF0YS10bz0iMyIgZD0iTTIyOC4wLDIwNy4yTDI0NC45LDIwNy4zIiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSIyMDMuOSIgeT0iMjIzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPs68PC90ZXh0Pjx0ZXh0IHg9IjIzMS45IiB5PSIyMjMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+zps8L3RleHQ+PHRleHQgeD0iMjE3LjkiIHk9IjQ1OC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjwvdGV4dD48dGV4dCB4PSIyMTcuOSIgeT0iNjk0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPs68PC90ZXh0Pjx0ZXh0IHg9IjExOS40IiB5PSI4OTUuMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM4MjUwZGYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5mb3IgayBpbiBlYWNoaW5kZXgoeSkgIMOXIDEwMDA8L3RleHQ+PGcgZGF0YS1ub2RlPSIxIj48dGl0bGU+el/OvCB+IE12Tm9ybWFsTWVhbkNvdmFyaWFuY2UoemVyb3MoMiksIGh1Z2UgKiBkaWFnbShvbmVzKDIpKSk8L3RpdGxlPjxyZWN0IHg9Ii0wLjAiIHk9IjAuMCIgd2lkdGg9IjIxNi4yIiBoZWlnaHQ9IjQ0LjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjEwOC4xIiB5PSIxOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk12Tm9ybWFsTWVhbkNvdmFyaWFuY2U8L3RleHQ+PHRleHQgeD0iMTA4LjEiIHk9IjMzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+zrwgPSBbMC4wLCAwLjBdLCDOoyA9IDLDlzIgbWF0cml4PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjIiPjx0aXRsZT56X86bIH4gV2lzaGFydCgyLjAsIHRpbnkgKiBkaWFnbShvbmVzKDIpKSk8L3RpdGxlPjxyZWN0IHg9IjI0Mi4xIiB5PSIwLjAiIHdpZHRoPSIxNzEuMyIgaGVpZ2h0PSI0NC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIzMjcuOCIgeT0iMTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5XaXNoYXJ0PC90ZXh0Pjx0ZXh0IHg9IjMyNy44IiB5PSIzMy4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPs69ID0gMi4wLCBTID0gMsOXMiBtYXRyaXg8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMyI+PHRpdGxlPnhba10gfiBNdk5vcm1hbE1lYW5QcmVjaXNpb24oel/OvCwgel/Omyk8L3RpdGxlPjxyZWN0IHg9IjEyOS4xIiB5PSIyMzQuMCIgd2lkdGg9IjE3Ny43IiBoZWlnaHQ9IjMwLjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjIxNy45IiB5PSIyNTMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5Ndk5vcm1hbE1lYW5QcmVjaXNpb248L3RleHQ+PGcgZGF0YS1jb25zdHJhaW50cz0iY2x1c3RlcnMiIGRpc3BsYXk9Im5vbmUiPjxyZWN0IHg9IjEyNy4xIiB5PSIyMzIuMCIgd2lkdGg9IjE4MS43IiBoZWlnaHQ9IjM0LjAiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIxMjkuMSIgeT0iMjM0LjAiIHdpZHRoPSI1NS4yIiBoZWlnaHQ9IjMwLjAiIHJ4PSI0IiBmaWxsPSIjMGE1Y2ZmIiBmaWxsLW9wYWNpdHk9IjAuMjUiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTkwLjMiIHk9IjIzNC4wIiB3aWR0aD0iNTUuMiIgaGVpZ2h0PSIzMC4wIiByeD0iNCIgZmlsbD0iIzAwOTE1YSIgZmlsbC1vcGFjaXR5PSIwLjI1IiBzdHJva2U9IiMwMDkxNWEiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjI1MS42IiB5PSIyMzQuMCIgd2lkdGg9IjU1LjIiIGhlaWdodD0iMzAuMCIgcng9IjQiIGZpbGw9IiNlNjI2MWYiIGZpbGwtb3BhY2l0eT0iMC4yNSIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIyMTcuOSIgeT0iMjUzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPk12Tm9ybWFsTWVhblByZWNpc2lvbjwvdGV4dD48L2c+PC9nPjxnIGRhdGEtbm9kZT0iNCI+PHRpdGxlPnlfbGF0W2tdIH4gRmxvdyh4W2tdKTwvdGl0bGU+PHJlY3QgeD0iMTkxLjMiIHk9IjQ2OS41IiB3aWR0aD0iNTMuMyIgaGVpZ2h0PSIzMC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIyMTcuOSIgeT0iNDg4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+RmxvdzwvdGV4dD48ZyBkYXRhLXRhZz0iIj48dGl0bGU+YWxnb3JpdGhtOiBGbG93QXBwcm94aW1hdGlvbihDb21waWxlZEZsb3dNb2RlbCgyLCAoQWRkaXRpdmVDb3VwbGluZ0xheWVyKDIsIChQbGFuYXJGbG93KDAuNzI5NjQxLCAtMC45NzY3MzQsIC0wLjQ3NDk4NyksKSwgMSksIFBlcm11dGF0aW9uTGF5ZXIoMiwgWzAgMTsgMSAwXSksIEFkZGl0aXZlQ291cGxpbmdMYXllcigyLCAoUGxhbmFyRmxvdygwLjM0OTA5MSwgLTAuODE4NDA3LCAtMS40NTc4MiksKSwgMSkpKSwgTGluZWFyaXphdGlvbigpKTwvdGl0bGU+PHBhdGggZD0iTTI0NC42LDQ4NC41SDI2NC42IiBmaWxsPSJub25lIiBzdHJva2U9IiNiYzRjMDAiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMyIvPjxyZWN0IHg9IjI2NC42IiB5PSI0NjguMCIgd2lkdGg9IjE0OC4xIiBoZWlnaHQ9IjMzLjAiIHJ4PSIzIiBmaWxsPSIjZmZmMWU1IiBzdHJva2U9IiNiYzRjMDAiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48dGV4dCB4PSIzMzguNiIgeT0iNDgxLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOS4wIiBmaWxsPSIjNTc2MDZhIj5hbGdvcml0aG08L3RleHQ+PHRleHQgeD0iMzM4LjYiIHk9IjQ5NC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiNiYzRjMDAiPkZsb3dBcHByb3hpbWF0aW9uKOKApik8L3RleHQ+PC9nPjwvZz48ZyBkYXRhLW5vZGU9IjUiPjx0aXRsZT55W2tdIH4gTXZOb3JtYWxNZWFuQ292YXJpYW5jZSh5X2xhdFtrXSwgdGlueSAqIGRpYWdtKG9uZXMoMikpKTwvdGl0bGU+PHJlY3QgeD0iMTI1LjQiIHk9IjcwNS4wIiB3aWR0aD0iMTg1LjAiIGhlaWdodD0iNDQuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMjE3LjkiIHk9IjcyNC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk12Tm9ybWFsTWVhbkNvdmFyaWFuY2U8L3RleHQ+PHRleHQgeD0iMjE3LjkiIHk9IjczOC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPs6jID0gMsOXMiBtYXRyaXg8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iNiI+PHRpdGxlPnpfzrw8L3RpdGxlPjxyZWN0IHg9IjE1OS4wIiB5PSIxMjQuMCIgd2lkdGg9IjQ2LjAiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMTgyLjAiIHk9IjE0My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnpfzrw8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iNyI+PHRpdGxlPnpfzps8L3RpdGxlPjxyZWN0IHg9IjIzMC45IiB5PSIxMjQuMCIgd2lkdGg9IjQ2LjAiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMjUzLjkiIHk9IjE0My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnpfzps8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iOCI+PHRpdGxlPnhba108L3RpdGxlPjxyZWN0IHg9IjE3Ny4xIiB5PSIzNDQuMCIgd2lkdGg9IjgxLjYiIGhlaWdodD0iNDQuMCIgcng9IjIyLjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzAwOTE1YSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMjE3LjkiIHk9IjM2My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnhba108L3RleHQ+PHRleHQgeD0iMjE3LjkiIHk9IjM3Ny4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPnhbMToxMDAwXTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI5Ij48dGl0bGU+eV9sYXRba108L3RpdGxlPjxyZWN0IHg9IjE2NC4zIiB5PSI1ODEuMCIgd2lkdGg9IjEwNy4zIiBoZWlnaHQ9IjQ0LjAiIHJ4PSIyMi4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwMDkxNWEiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjIxNy45IiB5PSI2MDAuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij55X2xhdFtrXTwvdGV4dD48dGV4dCB4PSIyMTcuOSIgeT0iNjE0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+eV9sYXRbMToxMDAwXTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxMCI+PHRpdGxlPnlba108L3RpdGxlPjxyZWN0IHg9IjE3Ny4xIiB5PSI4MjkuMCIgd2lkdGg9IjgxLjYiIGhlaWdodD0iNDQuMCIgcng9IjIyLjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjIxNy45IiB5PSI4NDguMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij55W2tdPC90ZXh0Pjx0ZXh0IHg9IjIxNy45IiB5PSI4NjIuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj55WzE6MTAwMF08L3RleHQ+PC9nPjwvc3ZnPg=="><script>(function(){
+const root=document.getElementById("gppl-view-0-427e60a6d3df733e");if(!root||root.classList.contains("gppl-live"))return;
+const img=root.querySelector("img");const code=new TextDecoder().decode(Uint8Array.from(atob(img.src.split(",")[1]),c=>c.charCodeAt(0)));
+const parsed=new DOMParser().parseFromString(code,"image/svg+xml");if(parsed.querySelector("parsererror"))return;
+const svg=document.importNode(parsed.documentElement,true);
+svg.querySelectorAll("marker").forEach(m=>{const id=m.id,own=id+"-gppl-view-0-427e60a6d3df733e";m.id=own;svg.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(e=>e.setAttribute("marker-end",`url(#${own})`))});
+svg.setAttribute("role","group");svg.setAttribute("aria-label",img.alt+". Arrow keys move the picture, + and - zoom, 0 shows the complete model.");svg.setAttribute("tabindex","0");
+img.replaceWith(svg);
+const parts=[...svg.querySelectorAll("[data-constraints]")],splitTitle="Cut each factor into the clusters of the constraints";let cutted=false;
+const split=()=>{cutted=!cutted;parts.forEach(e=>{if((e.dataset.constraints==="clusters")===cutted)e.removeAttribute("display");else e.setAttribute("display","none")});
+const e=root.querySelector("[data-act=split]");e.textContent=cutted?"Areas":"Clusters";e.title=cutted?"Show the variables that stay joint as areas":splitTitle;e.setAttribute("aria-label",e.title);bar()};
+const tools=document.createElement("div");tools.className="gppl-tools";root.appendChild(tools);
+[["in","+","Zoom in (Ctrl or ⌘ and scroll)"],["out","−","Zoom out"],["fit","Fit","Show the complete model"],["save","↓ SVG","Download the complete picture as an SVG file"],...(parts.length?[["split","Clusters",splitTitle]]:[])].forEach(([act,text,title])=>{
+const e=document.createElement("button");e.dataset.act=act;e.textContent=text;e.title=title;e.setAttribute("aria-label",title);tools.appendChild(e)});
+const b=svg.viewBox.baseVal;const home={x:b.x,y:b.y,w:b.width,h:b.height};let v={...home};
+const height=Math.min(home.h,560);root.style.height=height+"px";root.classList.add("gppl-live");
+const draw=()=>svg.setAttribute("viewBox",[v.x,v.y,v.w,v.h].join(" "));
+const paint=document.createElement("canvas").getContext("2d",{willReadFrequently:true});const page=new AbortController(),watch=[];
+const theme=()=>{if(!root.isConnected){page.abort();watch.forEach(o=>o.disconnect());return}
+paint.fillStyle=getComputedStyle(root.parentElement).color;paint.fillRect(0,0,1,1);const [r,g,b]=paint.getImageData(0,0,1,1).data;root.classList.toggle("gppl-dark",.299*r+.587*g+.114*b>140)};
+const later=()=>{theme();setTimeout(theme,300)};
+theme();addEventListener("load",later,{signal:page.signal});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later,{signal:page.signal});
+[document.documentElement,document.body].forEach(e=>{const o=new MutationObserver(later);o.observe(e,{attributes:true});watch.push(o)});
+const bar=()=>{root.classList.remove("gppl-bar");const t=root.querySelector(".gppl-tools").getBoundingClientRect();if(!t.width)return;const hit=(l,o,r,b)=>r>t.left-6&&l<t.right+6&&b>t.top-6&&o<t.bottom+6;
+const covered=e=>{if(!e.dataset.from){const r=e.getBoundingClientRect();return hit(r.left,r.top,r.right,r.bottom)}const m=e.getScreenCTM(),n=e.getTotalLength();for(let i=0;i<=60;i++){const p=e.getPointAtLength(n*i/60).matrixTransform(m);if(hit(p.x,p.y,p.x,p.y))return true}return false};
+if([...svg.querySelectorAll("g[data-node],text,path[data-from]")].some(covered))root.classList.add("gppl-bar")};
+bar();addEventListener("load",bar,{signal:page.signal});
+const width=root.clientWidth,scale=0.7;if(width&&Math.min(width/home.w,height/home.h)<0.45){v={w:width/scale,h:height/scale,x:0,y:home.y};v.x=home.w<v.w?home.x+(home.w-v.w)/2:home.x;draw()}
+const point=(x,y)=>{const m=svg.getScreenCTM().inverse();return{x:x*m.a+m.e,y:y*m.d+m.f}};
+const zoom=(k,p)=>{const w=Math.min(home.w*4,Math.max(Math.min(home.w/20,(root.clientWidth||home.w)/3),v.w*k));k=w/v.w;v={x:p.x-(p.x-v.x)*k,y:p.y-(p.y-v.y)*k,w:w,h:v.h*k};draw()};
+const center=()=>({x:v.x+v.w/2,y:v.y+v.h/2});
+const save=()=>{const s=svg.cloneNode(true);s.setAttribute("viewBox",[home.x,home.y,home.w,home.h].join(" "));s.setAttribute("width",home.w);s.setAttribute("height",home.h);
+s.style.background="#fff";s.querySelectorAll(".gppl-on").forEach(e=>e.classList.remove("gppl-on"));
+const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"}));
+const a=document.createElement("a");a.href=url;a.download="model.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const act={in:()=>zoom(1/1.3,center()),out:()=>zoom(1.3,center()),fit:()=>{v={...home};draw()},save:save,split:split};
+root.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>act[e.dataset.act]()));
+svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.01),point(e.clientX,e.clientY))},{passive:false});
+svg.addEventListener("dblclick",e=>{e.preventDefault();zoom(e.shiftKey?1.6:1/1.6,point(e.clientX,e.clientY))});
+const fingers=new Map();let dragged=false;
+svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);dragged=true;root.classList.add("gppl-drag")});
+svg.addEventListener("pointermove",e=>{const last=fingers.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(fingers.size===1){const s=svg.getScreenCTM().a;v.x-=(now.x-last.x)/s;v.y-=(now.y-last.y)/s;draw()}
+else{const other=[...fingers].find(([id])=>id!==e.pointerId)[1],far=p=>Math.hypot(p.x-other.x,p.y-other.y);if(far(now)>0)zoom(far(last)/far(now),point((now.x+other.x)/2,(now.y+other.y)/2))}
+fingers.set(e.pointerId,now)});
+const stop=e=>{fingers.delete(e.pointerId);if(!fingers.size){dragged=false;root.classList.remove("gppl-drag")}};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+const move=(x,y)=>()=>{v.x+=x*v.w/10;v.y+=y*v.h/10;draw()};
+const keys={ArrowLeft:move(-1,0),ArrowRight:move(1,0),ArrowUp:move(0,-1),ArrowDown:move(0,1),"+":act.in,"=":act.in,"-":act.out,"0":act.fit};
+svg.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!keys[e.key])return;e.preventDefault();e.stopPropagation();keys[e.key]()});
+const note=document.createElement("div");note.className="gppl-note";note.setAttribute("role","status");root.appendChild(note);
+const tell=text=>{note.textContent=text;note.classList.toggle("gppl-on",!!text)};
+svg.querySelectorAll("[data-mark]").forEach(m=>{const text=m.querySelector("title").textContent;m.setAttribute("tabindex","0");m.setAttribute("role","note");m.setAttribute("aria-label",text);
+m.addEventListener("focus",()=>tell(text));m.addEventListener("blur",()=>tell(""));m.addEventListener("pointerup",()=>tell(text))});
+const nodes=svg.querySelectorAll("[data-node]"),edges=svg.querySelectorAll("[data-from]");
+nodes.forEach(n=>{const i=n.dataset.node;
+n.addEventListener("mouseenter",()=>{if(dragged)return;const on=new Set([i]);edges.forEach(e=>{const t=e.dataset.from===i||e.dataset.to===i;e.classList.toggle("gppl-on",t);if(t){on.add(e.dataset.from);on.add(e.dataset.to)}});nodes.forEach(m=>m.classList.toggle("gppl-on",on.has(m.dataset.node)));root.classList.add("gppl-focus")});
+n.addEventListener("mouseleave",()=>root.classList.remove("gppl-focus"))});
+})();
+</script></div><pre><code class="language-julia hljs">fe_flow = result.free_energy
 zμ_flow = result.posteriors[:z_μ]
 zΛ_flow = result.posteriors[:z_Λ]
 x_flow  = result.posteriors[:x]
-y_flow  = result.posteriors[:y_lat];</code></pre><p>As we can see, the variational free energy decreases inside of our model.</p><pre><code class="language-julia hljs">plot(1:10, fe_flow/size(y,2), xlabel=&quot;iteration&quot;, ylabel=&quot;normalized variational free energy [nats/sample]&quot;, legend=false)</code></pre><p><img src="Invertible Neural Network Tutorial_13_1.png" alt/></p><p>If we plot a random noisy observation and its approximated transformed uncertainty we obtain:</p><pre><code class="language-julia hljs"># pick a random observation
-id = rand(StableRNG(321), 1:size(y,2))
-rand_observation = MvNormal(y[:,id], 5e-1*diagm(ones(2)))
-warped_observation = MvNormal(ReactiveMP.backward(compiled_model, y[:,id]), ReactiveMP.inv_jacobian(compiled_model, y[:,id])*5e-1*diagm(ones(2))*ReactiveMP.inv_jacobian(compiled_model, y[:,id])&#39;);
+y_flow  = result.posteriors[:y_lat];
+</code></pre><p>As we can see, the variational free energy decreases inside of our model.</p><pre><code class="language-julia hljs">plot(<span class="hljs-number">1</span>:<span class="hljs-number">10</span>, fe_flow/size(y,<span class="hljs-number">2</span>), xlabel=<span class="hljs-string">&quot;iteration&quot;</span>, ylabel=<span class="hljs-string">&quot;normalized variational free energy [nats/sample]&quot;</span>, legend=<span class="hljs-literal">false</span>)
+</code></pre><p><img src="Invertible Neural Network Tutorial_14_1.png" alt/></p><p>If we plot a random noisy observation and its approximated transformed uncertainty we obtain:</p><pre><code class="language-julia hljs"><span class="hljs-comment"># pick a random observation</span>
+id = rand(StableRNG(<span class="hljs-number">321</span>), <span class="hljs-number">1</span>:size(y,<span class="hljs-number">2</span>))
+rand_observation = MvNormal(y[:,id], <span class="hljs-number">5e-1</span>*diagm(ones(<span class="hljs-number">2</span>)))
+warped_observation = MvNormal(FlowMessagePassingRules.backward(compiled_model, y[:,id]), FlowMessagePassingRules.inv_jacobian(compiled_model, y[:,id])*<span class="hljs-number">5e-1</span>*diagm(ones(<span class="hljs-number">2</span>))*FlowMessagePassingRules.inv_jacobian(compiled_model, y[:,id])&#x27;);
 
-p1 = scatter(x[1,:], x[2,:], alpha=0.1, title=&quot;Latent distribution&quot;, size=(1200,500), label=&quot;generated data&quot;)
-contour!(-5:0.1:5, -5:0.1:5, (x, y) -&gt; pdf(MvNormal([1.5, 0.5], I), [x, y]), c=:viridis, colorbar=false, linewidth=2)
-scatter!([mean(zμ_flow)[1]], [mean(zμ_flow)[2]], color=&quot;red&quot;, markershape=:x, markersize=5, label=&quot;inferred mean&quot;)
-contour!(-5:0.01:5, -5:0.01:5, (x, y) -&gt; pdf(warped_observation, [x, y]), colors=&quot;red&quot;, levels=1, linewidth=2, colorbar=false)
-scatter!([mean(warped_observation)[1]], [mean(warped_observation)[2]], color=&quot;red&quot;, label=&quot;transformed noisy observation&quot;)
-p2 = scatter(y[1,:], y[2,:], alpha=0.1, label=&quot;generated data&quot;)
-scatter!([ReactiveMP.forward(compiled_model, mean(zμ_flow))[1]], [ReactiveMP.forward(compiled_model, mean(zμ_flow))[2]], color=&quot;red&quot;, marker=:x, label=&quot;inferred mean&quot;)
-contour!(-10:0.1:10, -10:0.1:10, (x, y) -&gt; pdf(MvNormal([1.5, 0.5], I), ReactiveMP.backward(compiled_model, [x, y])), c=:viridis, colorbar=false, linewidth=2)
-contour!(-10:0.1:10, -10:0.1:10, (x, y) -&gt; pdf(rand_observation, [x, y]), colors=&quot;red&quot;, levels=1, linewidth=2, label=&quot;random noisy observation&quot;, colorba=false)
-scatter!([mean(rand_observation)[1]], [mean(rand_observation)[2]], color=&quot;red&quot;, label=&quot;random noisy observation&quot;)
-plot(p1, p2, legend = true)</code></pre><p><img src="Invertible Neural Network Tutorial_14_1.png" alt/></p><h2 id="Parameter-estimation"><a class="docs-heading-anchor" href="#Parameter-estimation">Parameter estimation</a><a id="Parameter-estimation-1"></a><a class="docs-heading-anchor-permalink" href="#Parameter-estimation" title="Permalink"></a></h2><p>The flow model is often used to learn unknown probabilistic mappings. Here we will demonstrate it as follows for a binary classification task with the following data:</p><pre><code class="language-julia hljs">function generate_data(nr_samples::Int64; seed = 123)
+p1 = scatter(x[<span class="hljs-number">1</span>,:], x[<span class="hljs-number">2</span>,:], alpha=<span class="hljs-number">0.1</span>, title=<span class="hljs-string">&quot;Latent distribution&quot;</span>, size=(<span class="hljs-number">1200</span>,<span class="hljs-number">500</span>), label=<span class="hljs-string">&quot;generated data&quot;</span>)
+contour!(-<span class="hljs-number">5</span>:<span class="hljs-number">0.1</span>:<span class="hljs-number">5</span>, -<span class="hljs-number">5</span>:<span class="hljs-number">0.1</span>:<span class="hljs-number">5</span>, (x, y) -&gt; pdf(MvNormal([<span class="hljs-number">1.5</span>, <span class="hljs-number">0.5</span>], I), [x, y]), c=:viridis, colorbar=<span class="hljs-literal">false</span>, linewidth=<span class="hljs-number">2</span>)
+scatter!([mean(zμ_flow)[<span class="hljs-number">1</span>]], [mean(zμ_flow)[<span class="hljs-number">2</span>]], color=<span class="hljs-string">&quot;red&quot;</span>, markershape=:x, markersize=<span class="hljs-number">5</span>, label=<span class="hljs-string">&quot;inferred mean&quot;</span>)
+contour!(-<span class="hljs-number">5</span>:<span class="hljs-number">0.01</span>:<span class="hljs-number">5</span>, -<span class="hljs-number">5</span>:<span class="hljs-number">0.01</span>:<span class="hljs-number">5</span>, (x, y) -&gt; pdf(warped_observation, [x, y]), colors=<span class="hljs-string">&quot;red&quot;</span>, levels=<span class="hljs-number">1</span>, linewidth=<span class="hljs-number">2</span>, colorbar=<span class="hljs-literal">false</span>)
+scatter!([mean(warped_observation)[<span class="hljs-number">1</span>]], [mean(warped_observation)[<span class="hljs-number">2</span>]], color=<span class="hljs-string">&quot;red&quot;</span>, label=<span class="hljs-string">&quot;transformed noisy observation&quot;</span>)
+p2 = scatter(y[<span class="hljs-number">1</span>,:], y[<span class="hljs-number">2</span>,:], alpha=<span class="hljs-number">0.1</span>, label=<span class="hljs-string">&quot;generated data&quot;</span>)
+scatter!([FlowMessagePassingRules.forward(compiled_model, mean(zμ_flow))[<span class="hljs-number">1</span>]], [FlowMessagePassingRules.forward(compiled_model, mean(zμ_flow))[<span class="hljs-number">2</span>]], color=<span class="hljs-string">&quot;red&quot;</span>, marker=:x, label=<span class="hljs-string">&quot;inferred mean&quot;</span>)
+contour!(-<span class="hljs-number">10</span>:<span class="hljs-number">0.1</span>:<span class="hljs-number">10</span>, -<span class="hljs-number">10</span>:<span class="hljs-number">0.1</span>:<span class="hljs-number">10</span>, (x, y) -&gt; pdf(MvNormal([<span class="hljs-number">1.5</span>, <span class="hljs-number">0.5</span>], I), FlowMessagePassingRules.backward(compiled_model, [x, y])), c=:viridis, colorbar=<span class="hljs-literal">false</span>, linewidth=<span class="hljs-number">2</span>)
+contour!(-<span class="hljs-number">10</span>:<span class="hljs-number">0.1</span>:<span class="hljs-number">10</span>, -<span class="hljs-number">10</span>:<span class="hljs-number">0.1</span>:<span class="hljs-number">10</span>, (x, y) -&gt; pdf(rand_observation, [x, y]), colors=<span class="hljs-string">&quot;red&quot;</span>, levels=<span class="hljs-number">1</span>, linewidth=<span class="hljs-number">2</span>, label=<span class="hljs-string">&quot;random noisy observation&quot;</span>, colorba=<span class="hljs-literal">false</span>)
+scatter!([mean(rand_observation)[<span class="hljs-number">1</span>]], [mean(rand_observation)[<span class="hljs-number">2</span>]], color=<span class="hljs-string">&quot;red&quot;</span>, label=<span class="hljs-string">&quot;random noisy observation&quot;</span>)
+plot(p1, p2, legend = <span class="hljs-literal">true</span>)
+</code></pre><p><img src="Invertible Neural Network Tutorial_15_1.png" alt/></p><h2 id="Parameter-estimation"><a class="docs-heading-anchor" href="#Parameter-estimation">Parameter estimation</a><a id="Parameter-estimation-1"></a><a class="docs-heading-anchor-permalink" href="#Parameter-estimation" title="Permalink"></a></h2><p>The flow model is often used to learn unknown probabilistic mappings. Here we will demonstrate it as follows for a binary classification task with the following data:</p><pre><code class="language-julia hljs"><span class="hljs-keyword">function</span> generate_data(nr_samples::<span class="hljs-built_in">Int64</span>; seed = <span class="hljs-number">123</span>)
     
     rng = StableRNG(seed)
 
-    # sample weights
-    w = rand(rng, nr_samples, 2)
+    <span class="hljs-comment"># sample weights</span>
+    w = rand(rng, nr_samples, <span class="hljs-number">2</span>)
 
-    # sample appraisal
-    y = zeros(Float64, nr_samples)
-    for k = 1:nr_samples
-        y[k] = 1.0*(w[k,1] &gt; 0.5)*(w[k,2] &lt; 0.5)
-    end
+    <span class="hljs-comment"># sample appraisal</span>
+    y = zeros(<span class="hljs-built_in">Float64</span>, nr_samples)
+    <span class="hljs-keyword">for</span> k = <span class="hljs-number">1</span>:nr_samples
+        y[k] = <span class="hljs-number">1.0</span>*(w[k,<span class="hljs-number">1</span>] &gt; <span class="hljs-number">0.5</span>)*(w[k,<span class="hljs-number">2</span>] &lt; <span class="hljs-number">0.5</span>)
+    <span class="hljs-keyword">end</span>
 
-    # return data
-    return y, w
+    <span class="hljs-comment"># return data</span>
+    <span class="hljs-keyword">return</span> y, w
 
-end;</code></pre><pre><code class="language-julia hljs">data_y, data_x = generate_data(50);
-scatter(data_x[:,1], data_x[:,2], marker_z=data_y, xlabel=&quot;w1&quot;, ylabel=&quot;w2&quot;, colorbar=false, legend=false)</code></pre><p><img src="Invertible Neural Network Tutorial_16_1.png" alt/></p><p>We will then specify a possible model as</p><pre><code class="language-julia hljs"># specify flow model
-model = FlowModel(2,
+<span class="hljs-keyword">end</span>;
+</code></pre><pre><code class="language-julia hljs">data_y, data_x = generate_data(<span class="hljs-number">50</span>);
+scatter(data_x[:,<span class="hljs-number">1</span>], data_x[:,<span class="hljs-number">2</span>], marker_z=data_y, xlabel=<span class="hljs-string">&quot;w1&quot;</span>, ylabel=<span class="hljs-string">&quot;w2&quot;</span>, colorbar=<span class="hljs-literal">false</span>, legend=<span class="hljs-literal">false</span>)
+</code></pre><p><img src="Invertible Neural Network Tutorial_17_1.png" alt/></p><p>We will then specify a possible model as</p><pre><code class="language-julia hljs"><span class="hljs-comment"># specify flow model</span>
+model = FlowModel(<span class="hljs-number">2</span>,
     (
-        AdditiveCouplingLayer(PlanarFlow()), # defaults to AdditiveCouplingLayer(PlanarFlow(); permute=true)
+        AdditiveCouplingLayer(PlanarFlow()), <span class="hljs-comment"># defaults to AdditiveCouplingLayer(PlanarFlow(); permute=true)</span>
         AdditiveCouplingLayer(PlanarFlow()),
         AdditiveCouplingLayer(PlanarFlow()),
-        AdditiveCouplingLayer(PlanarFlow(); permute=false)
+        AdditiveCouplingLayer(PlanarFlow(); permute=<span class="hljs-literal">false</span>)
     )
-);</code></pre><p>The corresponding probabilistic model for the binary classification task can be created as</p><pre><code class="language-julia hljs">@model function invertible_neural_network_classifier(x, y)
+);
+</code></pre><p>The corresponding probabilistic model for the binary classification task can be created as</p><pre><code class="language-julia hljs"><span class="hljs-meta">@model</span> <span class="hljs-keyword">function</span> invertible_neural_network_classifier(x, y)
 
-    # specify observations
-    for k in eachindex(x)
+    <span class="hljs-comment"># specify observations</span>
+    <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> eachindex(x)
 
-        # specify latent state
-        x_lat[k] ~ MvNormalMeanPrecision(x[k], 1e3*diagm(ones(2)))
+        <span class="hljs-comment"># specify latent state</span>
+        x_lat[k] ~ MvNormalMeanPrecision(x[k], <span class="hljs-number">1e3</span>*diagm(ones(<span class="hljs-number">2</span>)))
 
-        # specify transformed latent value
+        <span class="hljs-comment"># specify transformed latent value</span>
         y_lat1[k] ~ Flow(x_lat[k])
-        y_lat2[k] ~ dot(y_lat1[k], [1, 1])
+        y_lat2[k] ~ dot(y_lat1[k], [<span class="hljs-number">1</span>, <span class="hljs-number">1</span>])
 
-        # specify observations
-        y[k] ~ Probit(y_lat2[k]) # default: where { pipeline = RequireMessage(in = NormalMeanPrecision(0, 1.0)) }
+        <span class="hljs-comment"># specify observations</span>
+        y[k] ~ Probit(y_lat2[k]) <span class="hljs-comment"># the Probit node starts the message on its input itself, NormalMeanPrecision(0, 100)</span>
 
-    end
+    <span class="hljs-keyword">end</span>
 
-end;</code></pre><pre><code class="language-julia hljs">fcmodel       = invertible_neural_network_classifier()
-data          = (y = data_y, x = [data_x[k,:] for k=1:size(data_x,1)], )
+<span class="hljs-keyword">end</span>;
+</code></pre><pre><code class="language-julia hljs">fcmodel       = invertible_neural_network_classifier()
+data          = (y = data_y, x = [data_x[k,:] <span class="hljs-keyword">for</span> k=<span class="hljs-number">1</span>:size(data_x,<span class="hljs-number">1</span>)], )
 
-@meta function fmeta(model, params)
+<span class="hljs-meta">@algorithm</span> <span class="hljs-keyword">function</span> falgorithm(model, params)
     compiled_model = compile(model, params)
-    Flow(y_lat1, x_lat) -&gt; FlowMeta(compiled_model)
-end</code></pre><pre><code class="nohighlight hljs">fmeta (generic function with 2 methods)</code></pre><p>Here we see that the compilation occurs inside of our probabilistic model. As a result we can pass parameters (and a model) to this function which we wish to opmize for some criterium, such as the variational free energy. Inference can be described as</p><p>For the optimization procedure, we will simplify our inference loop, such that it only accepts parameters as an argument (which is wishes to optimize) and outputs a performance metric.</p><pre><code class="language-julia hljs">function f(params)
-    Random.seed!(123) # Flow uses random permutation matrices, which is not good for the optimisation procedure
+    Flow(y_lat1, x_lat) -&gt; FlowApproximation(compiled_model)
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">falgorithm (generic function with 2 methods)</code></pre><p>This is the structure of <code>invertible_neural_network_classifier</code>:</p><pre><code class="language-julia hljs">visualize_model(fcmodel | data)
+</code></pre><div class="gppl-view" id="gppl-view-1-3c72518b20206435"><style>.gppl-view{position:relative;border:1px solid #d0d7de;border-radius:8px;background:#fff;overflow:hidden;max-width:100%}
+.gppl-view svg,.gppl-view img{display:block;max-width:100%;margin:0 auto}
+.gppl-view.gppl-live svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gppl-view.gppl-drag svg{cursor:grabbing}
+.gppl-view .gppl-tools{display:none;position:absolute;top:8px;right:8px;gap:4px}
+.gppl-view.gppl-live .gppl-tools{display:flex}
+.gppl-view.gppl-bar{padding-top:40px}
+.gppl-view svg:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+.gppl-view .gppl-note{display:none;position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px}
+.gppl-view .gppl-note.gppl-on{display:block}
+.gppl-view .gppl-tools button{all:unset;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;text-align:center;line-height:26px;font:14px/26px system-ui,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer}
+.gppl-view .gppl-tools button:hover{background:#eaeef2}
+.gppl-view .gppl-tools button:focus-visible{outline:2px solid #0969da}
+.gppl-view [data-node],.gppl-view [data-from]{transition:opacity .12s}
+.gppl-view.gppl-focus [data-node]:not(.gppl-on),.gppl-view.gppl-focus [data-from]:not(.gppl-on){opacity:.18}
+.gppl-view.gppl-dark{background:#0d1117;border-color:#30363d}
+.gppl-dark .gppl-note{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button:hover{background:#30363d}
+.gppl-dark svg [fill="#ffffff"]:not(text){fill:#0d1117}
+.gppl-dark svg [stroke="#ffffff"]{stroke:#0d1117}
+.gppl-dark svg [fill="#ddf4ff"]{fill:#0c2d4a}
+.gppl-dark svg [stroke="#0969da"]{stroke:#4493f8}
+.gppl-dark svg [fill="#d0d7de"]{fill:#3d444d}
+.gppl-dark svg [stroke="#1f2328"]{stroke:#c9d1d9}
+.gppl-dark svg [fill="#1f2328"]{fill:#e6edf3}
+.gppl-dark svg [fill="#57606a"]{fill:#9198a1}
+.gppl-dark svg [stroke="#8d96a0"]{stroke:#656c76}
+.gppl-dark svg [stroke="#6e7781"]{stroke:#8b949e}
+.gppl-dark svg [fill="#6e7781"]{fill:#8b949e}
+.gppl-dark svg [stroke="#8250df"]{stroke:#ab7df8}
+.gppl-dark svg [fill="#8250df"]{fill:#ab7df8}
+.gppl-dark svg [fill="#fff1e5"]{fill:#4a2a10}
+.gppl-dark svg [fill="#bc4c00"]{fill:#ffa657}
+.gppl-dark svg [stroke="#bc4c00"]{stroke:#ffa657}
+.gppl-dark svg [fill="#ffeff7"]{fill:#42182f}
+.gppl-dark svg [fill="#bf3989"]{fill:#ff8bc7}
+.gppl-dark svg [stroke="#bf3989"]{stroke:#ff8bc7}
+.gppl-dark svg [stroke="#1a7f37"]{stroke:#3fb950}
+.gppl-dark svg [fill="#1a7f37"]{fill:#3fb950}
+.gppl-dark svg [fill="#0a5cff"]{fill:#5b93ff}
+.gppl-dark svg [stroke="#0a5cff"]{stroke:#5b93ff}
+.gppl-dark svg [fill="#e6261f"]{fill:#ff6a61}
+.gppl-dark svg [stroke="#e6261f"]{stroke:#ff6a61}
+.gppl-dark svg [fill="#00915a"]{fill:#35c488}
+.gppl-dark svg [stroke="#00915a"]{stroke:#35c488}
+.gppl-dark svg [fill="#c47f00"]{fill:#ffb400}
+.gppl-dark svg [stroke="#c47f00"]{stroke:#ffb400}
+.gppl-dark svg [fill="#8a3ffc"]{fill:#b58cff}
+.gppl-dark svg [stroke="#8a3ffc"]{stroke:#b58cff}
+.gppl-dark svg [fill="#00889e"]{fill:#3cc7dd}
+.gppl-dark svg [stroke="#00889e"]{stroke:#3cc7dd}
+</style><img alt="The structure of the model" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMzEuNyIgaGVpZ2h0PSI4ODYuMCIgdmlld0JveD0iLTc3LjIgLTEyLjAgMjMxLjcgODg2LjAiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsU0ZNb25vLVJlZ3VsYXIsTWVubG8sbW9ub3NwYWNlIj48cmVjdCB4PSItNzcuMiIgeT0iLTEyLjAiIHdpZHRoPSIyMzEuNyIgaGVpZ2h0PSI4ODYuMCIgZmlsbD0iI2ZmZmZmZiIvPjxkZWZzPjxtYXJrZXIgaWQ9ImdwcGwtYXJyb3ciIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzZlNzc4MSIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImdwcGwtZWFybGllciIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjODI1MGRmIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1saW5rIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiMxYTdmMzciLz48L21hcmtlcj48L2RlZnM+PHJlY3QgeD0iLTY1LjIiIHk9IjQ4LjAiIHdpZHRoPSIyMDUuNyIgaGVpZ2h0PSI4MTQuMCIgcng9IjgiIGZpbGw9IiM4MjUwZGYiIGZpbGwtb3BhY2l0eT0iMC4wNSIgc3Ryb2tlPSIjODI1MGRmIiBzdHJva2Utb3BhY2l0eT0iMC41Ii8+PHBhdGggZGF0YS1mcm9tPSIxIiBkYXRhLXRvPSI1IiBkPSJNMzcuNiwxMzQuMEMzNy42LDE2NC4wIDM3LjYsMTY0LjAgMzcuNiwxOTQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIyIiBkYXRhLXRvPSI3IiBkPSJNMzcuNiwzMjguMEMzNy42LDM1OC4wIDM3LjYsMzU4LjAgMzcuNiwzODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIzIiBkYXRhLXRvPSI4IiBkPSJNMzcuNiw1MzYuMEMzNy42LDU2Ni4wIDM3LjYsNTY2LjAgMzcuNiw1OTYuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSI0IiBkYXRhLXRvPSI5IiBkPSJNMzcuNiw3MzAuMEMzNy42LDc2MC4wIDM3LjYsNzYwLjAgMzcuNiw3OTAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSI2IiBkYXRhLXRvPSIxIiBkPSJNMzcuNiwzMC4wQzM3LjYsNjAuMCAzNy42LDYwLjAgMzcuNiw5MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjUiIGRhdGEtdG89IjIiIGQ9Ik0zNy42LDIzOC4wQzM3LjYsMjY4LjAgMzcuNiwyNjguMCAzNy42LDI5OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjciIGRhdGEtdG89IjMiIGQ9Ik0zNy42LDQzMi4wQzM3LjYsNDYyLjAgMzcuNiw0NjIuMCAzNy42LDQ5Mi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjgiIGRhdGEtdG89IjQiIGQ9Ik0zNy42LDY0MC4wQzM3LjYsNjcwLjAgMzcuNiw2NzAuMCAzNy42LDcwMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48dGV4dCB4PSIzNy42IiB5PSI3OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj7OvDwvdGV4dD48dGV4dCB4PSIzNy42IiB5PSIyODcuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW48L3RleHQ+PHRleHQgeD0iMzcuNiIgeT0iNDgxLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmluMTwvdGV4dD48dGV4dCB4PSIzNy42IiB5PSI2ODkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW48L3RleHQ+PHRleHQgeD0iLTU3LjIiIHk9Ijg1Ni4wIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzgyNTBkZiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmZvciBrIGluIGVhY2hpbmRleCh4KSAgw5cgNTA8L3RleHQ+PGcgZGF0YS1ub2RlPSIxIj48dGl0bGU+eF9sYXRba10gfiBNdk5vcm1hbE1lYW5QcmVjaXNpb24oeFtrXSwgMTAwMC4wICogZGlhZ20ob25lcygyKSkpPC90aXRsZT48cmVjdCB4PSItNTEuMiIgeT0iOTAuMCIgd2lkdGg9IjE3Ny43IiBoZWlnaHQ9IjQ0LjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjM3LjYiIHk9IjEwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk12Tm9ybWFsTWVhblByZWNpc2lvbjwvdGV4dD48dGV4dCB4PSIzNy42IiB5PSIxMjMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj7OmyA9IDLDlzIgbWF0cml4PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjIiPjx0aXRsZT55X2xhdDFba10gfiBGbG93KHhfbGF0W2tdKTwvdGl0bGU+PHJlY3QgeD0iMTEuMCIgeT0iMjk4LjAiIHdpZHRoPSI1My4zIiBoZWlnaHQ9IjMwLjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjM3LjYiIHk9IjMxNy4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPkZsb3c8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMyI+PHRpdGxlPnlfbGF0MltrXSB+IGRvdCh5X2xhdDFba10sIFsxLCAxXSk8L3RpdGxlPjxyZWN0IHg9Ii0xMi44IiB5PSI0OTIuMCIgd2lkdGg9IjEwMC45IiBoZWlnaHQ9IjQ0LjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjM3LjYiIHk9IjUxMS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPmRvdDwvdGV4dD48dGV4dCB4PSIzNy42IiB5PSI1MjUuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj5pbjIgPSBbMSwgMV08L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iNCI+PHRpdGxlPnlba10gfiBQcm9iaXQoeV9sYXQyW2tdKTwvdGl0bGU+PHJlY3QgeD0iMy43IiB5PSI3MDAuMCIgd2lkdGg9IjY3LjkiIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMzcuNiIgeT0iNzE5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+UHJvYml0PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjUiPjx0aXRsZT54X2xhdFtrXTwvdGl0bGU+PHJlY3QgeD0iLTkuNiIgeT0iMTk0LjAiIHdpZHRoPSI5NC41IiBoZWlnaHQ9IjQ0LjAiIHJ4PSIyMi4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIzNy42IiB5PSIyMTMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij54X2xhdFtrXTwvdGV4dD48dGV4dCB4PSIzNy42IiB5PSIyMjcuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj54X2xhdFsxOjUwXTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI2Ij48dGl0bGU+eFsxOjUwXTwvdGl0bGU+PHJlY3QgeD0iNS4wIiB5PSItNS4wIiB3aWR0aD0iNzUuMiIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIwLjQ1Ii8+PHJlY3QgeD0iMi41IiB5PSItMi41IiB3aWR0aD0iNzUuMiIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIwLjciLz48cmVjdCB4PSIwLjAiIHk9IjAuMCIgd2lkdGg9Ijc1LjIiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjM3LjYiIHk9IjE5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+eFsxOjUwXTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI3Ij48dGl0bGU+eV9sYXQxW2tdPC90aXRsZT48cmVjdCB4PSItMTIuOCIgeT0iMzg4LjAiIHdpZHRoPSIxMDAuOSIgaGVpZ2h0PSI0NC4wIiByeD0iMjIuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMzcuNiIgeT0iNDA3LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+eV9sYXQxW2tdPC90ZXh0Pjx0ZXh0IHg9IjM3LjYiIHk9IjQyMS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPnlfbGF0MVsxOjUwXTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI4Ij48dGl0bGU+eV9sYXQyW2tdPC90aXRsZT48cmVjdCB4PSItMTIuOCIgeT0iNTk2LjAiIHdpZHRoPSIxMDAuOSIgaGVpZ2h0PSI0NC4wIiByeD0iMjIuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMzcuNiIgeT0iNjE1LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+eV9sYXQyW2tdPC90ZXh0Pjx0ZXh0IHg9IjM3LjYiIHk9IjYyOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPnlfbGF0MlsxOjUwXTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI5Ij48dGl0bGU+eVtrXTwvdGl0bGU+PHJlY3QgeD0iMy4yIiB5PSI3OTAuMCIgd2lkdGg9IjY4LjgiIGhlaWdodD0iNDQuMCIgcng9IjIyLjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjM3LjYiIHk9IjgwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnlba108L3RleHQ+PHRleHQgeD0iMzcuNiIgeT0iODIzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+eVsxOjUwXTwvdGV4dD48L2c+PC9zdmc+"><script>(function(){
+const root=document.getElementById("gppl-view-1-3c72518b20206435");if(!root||root.classList.contains("gppl-live"))return;
+const img=root.querySelector("img");const code=new TextDecoder().decode(Uint8Array.from(atob(img.src.split(",")[1]),c=>c.charCodeAt(0)));
+const parsed=new DOMParser().parseFromString(code,"image/svg+xml");if(parsed.querySelector("parsererror"))return;
+const svg=document.importNode(parsed.documentElement,true);
+svg.querySelectorAll("marker").forEach(m=>{const id=m.id,own=id+"-gppl-view-1-3c72518b20206435";m.id=own;svg.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(e=>e.setAttribute("marker-end",`url(#${own})`))});
+svg.setAttribute("role","group");svg.setAttribute("aria-label",img.alt+". Arrow keys move the picture, + and - zoom, 0 shows the complete model.");svg.setAttribute("tabindex","0");
+img.replaceWith(svg);
+const parts=[...svg.querySelectorAll("[data-constraints]")],splitTitle="Cut each factor into the clusters of the constraints";let cutted=false;
+const split=()=>{cutted=!cutted;parts.forEach(e=>{if((e.dataset.constraints==="clusters")===cutted)e.removeAttribute("display");else e.setAttribute("display","none")});
+const e=root.querySelector("[data-act=split]");e.textContent=cutted?"Areas":"Clusters";e.title=cutted?"Show the variables that stay joint as areas":splitTitle;e.setAttribute("aria-label",e.title);bar()};
+const tools=document.createElement("div");tools.className="gppl-tools";root.appendChild(tools);
+[["in","+","Zoom in (Ctrl or ⌘ and scroll)"],["out","−","Zoom out"],["fit","Fit","Show the complete model"],["save","↓ SVG","Download the complete picture as an SVG file"],...(parts.length?[["split","Clusters",splitTitle]]:[])].forEach(([act,text,title])=>{
+const e=document.createElement("button");e.dataset.act=act;e.textContent=text;e.title=title;e.setAttribute("aria-label",title);tools.appendChild(e)});
+const b=svg.viewBox.baseVal;const home={x:b.x,y:b.y,w:b.width,h:b.height};let v={...home};
+const height=Math.min(home.h,560);root.style.height=height+"px";root.classList.add("gppl-live");
+const draw=()=>svg.setAttribute("viewBox",[v.x,v.y,v.w,v.h].join(" "));
+const paint=document.createElement("canvas").getContext("2d",{willReadFrequently:true});const page=new AbortController(),watch=[];
+const theme=()=>{if(!root.isConnected){page.abort();watch.forEach(o=>o.disconnect());return}
+paint.fillStyle=getComputedStyle(root.parentElement).color;paint.fillRect(0,0,1,1);const [r,g,b]=paint.getImageData(0,0,1,1).data;root.classList.toggle("gppl-dark",.299*r+.587*g+.114*b>140)};
+const later=()=>{theme();setTimeout(theme,300)};
+theme();addEventListener("load",later,{signal:page.signal});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later,{signal:page.signal});
+[document.documentElement,document.body].forEach(e=>{const o=new MutationObserver(later);o.observe(e,{attributes:true});watch.push(o)});
+const bar=()=>{root.classList.remove("gppl-bar");const t=root.querySelector(".gppl-tools").getBoundingClientRect();if(!t.width)return;const hit=(l,o,r,b)=>r>t.left-6&&l<t.right+6&&b>t.top-6&&o<t.bottom+6;
+const covered=e=>{if(!e.dataset.from){const r=e.getBoundingClientRect();return hit(r.left,r.top,r.right,r.bottom)}const m=e.getScreenCTM(),n=e.getTotalLength();for(let i=0;i<=60;i++){const p=e.getPointAtLength(n*i/60).matrixTransform(m);if(hit(p.x,p.y,p.x,p.y))return true}return false};
+if([...svg.querySelectorAll("g[data-node],text,path[data-from]")].some(covered))root.classList.add("gppl-bar")};
+bar();addEventListener("load",bar,{signal:page.signal});
+const width=root.clientWidth,scale=0.7;if(width&&Math.min(width/home.w,height/home.h)<0.45){v={w:width/scale,h:height/scale,x:0,y:home.y};v.x=home.w<v.w?home.x+(home.w-v.w)/2:home.x;draw()}
+const point=(x,y)=>{const m=svg.getScreenCTM().inverse();return{x:x*m.a+m.e,y:y*m.d+m.f}};
+const zoom=(k,p)=>{const w=Math.min(home.w*4,Math.max(Math.min(home.w/20,(root.clientWidth||home.w)/3),v.w*k));k=w/v.w;v={x:p.x-(p.x-v.x)*k,y:p.y-(p.y-v.y)*k,w:w,h:v.h*k};draw()};
+const center=()=>({x:v.x+v.w/2,y:v.y+v.h/2});
+const save=()=>{const s=svg.cloneNode(true);s.setAttribute("viewBox",[home.x,home.y,home.w,home.h].join(" "));s.setAttribute("width",home.w);s.setAttribute("height",home.h);
+s.style.background="#fff";s.querySelectorAll(".gppl-on").forEach(e=>e.classList.remove("gppl-on"));
+const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"}));
+const a=document.createElement("a");a.href=url;a.download="model.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const act={in:()=>zoom(1/1.3,center()),out:()=>zoom(1.3,center()),fit:()=>{v={...home};draw()},save:save,split:split};
+root.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>act[e.dataset.act]()));
+svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.01),point(e.clientX,e.clientY))},{passive:false});
+svg.addEventListener("dblclick",e=>{e.preventDefault();zoom(e.shiftKey?1.6:1/1.6,point(e.clientX,e.clientY))});
+const fingers=new Map();let dragged=false;
+svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);dragged=true;root.classList.add("gppl-drag")});
+svg.addEventListener("pointermove",e=>{const last=fingers.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(fingers.size===1){const s=svg.getScreenCTM().a;v.x-=(now.x-last.x)/s;v.y-=(now.y-last.y)/s;draw()}
+else{const other=[...fingers].find(([id])=>id!==e.pointerId)[1],far=p=>Math.hypot(p.x-other.x,p.y-other.y);if(far(now)>0)zoom(far(last)/far(now),point((now.x+other.x)/2,(now.y+other.y)/2))}
+fingers.set(e.pointerId,now)});
+const stop=e=>{fingers.delete(e.pointerId);if(!fingers.size){dragged=false;root.classList.remove("gppl-drag")}};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+const move=(x,y)=>()=>{v.x+=x*v.w/10;v.y+=y*v.h/10;draw()};
+const keys={ArrowLeft:move(-1,0),ArrowRight:move(1,0),ArrowUp:move(0,-1),ArrowDown:move(0,1),"+":act.in,"=":act.in,"-":act.out,"0":act.fit};
+svg.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!keys[e.key])return;e.preventDefault();e.stopPropagation();keys[e.key]()});
+const note=document.createElement("div");note.className="gppl-note";note.setAttribute("role","status");root.appendChild(note);
+const tell=text=>{note.textContent=text;note.classList.toggle("gppl-on",!!text)};
+svg.querySelectorAll("[data-mark]").forEach(m=>{const text=m.querySelector("title").textContent;m.setAttribute("tabindex","0");m.setAttribute("role","note");m.setAttribute("aria-label",text);
+m.addEventListener("focus",()=>tell(text));m.addEventListener("blur",()=>tell(""));m.addEventListener("pointerup",()=>tell(text))});
+const nodes=svg.querySelectorAll("[data-node]"),edges=svg.querySelectorAll("[data-from]");
+nodes.forEach(n=>{const i=n.dataset.node;
+n.addEventListener("mouseenter",()=>{if(dragged)return;const on=new Set([i]);edges.forEach(e=>{const t=e.dataset.from===i||e.dataset.to===i;e.classList.toggle("gppl-on",t);if(t){on.add(e.dataset.from);on.add(e.dataset.to)}});nodes.forEach(m=>m.classList.toggle("gppl-on",on.has(m.dataset.node)));root.classList.add("gppl-focus")});
+n.addEventListener("mouseleave",()=>root.classList.remove("gppl-focus"))});
+})();
+</script></div><p>Here we see that the compilation occurs inside of our probabilistic model. As a result we can pass parameters (and a model) to this function which we wish to opmize for some criterium, such as the variational free energy. Inference can be described as</p><p>For the optimization procedure, we will simplify our inference loop, such that it only accepts parameters as an argument (which is wishes to optimize) and outputs a performance metric.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">function</span> f(params)
+    Random.seed!(<span class="hljs-number">123</span>) <span class="hljs-comment"># Flow uses random permutation matrices, which is not good for the optimisation procedure</span>
     result = infer(
         model                   = fcmodel, 
         data                    = data,
-        meta                    = fmeta(model, params),
-        free_energy             = true,
-        free_energy_diagnostics = nothing, # Free Energy can be set to NaN due to optimization procedure
-        iterations              = 10, 
-        showprogress            = false
+        algorithm               = falgorithm(model, params),
+        free_energy             = <span class="hljs-literal">true</span>,
+        free_energy_diagnostics = <span class="hljs-literal">nothing</span>, <span class="hljs-comment"># Free Energy can be set to NaN due to optimization procedure</span>
+        iterations              = <span class="hljs-number">10</span>, 
+        showprogress            = <span class="hljs-literal">false</span>
     );
     
-    result.free_energy[end]
-end;</code></pre><p>Optimization can be performed using the <code>Optim</code> package. Alternatively, other (custom) optimizers can be implemented, such as:</p><pre><code class="language-julia hljs">res = optimize(f, randn(StableRNG(42), nr_params(model)), GradientDescent(), Optim.Options(store_trace = true, show_trace = true, show_every = 50), autodiff=:forward)</code></pre><ul><li>uses finitediff and is slower/less accurate.</li></ul><p><em>or</em></p><pre><code class="language-julia hljs"># create gradient function
+    result.free_energy[<span class="hljs-keyword">end</span>]
+<span class="hljs-keyword">end</span>;
+</code></pre><p>Optimization can be performed using the <code>Optim</code> package. Since Optim v2 the automatic differentiation backend is specified with an <code>ADTypes</code> object (e.g. <code>AutoForwardDiff()</code>) instead of a symbol. Alternatively, other (custom) optimizers can be implemented, such as:</p><pre><code class="language-julia hljs">res = optimize(f, randn(StableRNG(<span class="hljs-number">42</span>), nr_params(model)), GradientDescent(), Optim.Options(store_trace = <span class="hljs-literal">true</span>, show_trace = <span class="hljs-literal">true</span>, show_every = <span class="hljs-number">50</span>))
+</code></pre><ul><li>uses finitediff and is slower/less accurate.</li></ul><p><em>or</em></p><pre><code class="language-julia hljs"><span class="hljs-comment"># create gradient function</span>
 g = (x) -&gt; ForwardDiff.gradient(f, x);
 
-# specify initial params
+<span class="hljs-comment"># specify initial params</span>
 params = randn(nr_params(model))
 
-# create custom optimizer (here Adam)
-optimizer = Adam(params; λ=1e-1)
+<span class="hljs-comment"># create custom optimizer (here Adam)</span>
+optimizer = Adam(params; λ=<span class="hljs-number">1e-1</span>)
 
-# allocate space for gradient
+<span class="hljs-comment"># allocate space for gradient</span>
 ∇ = zeros(nr_params(model))
 
-# perform optimization
-for it = 1:10000
+<span class="hljs-comment"># perform optimization</span>
+<span class="hljs-keyword">for</span> it = <span class="hljs-number">1</span>:<span class="hljs-number">10000</span>
 
-    # backward pass
+    <span class="hljs-comment"># backward pass</span>
     ∇ .= ForwardDiff.gradient(f, optimizer.x)
 
-    # gradient update
+    <span class="hljs-comment"># gradient update</span>
     ReactiveMP.update!(optimizer, ∇)
 
-end
-</code></pre><pre><code class="language-julia hljs">res = optimize(f, randn(StableRNG(42), nr_params(model)), GradientDescent(), Optim.Options(f_tol = 1e-3, store_trace = true, show_trace = true, show_every = 100), autodiff=:forward)</code></pre><pre><code class="nohighlight hljs">Iter     Function value   Gradient norm 
-     0     5.888958e+02     8.943663e+02
- * time: 0.027489900588989258
-   100     1.059823e+01     4.118858e+00
- * time: 13.424142837524414
- * Status: success
+<span class="hljs-keyword">end</span>
+
+</code></pre><pre><code class="language-julia hljs">res = optimize(f, randn(StableRNG(<span class="hljs-number">42</span>), nr_params(model)), GradientDescent(), Optim.Options(f_reltol = <span class="hljs-number">1e-3</span>, store_trace = <span class="hljs-literal">true</span>, show_trace = <span class="hljs-literal">true</span>, show_every = <span class="hljs-number">100</span>), autodiff=AutoForwardDiff())
+</code></pre><pre><code class="nohighlight hljs">Iter     Function value   Gradient norm 
+     0              NaN              NaN
+ * time: 0.024415969848632812
+ * Status: failure
 
  * Candidate solution
-    Final objective value:     9.902797e+00
+    Final objective value:     NaN
 
  * Found with
     Algorithm:     Gradient Descent
 
  * Convergence measures
-    |x - x&#39;|               = 1.23e-03 ≰ 0.0e+00
-    |x - x&#39;|/|x&#39;|          = 5.83e-04 ≰ 0.0e+00
-    |f(x) - f(x&#39;)|         = 9.64e-03 ≰ 0.0e+00
-    |f(x) - f(x&#39;)|/|f(x&#39;)| = 9.73e-04 ≤ 1.0e-03
-    |g(x)|                 = 2.21e+00 ≰ 1.0e-08
+    |x - x&#39;|               = NaN ≰ 0.0e+00
+    |x - x&#39;|/|x&#39;|          = NaN ≰ 0.0e+00
+    |f(x) - f(x&#39;)|         = NaN ≰ 0.0e+00
+    |f(x) - f(x&#39;)|/|f(x&#39;)| = NaN ≰ 1.0e-03
+    |g(x)|                 = NaN ≰ 1.0e-08
 
  * Work counters
-    Seconds run:   16  (vs limit Inf)
-    Iterations:    116
-    f(x) calls:    312
-    ∇f(x) calls:   312</code></pre><p>optimization results are then given as</p><pre><code class="language-julia hljs">params = Optim.minimizer(res)
+    Seconds run:   0  (vs limit Inf)
+    Iterations:    0
+    f(x) calls:    1
+    ∇f(x) calls:   1
+    ∇f(x)ᵀv calls: 0</code></pre><p>optimization results are then given as</p><pre><code class="language-julia hljs">params = Optim.minimizer(res)
 inferred_model = compile(model, params)
-trans_data_x_1 = hcat(map((x) -&gt; ReactiveMP.forward(inferred_model, x), [data_x[k,:] for k=1:size(data_x,1)])...)&#39;
-trans_data_x_2 = map((x) -&gt; dot([1, 1], x), [trans_data_x_1[k,:] for k=1:size(data_x,1)])
-trans_data_x_2_split = [trans_data_x_2[data_y .== 1.0], trans_data_x_2[data_y .== 0.0]]
-p1 = scatter(data_x[:,1], data_x[:,2], marker_z = data_y, size=(1200,400), c=:viridis, colorbar=false, title=&quot;original data&quot;)
-p2 = scatter(trans_data_x_1[:,1], trans_data_x_1[:,2], marker_z = data_y, c=:viridis, size=(1200,400), colorbar=false, title=&quot;|&gt; warp&quot;)
-p3 = histogram(trans_data_x_2_split; stacked=true, bins=50, size=(1200,400), title=&quot;|&gt; dot&quot;)
-plot(p1, p2, p3, layout=(1,3), legend=false)</code></pre><p><img src="Invertible Neural Network Tutorial_22_1.png" alt/></p><pre><code class="language-julia hljs">using StatsFuns: normcdf
-p1 = scatter(data_x[:,1], data_x[:,2], marker_z = data_y, title=&quot;original labels&quot;, xlabel=&quot;weight 1&quot;, ylabel=&quot;weight 2&quot;, size=(1200,400), c=:viridis)
-p2 = scatter(data_x[:,1], data_x[:,2], marker_z = normcdf.(trans_data_x_2), title=&quot;predicted labels&quot;, xlabel=&quot;weight 1&quot;, ylabel=&quot;weight 2&quot;, size=(1200,400), c=:viridis)
-p3 = contour(0:0.01:1, 0:0.01:1, (x, y) -&gt; normcdf(dot([1,1], ReactiveMP.forward(inferred_model, [x,y]))), title=&quot;Classification map&quot;, xlabel=&quot;weight 1&quot;, ylabel=&quot;weight 2&quot;, size=(1200,400), c=:viridis)
-plot(p1, p2, p3, layout=(1,3), legend=false)</code></pre><p><img src="Invertible Neural Network Tutorial_23_1.png" alt/></p><hr/><div class="admonition is-info"><header class="admonition-header">Contributing</header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><div class="admonition is-compat"><header class="admonition-header">Environment</header><div class="admonition-body"><p>This example was executed in a clean, isolated environment. Below are the exact package versions used:</p><p>For reproducibility:</p><ul><li>Use the same package versions when running locally</li><li>Report any issues with package compatibility</li></ul></div></div><pre><code class="nohighlight hljs">Status `~/work/RxInferExamples.jl/RxInferExamples.jl/docs/src/categories/problem_specific/invertible_neural_network_tutorial/Project.toml`
-  [31c24e10] Distributions v0.25.117
-  [429524aa] Optim v1.11.0
-  [91a5bcdd] Plots v1.40.9
-  [a194aa59] ReactiveMP v5.2.1
-  [86711068] RxInfer v4.2.0
-  [860ef19b] StableRNGs v1.0.2
-  [4c63d2b9] StatsFuns v1.3.2
-  [37e2e46d] LinearAlgebra v1.11.0
+trans_data_x_1 = hcat(map((x) -&gt; FlowMessagePassingRules.forward(inferred_model, x), [data_x[k,:] <span class="hljs-keyword">for</span> k=<span class="hljs-number">1</span>:size(data_x,<span class="hljs-number">1</span>)])...)&#x27;
+trans_data_x_2 = map((x) -&gt; dot([<span class="hljs-number">1</span>, <span class="hljs-number">1</span>], x), [trans_data_x_1[k,:] <span class="hljs-keyword">for</span> k=<span class="hljs-number">1</span>:size(data_x,<span class="hljs-number">1</span>)])
+trans_data_x_2_split = [trans_data_x_2[data_y .== <span class="hljs-number">1.0</span>], trans_data_x_2[data_y .== <span class="hljs-number">0.0</span>]]
+p1 = scatter(data_x[:,<span class="hljs-number">1</span>], data_x[:,<span class="hljs-number">2</span>], marker_z = data_y, size=(<span class="hljs-number">1200</span>,<span class="hljs-number">400</span>), c=:viridis, colorbar=<span class="hljs-literal">false</span>, title=<span class="hljs-string">&quot;original data&quot;</span>)
+p2 = scatter(trans_data_x_1[:,<span class="hljs-number">1</span>], trans_data_x_1[:,<span class="hljs-number">2</span>], marker_z = data_y, c=:viridis, size=(<span class="hljs-number">1200</span>,<span class="hljs-number">400</span>), colorbar=<span class="hljs-literal">false</span>, title=<span class="hljs-string">&quot;|&gt; warp&quot;</span>)
+p3 = histogram(trans_data_x_2_split; stacked=<span class="hljs-literal">true</span>, bins=<span class="hljs-number">50</span>, size=(<span class="hljs-number">1200</span>,<span class="hljs-number">400</span>), title=<span class="hljs-string">&quot;|&gt; dot&quot;</span>)
+plot(p1, p2, p3, layout=(<span class="hljs-number">1</span>,<span class="hljs-number">3</span>), legend=<span class="hljs-literal">false</span>)
+</code></pre><p><img src="Invertible Neural Network Tutorial_24_1.png" alt/></p><pre><code class="language-julia hljs"><span class="hljs-keyword">using</span> StatsFuns: normcdf
+p1 = scatter(data_x[:,<span class="hljs-number">1</span>], data_x[:,<span class="hljs-number">2</span>], marker_z = data_y, title=<span class="hljs-string">&quot;original labels&quot;</span>, xlabel=<span class="hljs-string">&quot;weight 1&quot;</span>, ylabel=<span class="hljs-string">&quot;weight 2&quot;</span>, size=(<span class="hljs-number">1200</span>,<span class="hljs-number">400</span>), c=:viridis)
+p2 = scatter(data_x[:,<span class="hljs-number">1</span>], data_x[:,<span class="hljs-number">2</span>], marker_z = normcdf.(trans_data_x_2), title=<span class="hljs-string">&quot;predicted labels&quot;</span>, xlabel=<span class="hljs-string">&quot;weight 1&quot;</span>, ylabel=<span class="hljs-string">&quot;weight 2&quot;</span>, size=(<span class="hljs-number">1200</span>,<span class="hljs-number">400</span>), c=:viridis)
+p3 = contour(<span class="hljs-number">0</span>:<span class="hljs-number">0.01</span>:<span class="hljs-number">1</span>, <span class="hljs-number">0</span>:<span class="hljs-number">0.01</span>:<span class="hljs-number">1</span>, (x, y) -&gt; normcdf(dot([<span class="hljs-number">1</span>,<span class="hljs-number">1</span>], FlowMessagePassingRules.forward(inferred_model, [x,y]))), title=<span class="hljs-string">&quot;Classification map&quot;</span>, xlabel=<span class="hljs-string">&quot;weight 1&quot;</span>, ylabel=<span class="hljs-string">&quot;weight 2&quot;</span>, size=(<span class="hljs-number">1200</span>,<span class="hljs-number">400</span>), c=:viridis)
+plot(p1, p2, p3, layout=(<span class="hljs-number">1</span>,<span class="hljs-number">3</span>), legend=<span class="hljs-literal">false</span>)
+</code></pre><p><img src="Invertible Neural Network Tutorial_25_1.png" alt/></p><hr/><div class="admonition is-info" id="Contributing-ed99edef2eb71018"><header class="admonition-header">Contributing<a class="admonition-anchor" href="#Contributing-ed99edef2eb71018" title="Permalink"></a></header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><div class="admonition is-compat" id="Environment-ff396b893972ebd3"><header class="admonition-header">Environment<a class="admonition-anchor" href="#Environment-ff396b893972ebd3" title="Permalink"></a></header><div class="admonition-body"><p>This example was executed in a clean, isolated environment. Below are the exact package versions used:</p><p>For reproducibility:</p><ul><li>Use the same package versions when running locally</li><li>Report any issues with package compatibility</li></ul></div></div><pre><code class="nohighlight hljs">Status `/tmp/jl_0pngd6/Project.toml`
+  [47edcb42] ADTypes v1.25.1
+⌃ [31c24e10] Distributions v0.25.134
+  [adabaeda] FlowMessagePassingRules v1.0.1
+  [f6369f11] ForwardDiff v1.5.1
+  [429524aa] Optim v2.3.2
+  [91a5bcdd] Plots v1.41.11
+  [86711068] RxInfer v6.4.0
+  [860ef19b] StableRNGs v1.1.0
+⌅ [4c63d2b9] StatsFuns v1.5.3
+  [37e2e46d] LinearAlgebra v1.13.0
   [9a3f8284] Random v1.11.0
-</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../hierarchical_gaussian_filter/">« Hierarchical Gaussian Filter</a><a class="docs-footer-nextpage" href="../litter_model/">Litter Model »</a><div class="flexbox-break"></div><p class="footer-message">Created in <a href="https://biaslab.github.io/">BIASlab</a>, maintained by <a href="https://github.com/ReactiveBayes">ReactiveBayes</a>, powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.8.1 on <span class="colophon-date" title="Friday 7 March 2025 13:50">Friday 7 March 2025</span>. Using Julia version 1.11.3.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated`
+</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../hierarchical_gaussian_filter/">« Hierarchical Gaussian Filter</a><a class="docs-footer-nextpage" href="../ising_model/">Ising Model »</a><div class="flexbox-break"></div><p class="footer-message">Created in <a href="https://biaslab.github.io/">BIASlab</a>, maintained by <a href="https://github.com/ReactiveBayes">ReactiveBayes</a>, powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 25 December 2026 15:33">Friday 25 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

@@ -1,214 +1,341 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Pomdp Control · RxInfer.jl Examples</title><meta name="title" content="Pomdp Control · RxInfer.jl Examples"/><meta property="og:title" content="Pomdp Control · RxInfer.jl Examples"/><meta property="twitter:title" content="Pomdp Control · RxInfer.jl Examples"/><meta name="description" content="A repository of examples and tutorials for RxInfer.jl, a Julia package for reactive message passing inference in probabilistic models."/><meta property="og:description" content="A repository of examples and tutorials for RxInfer.jl, a Julia package for reactive message passing inference in probabilistic models."/><meta property="twitter:description" content="A repository of examples and tutorials for RxInfer.jl, a Julia package for reactive message passing inference in probabilistic models."/><meta property="og:url" content="https://examples.rxinfer.ml/categories/basic_examples/pomdp_control/"/><meta property="twitter:url" content="https://examples.rxinfer.ml/categories/basic_examples/pomdp_control/"/><link rel="canonical" href="https://examples.rxinfer.ml/categories/basic_examples/pomdp_control/"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-GMFX620VEP"></script><script>  window.dataLayer = window.dataLayer || [];
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Pomdp Control · RxInfer.jl Examples</title><meta name="title" content="Pomdp Control · RxInfer.jl Examples"/><meta property="og:title" content="Pomdp Control · RxInfer.jl Examples"/><meta property="twitter:title" content="Pomdp Control · RxInfer.jl Examples"/><meta name="description" content="POMDP Control with Reactive Inference with RxInfer.jl\nAn example demonstrating how to perform control in Partially Observable Markov Decision Processes (POMDPs) using reactive message passing and variational inference.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="og:description" content="POMDP Control with Reactive Inference with RxInfer.jl\nAn example demonstrating how to perform control in Partially Observable Markov Decision Processes (POMDPs) using reactive message passing and variational inference.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="twitter:description" content="POMDP Control with Reactive Inference with RxInfer.jl\nAn example demonstrating how to perform control in Partially Observable Markov Decision Processes (POMDPs) using reactive message passing and variational inference.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="og:url" content="https://examples.rxinfer.com/categories/basic_examples/pomdp_control/"/><meta property="twitter:url" content="https://examples.rxinfer.com/categories/basic_examples/pomdp_control/"/><link rel="canonical" href="https://examples.rxinfer.com/categories/basic_examples/pomdp_control/"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-GMFX620VEP"></script><script>  window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-GMFX620VEP', {'page_path': location.pathname + location.search + location.hash});
-</script><script data-outdated-warner src="../../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.050/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../../assets/documenter.js"></script><script src="../../../search_index.js"></script><script src="../../../siteinfo.js"></script><script src="../../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../../assets/themeswap.js"></script><link href="../../../assets/theme.css" rel="stylesheet" type="text/css"/><link href="../../../assets/header.css" rel="stylesheet" type="text/css"/><script src="../../../assets/header.js"></script><script src="../../../assets/chat.js"></script><link href="../../../assets/favicon.ico" rel="icon" type="image/x-icon"/>
+</script><script data-outdated-warner src="../../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../../assets/documenter.js"></script><script src="../../../search_index.js"></script><script src="../../../siteinfo.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../../assets/themeswap.js"></script><link href="../../../assets/theme.css" rel="stylesheet" type="text/css"/><link href="../../../assets/header.css" rel="stylesheet" type="text/css"/><script src="../../../assets/header.js"></script><script src="../../../assets/chat.js"></script><link href="../../../assets/favicon.ico" rel="icon" type="image/x-icon"/>
     <meta property="og:title" content="POMDP Control with Reactive Inference - RxInfer Examples">
     <meta name="description" content="An example demonstrating how to perform control in Partially Observable Markov Decision Processes (POMDPs) using reactive message passing and variational inference.
 ">
     <meta property="og:description" content="An example demonstrating how to perform control in Partially Observable Markov Decision Processes (POMDPs) using reactive message passing and variational inference.
 ">
     <meta name="keywords" content="rxinfer, julia, bayesian inference, examples, probabilistic programming, message passing, probabilistic numerics, variational inference, belief propagation, basic examples, pomdp, control, structured inference">
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://examples.rxinfer.ml/sitemap.xml">
-    </head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../../"><img class="docs-light-only" src="../../../assets/logo.svg" alt="RxInfer.jl Examples logo"/><img class="docs-dark-only" src="../../../assets/logo-dark.svg" alt="RxInfer.jl Examples logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../../../">RxInfer.jl Examples</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../../">Home</a></li><li><a class="tocitem" href="../../../how_to_contribute/">How to contribute</a></li><li><a class="tocitem" href="../../../autogenerated/list_of_examples/">List of Examples</a></li><li><span class="tocitem">Basic Examples</span><ul><li><a class="tocitem" href="../bayesian_binomial_regression/">Bayesian Binomial Regression</a></li><li><a class="tocitem" href="../bayesian_linear_regression/">Bayesian Linear Regression</a></li><li><a class="tocitem" href="../bayesian_multinomial_regression/">Bayesian Multinomial Regression</a></li><li><a class="tocitem" href="../coin_toss_model/">Coin Toss Model</a></li><li><a class="tocitem" href="../feature_functions_in_bayesian_regression/">Feature Functions In Bayesian Regression</a></li><li><a class="tocitem" href="../hidden_markov_model/">Hidden Markov Model</a></li><li><a class="tocitem" href="../kalman_filtering_and_smoothing/">Kalman Filtering And Smoothing</a></li><li class="is-active"><a class="tocitem" href>Pomdp Control</a><ul class="internal"><li class="toplevel"><a class="tocitem" href="#Environment-Setup"><span>Environment Setup</span></a></li><li><a class="tocitem" href="#Model-Setup"><span>Model Setup</span></a></li></ul></li><li><a class="tocitem" href="../predicting_bike_rental_demand/">Predicting Bike Rental Demand</a></li></ul></li><li><span class="tocitem">Advanced Examples</span><ul><li><a class="tocitem" href="../../advanced_examples/active_inference_mountain_car/">Active Inference Mountain Car</a></li><li><a class="tocitem" href="../../advanced_examples/advanced_tutorial/">Advanced Tutorial</a></li><li><a class="tocitem" href="../../advanced_examples/assessing_people_skills/">Assessing People Skills</a></li><li><a class="tocitem" href="../../advanced_examples/chance_constraints/">Chance Constraints</a></li><li><a class="tocitem" href="../../advanced_examples/conjugate-computational_variational_message_passing/">Conjugate-Computational Variational Message Passing</a></li><li><a class="tocitem" href="../../advanced_examples/drone_dynamics/">Drone Dynamics</a></li><li><a class="tocitem" href="../../advanced_examples/global_parameter_optimisation/">Global Parameter Optimisation</a></li><li><a class="tocitem" href="../../advanced_examples/gp_regression_by_ssm/">Gp Regression By Ssm</a></li><li><a class="tocitem" href="../../advanced_examples/infinite_data_stream/">Infinite Data Stream</a></li><li><a class="tocitem" href="../../advanced_examples/multi-agent_trajectory_planning/">Multi-Agent Trajectory Planning</a></li><li><a class="tocitem" href="../../advanced_examples/nonlinear_sensor_fusion/">Nonlinear Sensor Fusion</a></li><li><a class="tocitem" href="../../advanced_examples/robotic_arm/">Robotic Arm</a></li></ul></li><li><span class="tocitem">Problem Specific</span><ul><li><a class="tocitem" href="../../problem_specific/autoregressive_models/">Autoregressive Models</a></li><li><a class="tocitem" href="../../problem_specific/gamma_mixture/">Gamma Mixture</a></li><li><a class="tocitem" href="../../problem_specific/gaussian_mixture/">Gaussian Mixture</a></li><li><a class="tocitem" href="../../problem_specific/hierarchical_gaussian_filter/">Hierarchical Gaussian Filter</a></li><li><a class="tocitem" href="../../problem_specific/invertible_neural_network_tutorial/">Invertible Neural Network Tutorial</a></li><li><a class="tocitem" href="../../problem_specific/litter_model/">Litter Model</a></li><li><a class="tocitem" href="../../problem_specific/ode_parameter_estimation/">Ode Parameter Estimation</a></li><li><a class="tocitem" href="../../problem_specific/probit_model/">Probit Model</a></li><li><a class="tocitem" href="../../problem_specific/rts_vs_bifm_smoothing/">Rts Vs Bifm Smoothing</a></li><li><a class="tocitem" href="../../problem_specific/simple_nonlinear_node/">Simple Nonlinear Node</a></li><li><a class="tocitem" href="../../problem_specific/structural_dynamics_with_augmented_kalman_filter/">Structural Dynamics With Augmented Kalman Filter</a></li><li><a class="tocitem" href="../../problem_specific/universal_mixtures/">Universal Mixtures</a></li></ul></li><li><a class="tocitem" href="../../../how_build_works/">How we build the examples</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Basic Examples</a></li><li class="is-active"><a href>Pomdp Control</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Pomdp Control</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl/blob/main/docs/src/categories/basic_examples/pomdp_control/index.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><div class="admonition is-info"><header class="admonition-header">Contributing</header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><h1 id="POMDP-Control-with-Reactive-Inference"><a class="docs-heading-anchor" href="#POMDP-Control-with-Reactive-Inference">POMDP Control with Reactive Inference</a><a id="POMDP-Control-with-Reactive-Inference-1"></a><a class="docs-heading-anchor-permalink" href="#POMDP-Control-with-Reactive-Inference" title="Permalink"></a></h1><p>This notebook demonstrates how to perform control in Partially Observable Markov Decision Processes (POMDPs) using reactive message passing and variational inference in RxInfer.jl.</p><p>We will cover:</p><ol><li>Setting up a simple POMDP model</li><li>Defining the state transition and observation models</li><li>Implementing the control policy</li><li>Performing inference and control using message passing</li><li>Visualizing the results</li></ol><pre><code class="language-julia hljs">using RxInfer
-using Distributions
-using Plots
-using Random
-using ProgressMeter</code></pre><h1 id="Environment-Setup"><a class="docs-heading-anchor" href="#Environment-Setup">Environment Setup</a><a id="Environment-Setup-1"></a><a class="docs-heading-anchor-permalink" href="#Environment-Setup" title="Permalink"></a></h1><p>For this example, we will implement the Windy Gridworld environment using <code>RxEnvironments.jl</code>. The Windy Gridworld is a simple gridworld environment with deterministic transitions and observations. This code is adapted from the <a href="https://reactivebayes.github.io/RxEnvironments.jl/stable/lib/example_discrete_control_space_env/">RxEnvironments.jl documentation</a>, and a more elaborate explanation of can be found there. </p><p>The environment consists of:</p><ul><li>A grid with wind values for each column</li><li>An agent with a current position</li><li>A goal position to reach</li></ul><p>The agent can:</p><ul><li>Move in cardinal directions (one step at a time)</li><li>Observe its current position</li><li>Be affected by wind when moving</li></ul><p>The wind effect is applied after each movement, potentially pushing the agent upward by 0-2 positions depending on the column.</p><p>First we will define the environment and the agent.</p><pre><code class="language-julia hljs">using RxEnvironments
-using Plots
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://examples.rxinfer.com/sitemap.xml">
+    </head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../../"><img class="docs-light-only" src="../../../assets/logo.svg" alt="RxInfer.jl Examples logo"/><img class="docs-dark-only" src="../../../assets/logo-dark.svg" alt="RxInfer.jl Examples logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../../../">RxInfer.jl Examples</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../../">Home</a></li><li><a class="tocitem" href="../../../how_to_contribute/">How to contribute</a></li><li><a class="tocitem" href="../../../autogenerated/list_of_examples/">List of Examples</a></li><li><span class="tocitem">Basic Examples</span><ul><li><a class="tocitem" href="../bayesian_binomial_regression/">Bayesian Binomial Regression</a></li><li><a class="tocitem" href="../bayesian_linear_regression/">Bayesian Linear Regression</a></li><li><a class="tocitem" href="../bayesian_multinomial_regression/">Bayesian Multinomial Regression</a></li><li><a class="tocitem" href="../bayesian_networks/">Bayesian Networks</a></li><li><a class="tocitem" href="../coin_toss_model/">Coin Toss Model</a></li><li><a class="tocitem" href="../contextual_bandits/">Contextual Bandits</a></li><li><a class="tocitem" href="../feature_functions_in_bayesian_regression/">Feature Functions In Bayesian Regression</a></li><li><a class="tocitem" href="../forgetting_factors_for_online_inference/">Forgetting Factors For Online Inference</a></li><li><a class="tocitem" href="../hidden_markov_model/">Hidden Markov Model</a></li><li><a class="tocitem" href="../incomplete_data/">Incomplete Data</a></li><li><a class="tocitem" href="../kalman_filtering_and_smoothing/">Kalman Filtering And Smoothing</a></li><li class="is-active"><a class="tocitem" href>Pomdp Control</a><ul class="internal"><li class="toplevel"><a class="tocitem" href="#Environment-Setup"><span>Environment Setup</span></a></li><li><a class="tocitem" href="#Model-Setup"><span>Model Setup</span></a></li></ul></li><li><a class="tocitem" href="../predicting_bike_rental_demand/">Predicting Bike Rental Demand</a></li><li><a class="tocitem" href="../sentiment_clustering_with_a_custom_text_node/">Sentiment Clustering With A Custom Text Node</a></li><li><a class="tocitem" href="../t-maze_active_inference/">T-Maze Active Inference</a></li></ul></li><li><span class="tocitem">Advanced Examples</span><ul><li><a class="tocitem" href="../../advanced_examples/active_inference_mountain_car/">Active Inference Mountain Car</a></li><li><a class="tocitem" href="../../advanced_examples/assessing_people_skills/">Assessing People Skills</a></li><li><a class="tocitem" href="../../advanced_examples/autoregressive_active_inference/">Autoregressive Active Inference</a></li><li><a class="tocitem" href="../../advanced_examples/bayesian_structured_time_series/">Bayesian Structured Time Series</a></li><li><a class="tocitem" href="../../advanced_examples/chance_constraints/">Chance Constraints</a></li><li><a class="tocitem" href="../../advanced_examples/conjugate-computational_variational_message_passing/">Conjugate-Computational Variational Message Passing</a></li><li><a class="tocitem" href="../../advanced_examples/drone_dynamics/">Drone Dynamics</a></li><li><a class="tocitem" href="../../advanced_examples/efe_minimization_via_message_passing/">Efe Minimization Via Message Passing</a></li><li><a class="tocitem" href="../../advanced_examples/gp_regression_by_ssm/">Gp Regression By Ssm</a></li><li><a class="tocitem" href="../../advanced_examples/infinite_data_stream/">Infinite Data Stream</a></li><li><a class="tocitem" href="../../advanced_examples/integrating_neural_networks_with_flux.jl_and_lux.jl/">Integrating Neural Networks With Flux.Jl And Lux.Jl</a></li><li><a class="tocitem" href="../../advanced_examples/learning_dynamics_with_vaes/">Learning Dynamics With Vaes</a></li><li><a class="tocitem" href="../../advanced_examples/multi-agent_trajectory_planning/">Multi-Agent Trajectory Planning</a></li><li><a class="tocitem" href="../../advanced_examples/nonlinear_sensor_fusion/">Nonlinear Sensor Fusion</a></li><li><a class="tocitem" href="../../advanced_examples/parameter_optimisation_with_optim.jl/">Parameter Optimisation With Optim.Jl</a></li><li><a class="tocitem" href="../../advanced_examples/robotic_arm/">Robotic Arm</a></li><li><a class="tocitem" href="../../advanced_examples/solving_linear_systems_with_message_passing/">Solving Linear Systems With Message Passing</a></li></ul></li><li><span class="tocitem">Making Inference Faster</span><ul><li><a class="tocitem" href="../../making_inference_faster/caching_matrix_factorizations/">Caching Matrix Factorizations</a></li><li><a class="tocitem" href="../../making_inference_faster/compiling_rxinfer_with_reactant/">Compiling Rxinfer With Reactant</a></li><li><a class="tocitem" href="../../making_inference_faster/global_variables_in_custom_rules/">Global Variables In Custom Rules</a></li></ul></li><li><span class="tocitem">Problem Specific</span><ul><li><a class="tocitem" href="../../problem_specific/autoregressive_models/">Autoregressive Models</a></li><li><a class="tocitem" href="../../problem_specific/gamma_mixture/">Gamma Mixture</a></li><li><a class="tocitem" href="../../problem_specific/gaussian_mixture/">Gaussian Mixture</a></li><li><a class="tocitem" href="../../problem_specific/hierarchical_gaussian_filter/">Hierarchical Gaussian Filter</a></li><li><a class="tocitem" href="../../problem_specific/invertible_neural_network_tutorial/">Invertible Neural Network Tutorial</a></li><li><a class="tocitem" href="../../problem_specific/ising_model/">Ising Model</a></li><li><a class="tocitem" href="../../problem_specific/litter_model/">Litter Model</a></li><li><a class="tocitem" href="../../problem_specific/ode_parameter_estimation/">Ode Parameter Estimation</a></li><li><a class="tocitem" href="../../problem_specific/probit_model/">Probit Model</a></li><li><a class="tocitem" href="../../problem_specific/rts_vs_bifm_smoothing/">Rts Vs Bifm Smoothing</a></li><li><a class="tocitem" href="../../problem_specific/simple_nonlinear_node/">Simple Nonlinear Node</a></li><li><a class="tocitem" href="../../problem_specific/structural_dynamics_with_augmented_kalman_filter/">Structural Dynamics With Augmented Kalman Filter</a></li><li><a class="tocitem" href="../../problem_specific/universal_mixtures/">Universal Mixtures</a></li></ul></li><li><span class="tocitem">Universal Inference</span><ul><li><a class="tocitem" href="../../universal_inference/bayesian_neural_network/">Bayesian Neural Network</a></li><li><a class="tocitem" href="../../universal_inference/bioassay_logistic_regression/">Bioassay Logistic Regression</a></li><li><a class="tocitem" href="../../universal_inference/constrained_variables/">Constrained Variables</a></li><li><a class="tocitem" href="../../universal_inference/gaussian_mixture_without_conjugacy/">Gaussian Mixture Without Conjugacy</a></li><li><a class="tocitem" href="../../universal_inference/hierarchical_model/">Hierarchical Model</a></li><li><a class="tocitem" href="../../universal_inference/inference_report/">Inference Report</a></li><li><a class="tocitem" href="../../universal_inference/pendulum_filter_and_smoother/">Pendulum Filter And Smoother</a></li><li><a class="tocitem" href="../../universal_inference/poisson_count_series/">Poisson Count Series</a></li><li><a class="tocitem" href="../../universal_inference/poisson_regression_of_doctor_visits/">Poisson Regression Of Doctor Visits</a></li><li><a class="tocitem" href="../../universal_inference/precision_without_mean_field/">Precision Without Mean Field</a></li><li><a class="tocitem" href="../../universal_inference/stochastic_volatility/">Stochastic Volatility</a></li><li><a class="tocitem" href="../../universal_inference/tracking_with_a_squared-distance_sensor/">Tracking With A Squared-Distance Sensor</a></li></ul></li><li><span class="tocitem">Experimental Examples</span><ul><li><a class="tocitem" href="../../experimental_examples/bayesian_trust_learning/">Bayesian Trust Learning</a></li><li><a class="tocitem" href="../../experimental_examples/latent_vector_autoregressive_model/">Latent Vector Autoregressive Model</a></li><li><a class="tocitem" href="../../experimental_examples/recurrent_switching_linear_dynamical_system/">Recurrent Switching Linear Dynamical System</a></li></ul></li><li><a class="tocitem" href="../../../how_build_works/">How we build the examples</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Basic Examples</a></li><li class="is-active"><a href>Pomdp Control</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Pomdp Control</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><div class="admonition is-info" id="Contributing-ed99edef2eb71018"><header class="admonition-header">Contributing<a class="admonition-anchor" href="#Contributing-ed99edef2eb71018" title="Permalink"></a></header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><h1 id="POMDP-Control-with-Reactive-Inference"><a class="docs-heading-anchor" href="#POMDP-Control-with-Reactive-Inference">POMDP Control with Reactive Inference</a><a id="POMDP-Control-with-Reactive-Inference-1"></a><a class="docs-heading-anchor-permalink" href="#POMDP-Control-with-Reactive-Inference" title="Permalink"></a></h1><p>This notebook demonstrates how to perform control in Partially Observable Markov Decision Processes (POMDPs) using reactive message passing and variational inference in RxInfer.jl.</p><p>We will cover:</p><ol><li>Setting up a simple POMDP model</li><li>Defining the state transition and observation models</li><li>Implementing the control policy</li><li>Performing inference and control using message passing</li><li>Visualizing the results</li></ol><pre><code class="language-julia hljs"><span class="hljs-keyword">using</span> RxInfer
+<span class="hljs-keyword">using</span> Distributions
+<span class="hljs-keyword">using</span> Plots
+<span class="hljs-keyword">using</span> Random
+<span class="hljs-keyword">using</span> ProgressMeter
+</code></pre><h1 id="Environment-Setup"><a class="docs-heading-anchor" href="#Environment-Setup">Environment Setup</a><a id="Environment-Setup-1"></a><a class="docs-heading-anchor-permalink" href="#Environment-Setup" title="Permalink"></a></h1><p>For this example, we will implement the Windy Gridworld environment using <code>RxEnvironments.jl</code>. The Windy Gridworld is a simple gridworld environment with deterministic transitions and observations. This code is adapted from the <a href="https://reactivebayes.github.io/RxEnvironments.jl/stable/lib/example_discrete_control_space_env/">RxEnvironments.jl documentation</a>, and a more elaborate explanation of can be found there. </p><p>The environment consists of:</p><ul><li>A grid with wind values for each column</li><li>An agent with a current position</li><li>A goal position to reach</li></ul><p>The agent can:</p><ul><li>Move in cardinal directions (one step at a time)</li><li>Observe its current position</li><li>Be affected by wind when moving</li></ul><p>The wind effect is applied after each movement, potentially pushing the agent upward by 0-2 positions depending on the column.</p><p>First we will define the environment and the agent.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">using</span> RxEnvironments
+<span class="hljs-keyword">using</span> Plots
 
-struct WindyGridWorld{N}
-    wind::NTuple{N,Int}
-    agents::Vector
-    goal::Tuple{Int,Int}
-end
+<span class="hljs-keyword">struct</span> WindyGridWorld{N}
+    wind::<span class="hljs-built_in">NTuple</span>{N,<span class="hljs-built_in">Int</span>}
+    agents::<span class="hljs-built_in">Vector</span>
+    goal::<span class="hljs-built_in">Tuple</span>{<span class="hljs-built_in">Int</span>,<span class="hljs-built_in">Int</span>}
+<span class="hljs-keyword">end</span>
 
-mutable struct WindyGridWorldAgent
-    position::Tuple{Int,Int}
-end</code></pre><pre><code class="language-julia hljs">
-RxEnvironments.update!(env::WindyGridWorld, dt) = nothing # The environment has no &quot;internal&quot; updating process over time
+<span class="hljs-keyword">mutable struct</span> WindyGridWorldAgent
+    position::<span class="hljs-built_in">Tuple</span>{<span class="hljs-built_in">Int</span>,<span class="hljs-built_in">Int</span>}
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="language-julia hljs">
+RxEnvironments.update!(env::WindyGridWorld, dt) = <span class="hljs-literal">nothing</span> <span class="hljs-comment"># The environment has no &quot;internal&quot; updating process over time</span>
 
-function RxEnvironments.receive!(env::WindyGridWorld{N}, agent::WindyGridWorldAgent, action::Tuple{Int,Int}) where {N}
-    if action[1] != 0
-        @assert action[2] == 0 &quot;Only one of the two actions can be non-zero&quot;
-    elseif action[2] != 0
-        @assert action[1] == 0 &quot;Only one of the two actions can be non-zero&quot;
-    end
-    new_position = (agent.position[1] + action[1], agent.position[2] + action[2] + env.wind[agent.position[1]])
-    if all(elem -&gt; 0 &lt; elem &lt; N, new_position)
+<span class="hljs-keyword">function</span> RxEnvironments.receive!(env::WindyGridWorld{N}, agent::WindyGridWorldAgent, action::<span class="hljs-built_in">Tuple</span>{<span class="hljs-built_in">Int</span>,<span class="hljs-built_in">Int</span>}) <span class="hljs-keyword">where</span> {N}
+    <span class="hljs-keyword">if</span> action[<span class="hljs-number">1</span>] != <span class="hljs-number">0</span>
+        <span class="hljs-meta">@assert</span> action[<span class="hljs-number">2</span>] == <span class="hljs-number">0</span> <span class="hljs-string">&quot;Only one of the two actions can be non-zero&quot;</span>
+    <span class="hljs-keyword">elseif</span> action[<span class="hljs-number">2</span>] != <span class="hljs-number">0</span>
+        <span class="hljs-meta">@assert</span> action[<span class="hljs-number">1</span>] == <span class="hljs-number">0</span> <span class="hljs-string">&quot;Only one of the two actions can be non-zero&quot;</span>
+    <span class="hljs-keyword">end</span>
+    new_position = (agent.position[<span class="hljs-number">1</span>] + action[<span class="hljs-number">1</span>], agent.position[<span class="hljs-number">2</span>] + action[<span class="hljs-number">2</span>] + env.wind[agent.position[<span class="hljs-number">1</span>]])
+    <span class="hljs-keyword">if</span> all(elem -&gt; <span class="hljs-number">0</span> &lt; elem &lt; N, new_position)
         agent.position = new_position
-    end
-end
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
 
-function RxEnvironments.what_to_send(env::WindyGridWorld, agent::WindyGridWorldAgent)
-    return agent.position
-end
+<span class="hljs-keyword">function</span> RxEnvironments.what_to_send(env::WindyGridWorld, agent::WindyGridWorldAgent)
+    <span class="hljs-keyword">return</span> agent.position
+<span class="hljs-keyword">end</span>
 
-function RxEnvironments.what_to_send(agent::WindyGridWorldAgent, env::WindyGridWorld)
-    return agent.position
-end
+<span class="hljs-keyword">function</span> RxEnvironments.what_to_send(agent::WindyGridWorldAgent, env::WindyGridWorld)
+    <span class="hljs-keyword">return</span> agent.position
+<span class="hljs-keyword">end</span>
 
-function RxEnvironments.add_to_state!(env::WindyGridWorld, agent::WindyGridWorldAgent)
+<span class="hljs-keyword">function</span> RxEnvironments.add_to_state!(env::WindyGridWorld, agent::WindyGridWorldAgent)
     push!(env.agents, agent)
-end
+<span class="hljs-keyword">end</span>
 
-function reset_env!(environment::RxEnvironments.RxEntity{&lt;:WindyGridWorld,T,S,A}) where {T,S,A}
+<span class="hljs-keyword">function</span> reset_env!(environment::RxEnvironments.RxEntity{&lt;:WindyGridWorld,T,S,A}) <span class="hljs-keyword">where</span> {T,S,A}
     env = environment.decorated
-    for agent in env.agents
-        agent.position = (1, 1)
-    end
-    for subscriber in RxEnvironments.subscribers(environment)
-        send!(subscriber, environment, (1, 1))
-    end
-end
+    <span class="hljs-keyword">for</span> agent <span class="hljs-keyword">in</span> env.agents
+        agent.position = (<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">for</span> subscriber <span class="hljs-keyword">in</span> RxEnvironments.subscribers(environment)
+        send!(subscriber, environment, (<span class="hljs-number">1</span>, <span class="hljs-number">1</span>))
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
 
-function plot_environment(environment::RxEnvironments.RxEntity{&lt;:WindyGridWorld,T,S,A}) where {T,S,A}
+<span class="hljs-keyword">function</span> plot_environment(environment::RxEnvironments.RxEntity{&lt;:WindyGridWorld,T,S,A}) <span class="hljs-keyword">where</span> {T,S,A}
     env = environment.decorated
-    p1 = scatter([env.goal[1]], [env.goal[2]], color=:blue, label=&quot;Goal&quot;, xlims=(0, 6), ylims=(0, 6))
-    for agent in env.agents
-        p1 = scatter!([agent.position[1]], [agent.position[2]], color=:red, label=&quot;Agent&quot;)
-    end
-    return p1
-end</code></pre><pre><code class="nohighlight hljs">plot_environment (generic function with 1 method)</code></pre><pre><code class="language-julia hljs">env = RxEnvironment(WindyGridWorld((0, 1, 1, 1, 0), [], (4, 3)))
-agent = add!(env, WindyGridWorldAgent((1, 1)))
-plot_environment(env)</code></pre><p><img src="POMDP Control_4_1.png" alt/></p><h2 id="Model-Setup"><a class="docs-heading-anchor" href="#Model-Setup">Model Setup</a><a id="Model-Setup-1"></a><a class="docs-heading-anchor-permalink" href="#Model-Setup" title="Permalink"></a></h2><p>First, we&#39;ll define our POMDP model structure. We will use the <code>DiscreteTransition</code> node in <code>RxInfer</code> to define the state transition model. The <code>DiscreteTransition</code> node is a special node that accepts any number of <code>Categorical</code> distributions as input, and outputs a <code>Categorical</code> distribution. This means that we can use it to define a state transition model that accepts the previous state and the control as <code>Categorical</code> random variables, but we can also use it to define our observation model! Furthermore, the <code>DiscreteTransition</code> node can be used both for parameter inference and for inference-as-planning, isn&#39;t that neat?</p><pre><code class="language-julia hljs">@model function pomdp_model(p_A, p_B, p_goal, p_control, previous_control, p_previous_state, current_y, future_y, T, m_A, m_B)
-    # Instantiate all model parameters with priors
+    p1 = scatter([env.goal[<span class="hljs-number">1</span>]], [env.goal[<span class="hljs-number">2</span>]], color=:blue, label=<span class="hljs-string">&quot;Goal&quot;</span>, xlims=(<span class="hljs-number">0</span>, <span class="hljs-number">6</span>), ylims=(<span class="hljs-number">0</span>, <span class="hljs-number">6</span>))
+    <span class="hljs-keyword">for</span> agent <span class="hljs-keyword">in</span> env.agents
+        p1 = scatter!([agent.position[<span class="hljs-number">1</span>]], [agent.position[<span class="hljs-number">2</span>]], color=:red, label=<span class="hljs-string">&quot;Agent&quot;</span>)
+    <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">return</span> p1
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">plot_environment (generic function with 1 method)</code></pre><pre><code class="language-julia hljs">env = RxEnvironment(WindyGridWorld((<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>), [], (<span class="hljs-number">4</span>, <span class="hljs-number">3</span>)))
+agent = add!(env, WindyGridWorldAgent((<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)))
+plot_environment(env)
+</code></pre><p><img src="POMDP Control_4_1.png" alt/></p><h2 id="Model-Setup"><a class="docs-heading-anchor" href="#Model-Setup">Model Setup</a><a id="Model-Setup-1"></a><a class="docs-heading-anchor-permalink" href="#Model-Setup" title="Permalink"></a></h2><p>First, we&#39;ll define our POMDP model structure. We will use the <code>DiscreteTransition</code> node in <code>RxInfer</code> to define the state transition model. The <code>DiscreteTransition</code> node is a special node that accepts any number of <code>Categorical</code> distributions as input, and outputs a <code>Categorical</code> distribution. This means that we can use it to define a state transition model that accepts the previous state and the control as <code>Categorical</code> random variables, but we can also use it to define our observation model! Furthermore, the <code>DiscreteTransition</code> node can be used both for parameter inference and for inference-as-planning, isn&#39;t that neat?</p><pre><code class="language-julia hljs"><span class="hljs-meta">@model</span> <span class="hljs-keyword">function</span> pomdp_model(p_A, p_B, p_goal, p_control, previous_control, p_previous_state, current_y, future_y, T, m_A, m_B)
+    <span class="hljs-comment"># Instantiate all model parameters with priors</span>
     A ~ p_A
     B ~ p_B
     previous_state ~ p_previous_state
     
-    # Paremeter inference
+    <span class="hljs-comment"># Paremeter inference</span>
     current_state ~ DiscreteTransition(previous_state, B, previous_control)
     current_y ~ DiscreteTransition(current_state, A)
 
     prev_state = current_state
-    # Inference-as-planning
-    for t in 1:T
+    <span class="hljs-comment"># Inference-as-planning</span>
+    <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> <span class="hljs-number">1</span>:T
         controls[t] ~ p_control
         s[t] ~ DiscreteTransition(prev_state, m_B, controls[t])
         future_y[t] ~ DiscreteTransition(s[t], m_A)
         prev_state = s[t]
-    end
-    # Goal prior initialization
-    s[end] ~ p_goal
-end</code></pre><p>Now, this model, because we use <code>A</code> and <code>B</code> for every timestep, contains loops, so we have to initialize the inference procedure properly. Furthermore, <code>RxInfer</code> does not support learning a joint probability distribution over the parameters and the states, so we have to supply the model with variational constraints that reflect this:</p><pre><code class="language-julia hljs">init = @initialization begin
-    q(A) = DirichletCollection(diageye(25) .+ 0.1)
-    q(B) = DirichletCollection(ones(25, 25, 4))
-end
+    <span class="hljs-keyword">end</span>
+    <span class="hljs-comment"># Goal prior initialization</span>
+    s[<span class="hljs-keyword">end</span>] ~ p_goal
+<span class="hljs-keyword">end</span>
+</code></pre><p>This is the structure of <code>pomdp_model</code>:</p><pre><code class="language-julia hljs">visualize_model(
+    pomdp_model(
+        p_A = DirichletCollection(ones(<span class="hljs-number">25</span>, <span class="hljs-number">25</span>)), p_B = DirichletCollection(ones(<span class="hljs-number">25</span>, <span class="hljs-number">25</span>, <span class="hljs-number">4</span>)), T = <span class="hljs-number">4</span>,
+        p_previous_state = vague(Categorical, <span class="hljs-number">25</span>), p_goal = vague(Categorical, <span class="hljs-number">25</span>), p_control = vague(Categorical, <span class="hljs-number">4</span>),
+        m_A = diageye(<span class="hljs-number">25</span>), m_B = ones(<span class="hljs-number">25</span>, <span class="hljs-number">25</span>, <span class="hljs-number">4</span>) ./ <span class="hljs-number">25</span>,
+    ) | (previous_control = zeros(<span class="hljs-number">4</span>), current_y = zeros(<span class="hljs-number">25</span>), future_y = UnfactorizedData(fill(<span class="hljs-literal">missing</span>, <span class="hljs-number">4</span>)))
+)
+</code></pre><div class="gppl-view" id="gppl-view-0-3b41b3b44040b485"><style>.gppl-view{position:relative;border:1px solid #d0d7de;border-radius:8px;background:#fff;overflow:hidden;max-width:100%}
+.gppl-view svg,.gppl-view img{display:block;max-width:100%;margin:0 auto}
+.gppl-view.gppl-live svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gppl-view.gppl-drag svg{cursor:grabbing}
+.gppl-view .gppl-tools{display:none;position:absolute;top:8px;right:8px;gap:4px}
+.gppl-view.gppl-live .gppl-tools{display:flex}
+.gppl-view.gppl-bar{padding-top:40px}
+.gppl-view svg:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+.gppl-view .gppl-note{display:none;position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px}
+.gppl-view .gppl-note.gppl-on{display:block}
+.gppl-view .gppl-tools button{all:unset;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;text-align:center;line-height:26px;font:14px/26px system-ui,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer}
+.gppl-view .gppl-tools button:hover{background:#eaeef2}
+.gppl-view .gppl-tools button:focus-visible{outline:2px solid #0969da}
+.gppl-view [data-node],.gppl-view [data-from]{transition:opacity .12s}
+.gppl-view.gppl-focus [data-node]:not(.gppl-on),.gppl-view.gppl-focus [data-from]:not(.gppl-on){opacity:.18}
+.gppl-view.gppl-dark{background:#0d1117;border-color:#30363d}
+.gppl-dark .gppl-note{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button:hover{background:#30363d}
+.gppl-dark svg [fill="#ffffff"]:not(text){fill:#0d1117}
+.gppl-dark svg [stroke="#ffffff"]{stroke:#0d1117}
+.gppl-dark svg [fill="#ddf4ff"]{fill:#0c2d4a}
+.gppl-dark svg [stroke="#0969da"]{stroke:#4493f8}
+.gppl-dark svg [fill="#d0d7de"]{fill:#3d444d}
+.gppl-dark svg [stroke="#1f2328"]{stroke:#c9d1d9}
+.gppl-dark svg [fill="#1f2328"]{fill:#e6edf3}
+.gppl-dark svg [fill="#57606a"]{fill:#9198a1}
+.gppl-dark svg [stroke="#8d96a0"]{stroke:#656c76}
+.gppl-dark svg [stroke="#6e7781"]{stroke:#8b949e}
+.gppl-dark svg [fill="#6e7781"]{fill:#8b949e}
+.gppl-dark svg [stroke="#8250df"]{stroke:#ab7df8}
+.gppl-dark svg [fill="#8250df"]{fill:#ab7df8}
+.gppl-dark svg [fill="#fff1e5"]{fill:#4a2a10}
+.gppl-dark svg [fill="#bc4c00"]{fill:#ffa657}
+.gppl-dark svg [stroke="#bc4c00"]{stroke:#ffa657}
+.gppl-dark svg [fill="#ffeff7"]{fill:#42182f}
+.gppl-dark svg [fill="#bf3989"]{fill:#ff8bc7}
+.gppl-dark svg [stroke="#bf3989"]{stroke:#ff8bc7}
+.gppl-dark svg [stroke="#1a7f37"]{stroke:#3fb950}
+.gppl-dark svg [fill="#1a7f37"]{fill:#3fb950}
+.gppl-dark svg [fill="#0a5cff"]{fill:#5b93ff}
+.gppl-dark svg [stroke="#0a5cff"]{stroke:#5b93ff}
+.gppl-dark svg [fill="#e6261f"]{fill:#ff6a61}
+.gppl-dark svg [stroke="#e6261f"]{stroke:#ff6a61}
+.gppl-dark svg [fill="#00915a"]{fill:#35c488}
+.gppl-dark svg [stroke="#00915a"]{stroke:#35c488}
+.gppl-dark svg [fill="#c47f00"]{fill:#ffb400}
+.gppl-dark svg [stroke="#c47f00"]{stroke:#ffb400}
+.gppl-dark svg [fill="#8a3ffc"]{fill:#b58cff}
+.gppl-dark svg [stroke="#8a3ffc"]{stroke:#b58cff}
+.gppl-dark svg [fill="#00889e"]{fill:#3cc7dd}
+.gppl-dark svg [stroke="#00889e"]{stroke:#3cc7dd}
+</style><img alt="The structure of the model" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDMxLjEiIGhlaWdodD0iNzI2LjAiIHZpZXdCb3g9Ii01ODQuOCAtNTQuMCAxNDMxLjEgNzI2LjAiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsU0ZNb25vLVJlZ3VsYXIsTWVubG8sbW9ub3NwYWNlIj48cmVjdCB4PSItNTg0LjgiIHk9Ii01NC4wIiB3aWR0aD0iMTQzMS4xIiBoZWlnaHQ9IjcyNi4wIiBmaWxsPSIjZmZmZmZmIi8+PGRlZnM+PG1hcmtlciBpZD0iZ3BwbC1hcnJvdyIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjNmU3NzgxIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1lYXJsaWVyIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiM4MjUwZGYiLz48L21hcmtlcj48bWFya2VyIGlkPSJncHBsLWxpbmsiIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzFhN2YzNyIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB4PSIxNzIuOSIgeT0iLTQyLjAiIHdpZHRoPSI0NjkuNiIgaGVpZ2h0PSI3MDIuMCIgcng9IjgiIGZpbGw9IiM4MjUwZGYiIGZpbGwtb3BhY2l0eT0iMC4wNSIgc3Ryb2tlPSIjODI1MGRmIiBzdHJva2Utb3BhY2l0eT0iMC41Ii8+PHBhdGggZGF0YS1mcm9tPSIxIiBkYXRhLXRvPSIxMCIgZD0iTS00OTEuMywzMC4wQy00OTEuMyw2My41IC0zNjQuOSw2My41IC0zNjQuOSw5Ny4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjIiIGRhdGEtdG89IjExIiBkPSJNLTMxNC4yLDMwLjBDLTMxNC4yLDYzLjUgLTMwNi45LDYzLjUgLTMwNi45LDk3LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMyIgZGF0YS10bz0iMTIiIGQ9Ik0tMTI5LjgsMzAuMEMtMTI5LjgsNjMuNSAtMjA3LjcsNjMuNSAtMjA3LjcsOTcuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSI0IiBkYXRhLXRvPSIxMyIgZD0iTS0xMTguMywyMjQuMEMtMTE4LjMsMjU0LjAgOTQuNiwyNTQuMCA5NC42LDI4NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjUiIGRhdGEtdG89IjE1IiBkPSJNMi4yLDQxMS4wQzIuMiw0NTguMCAyLjIsNDU4LjAgMi4yLDUwNS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjYiIGRhdGEtdG89IjE2IiBkPSJNNTM3LjIsMzAuMEM1MzcuMiw2MC4wIDQ5MS42LDYwLjAgNDkxLjYsOTAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSI3IiBkYXRhLXRvPSIxNyIgZD0iTTQ2NS4yLDM5Ni4wTDUwNS4yLDM5Ni4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjgiIGRhdGEtdG89IjE4IiBkPSJNNTM2LjUsNTQyLjBDNTM2LjUsNTcyLjAgNTM2LjUsNTcyLjAgNTM2LjUsNjAyLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iOSIgZGF0YS10bz0iMTciIGQ9Ik03NDMuNCwzMTQuMEM3NDMuNCwzNDQuMCA1MzYuNSwzNDQuMCA1MzYuNSwzNzQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIxMiIgZGF0YS10bz0iNCIgZD0iTS0yMDcuNywxMjcuMEMtMjA3LjcsMTYwLjUgLTExOC4zLDE2MC41IC0xMTguMywxOTQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIxMSIgZGF0YS10bz0iNCIgZD0iTS0zMDYuOSwxMjcuMEMtMzA2LjksMTYwLjUgLTE0Ni4zLDE2MC41IC0xNDYuMywxOTQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIxNCIgZGF0YS10bz0iNCIgZD0iTS01OS45LDEyNy4wQy01OS45LDE2MC41IC05MC4zLDE2MC41IC05MC4zLDE5NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjEzIiBkYXRhLXRvPSI1IiBkPSJNODAuNiwzMTQuMEM4MC42LDM0Ny41IDE2LjIsMzQ3LjUgMTYuMiwzODEuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIxMCIgZGF0YS10bz0iNSIgZD0iTS0zNjQuOSwxMjcuMEMtMzY0LjksMTY4LjAgLTIyMC4xLDE2OC4wIC0yMjAuMSwyMDkuMEMtMjIwLjEsMjU0LjAgLTEwMi43LDI1NC4wIC0xMDIuNywyOTkuMEMtMTAyLjcsMzQwLjAgLTExLjgsMzQwLjAgLTExLjgsMzgxLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMTMiIGRhdGEtdG89IjciIGQ9Ik0xMDguNiwzMTQuMEMxMDguNiwzNDQuMCAzNzMuNCwzNDQuMCAzNzMuNCwzNzQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIxNiIgZGF0YS10bz0iNyIgZD0iTTQ5MS42LDEzNC4wQzQ5MS42LDE3MS41IDM4Ny40LDE3MS41IDM4Ny40LDIwOS4wQzM4Ny40LDI1NC4wIDM4Ny40LDI1NC4wIDM4Ny40LDI5OS4wQzM4Ny40LDMzNi41IDQwMS40LDMzNi41IDQwMS40LDM3NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjE3IiBkYXRhLXRvPSI4IiBkPSJNNTQ4LjEsNDE4LjBDNTQ4LjEsNDU4LjAgNTM2LjUsNDU4LjAgNTM2LjUsNDk4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMTkiIGRhdGEtdG89IjciIGQ9Ik0yNjkuNSwzOTYuMEwzMDkuNSwzOTYuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIxNyIgZGF0YS10bz0iMTkiIGQ9Ik01MjQuOSw0MTguMEM1MjQuOSw0NTIuMCAyMjguMiw0NTIuMCAyMjguMiw0MTEuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODI1MGRmIiBzdHJva2UtZGFzaGFycmF5PSI1IDQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1lYXJsaWVyKSIvPjx0ZXh0IHg9Ii0xMTguMyIgeT0iMTgzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmluPC90ZXh0Pjx0ZXh0IHg9Ii0xNDYuMyIgeT0iMTgzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmE8L3RleHQ+PHRleHQgeD0iLTkwLjMiIHk9IjE4My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5UPC90ZXh0Pjx0ZXh0IHg9IjE2LjIiIHk9IjM3MC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjwvdGV4dD48dGV4dCB4PSItMTEuOCIgeT0iMzcwLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmE8L3RleHQ+PHRleHQgeD0iMzczLjQiIHk9IjM2My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjwvdGV4dD48dGV4dCB4PSI0MDEuNCIgeT0iMzYzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPlQ8L3RleHQ+PHRleHQgeD0iNTM2LjUiIHk9IjQ4Ny4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjwvdGV4dD48dGV4dCB4PSIyODcuNSIgeT0iMzkxLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmluPC90ZXh0Pjx0ZXh0IHg9IjE4MC45IiB5PSItMjguMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM4MjUwZGYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5mb3IgdCBpbiAxOlQgIMOXIDQ8L3RleHQ+PGcgZGF0YS1ub2RlPSIxIj48dGl0bGU+QSB+IHBfQTwvdGl0bGU+PHJlY3QgeD0iLTU3Mi44IiB5PSIwLjAiIHdpZHRoPSIxNjMuMSIgaGVpZ2h0PSIzMC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSItNDkxLjMiIHk9IjE5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+RGlyaWNobGV0Q29sbGVjdGlvbjwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIyIj48dGl0bGU+QiB+IHBfQjwvdGl0bGU+PHJlY3QgeD0iLTM5NS44IiB5PSIwLjAiIHdpZHRoPSIxNjMuMSIgaGVpZ2h0PSIzMC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSItMzE0LjIiIHk9IjE5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+RGlyaWNobGV0Q29sbGVjdGlvbjwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIzIj48dGl0bGU+cHJldmlvdXNfc3RhdGUgfiBwX3ByZXZpb3VzX3N0YXRlPC90aXRsZT48cmVjdCB4PSItMjE4LjciIHk9IjAuMCIgd2lkdGg9IjE3Ny43IiBoZWlnaHQ9IjMwLjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9Ii0xMjkuOCIgeT0iMTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5EaXNjcmV0ZU5vblBhcmFtZXRyaWM8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iNCI+PHRpdGxlPmN1cnJlbnRfc3RhdGUgfiBEaXNjcmV0ZVRyYW5zaXRpb24ocHJldmlvdXNfc3RhdGUsIEIsIHByZXZpb3VzX2NvbnRyb2wpPC90aXRsZT48cmVjdCB4PSItMTk2LjIiIHk9IjE5NC4wIiB3aWR0aD0iMTU1LjgiIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iLTExOC4zIiB5PSIyMTMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5EaXNjcmV0ZVRyYW5zaXRpb248L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iNSI+PHRpdGxlPmN1cnJlbnRfeSB+IERpc2NyZXRlVHJhbnNpdGlvbihjdXJyZW50X3N0YXRlLCBBKTwvdGl0bGU+PHJlY3QgeD0iLTc1LjciIHk9IjM4MS4wIiB3aWR0aD0iMTU1LjgiIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMi4yIiB5PSI0MDAuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5EaXNjcmV0ZVRyYW5zaXRpb248L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iNiI+PHRpdGxlPmNvbnRyb2xzW3RdIH4gcF9jb250cm9sPC90aXRsZT48cmVjdCB4PSI0NDguNCIgeT0iMC4wIiB3aWR0aD0iMTc3LjciIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNTM3LjIiIHk9IjE5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+RGlzY3JldGVOb25QYXJhbWV0cmljPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjciPjx0aXRsZT5zW3RdIH4gRGlzY3JldGVUcmFuc2l0aW9uKHByZXZfc3RhdGUsIG1fQiwgY29udHJvbHNbdF0pPC90aXRsZT48cmVjdCB4PSIzMDkuNSIgeT0iMzc0LjAiIHdpZHRoPSIxNTUuOCIgaGVpZ2h0PSI0NC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIzODcuNCIgeT0iMzkzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+RGlzY3JldGVUcmFuc2l0aW9uPC90ZXh0Pjx0ZXh0IHg9IjM4Ny40IiB5PSI0MDcuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj5hID0gMjXDlzI1w5c0IGFycmF5PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjgiPjx0aXRsZT5mdXR1cmVfeVt0XSB+IERpc2NyZXRlVHJhbnNpdGlvbihzW3RdLCBtX0EpPC90aXRsZT48cmVjdCB4PSI0NDQuNCIgeT0iNDk4LjAiIHdpZHRoPSIxODQuMSIgaGVpZ2h0PSI0NC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI1MzYuNSIgeT0iNTE3LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+RGlzY3JldGVUcmFuc2l0aW9uPC90ZXh0Pjx0ZXh0IHg9IjUzNi41IiB5PSI1MzEuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj5hID0gMjXDlzI1IGlkZW50aXR5IG1hdHJpeDwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI5Ij48dGl0bGU+c1t2YXImcXVvdDtlbmQmcXVvdDtdIH4gcF9nb2FsPC90aXRsZT48cmVjdCB4PSI2NTQuNSIgeT0iMjg0LjAiIHdpZHRoPSIxNzcuNyIgaGVpZ2h0PSIzMC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI3NDMuNCIgeT0iMzAzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+RGlzY3JldGVOb25QYXJhbWV0cmljPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjEwIj48dGl0bGU+QTwvdGl0bGU+PHJlY3QgeD0iLTM4Ni45IiB5PSI5Ny4wIiB3aWR0aD0iNDQuMCIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iLTM2NC45IiB5PSIxMTYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5BPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjExIj48dGl0bGU+QjwvdGl0bGU+PHJlY3QgeD0iLTMyOC45IiB5PSI5Ny4wIiB3aWR0aD0iNDQuMCIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iLTMwNi45IiB5PSIxMTYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5CPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjEyIj48dGl0bGU+cHJldmlvdXNfc3RhdGU8L3RpdGxlPjxyZWN0IHg9Ii0yNzAuOSIgeT0iOTcuMCIgd2lkdGg9IjEyNi41IiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSItMjA3LjciIHk9IjExNi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnByZXZpb3VzX3N0YXRlPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjEzIj48dGl0bGU+Y3VycmVudF9zdGF0ZTwvdGl0bGU+PHJlY3QgeD0iMzUuMCIgeT0iMjg0LjAiIHdpZHRoPSIxMTkuMiIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iOTQuNiIgeT0iMzAzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+Y3VycmVudF9zdGF0ZTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxNCI+PHRpdGxlPnByZXZpb3VzX2NvbnRyb2w8L3RpdGxlPjxyZWN0IHg9Ii0xMzAuNSIgeT0iOTcuMCIgd2lkdGg9IjE0MS4xIiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZDBkN2RlIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSItNTkuOSIgeT0iMTE2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+cHJldmlvdXNfY29udHJvbDwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxNSI+PHRpdGxlPmN1cnJlbnRfeTwvdGl0bGU+PHJlY3QgeD0iLTQyLjciIHk9IjUwNS4wIiB3aWR0aD0iODkuOSIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMi4yIiB5PSI1MjQuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5jdXJyZW50X3k8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTYiPjx0aXRsZT5jb250cm9sc1t0XTwvdGl0bGU+PHJlY3QgeD0iNDM4LjAiIHk9IjkwLjAiIHdpZHRoPSIxMDcuMyIgaGVpZ2h0PSI0NC4wIiByeD0iMjIuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNDkxLjYiIHk9IjEwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPmNvbnRyb2xzW3RdPC90ZXh0Pjx0ZXh0IHg9IjQ5MS42IiB5PSIxMjMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj5jb250cm9sc1sxOjRdPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjE3Ij48dGl0bGU+c1t0XTwvdGl0bGU+PHJlY3QgeD0iNTA1LjIiIHk9IjM3NC4wIiB3aWR0aD0iNjIuNCIgaGVpZ2h0PSI0NC4wIiByeD0iMjIuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNTM2LjUiIHk9IjM5My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnNbdF08L3RleHQ+PHRleHQgeD0iNTM2LjUiIHk9IjQwNy4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPnNbMTo0XTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxOCI+PHRpdGxlPmZ1dHVyZV95W3RdPC90aXRsZT48cmVjdCB4PSI0ODIuOCIgeT0iNjAyLjAiIHdpZHRoPSIxMDcuMyIgaGVpZ2h0PSI0NC4wIiByeD0iMjIuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNTM2LjUiIHk9IjYyMS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPmZ1dHVyZV95W3RdPC90ZXh0Pjx0ZXh0IHg9IjUzNi41IiB5PSI2MzUuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj5mdXR1cmVfeVsxOjRdPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjE5Ij48dGl0bGU+c1t0IC0gMV08L3RpdGxlPjxyZWN0IHg9IjE4Ni45IiB5PSIzODEuMCIgd2lkdGg9IjgyLjYiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzgyNTBkZiIgb3BhY2l0eT0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+PHRleHQgeD0iMjI4LjIiIHk9IjQwMC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnNbdCAtIDFdPC90ZXh0PjwvZz48L3N2Zz4="><script>(function(){
+const root=document.getElementById("gppl-view-0-3b41b3b44040b485");if(!root||root.classList.contains("gppl-live"))return;
+const img=root.querySelector("img");const code=new TextDecoder().decode(Uint8Array.from(atob(img.src.split(",")[1]),c=>c.charCodeAt(0)));
+const parsed=new DOMParser().parseFromString(code,"image/svg+xml");if(parsed.querySelector("parsererror"))return;
+const svg=document.importNode(parsed.documentElement,true);
+svg.querySelectorAll("marker").forEach(m=>{const id=m.id,own=id+"-gppl-view-0-3b41b3b44040b485";m.id=own;svg.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(e=>e.setAttribute("marker-end",`url(#${own})`))});
+svg.setAttribute("role","group");svg.setAttribute("aria-label",img.alt+". Arrow keys move the picture, + and - zoom, 0 shows the complete model.");svg.setAttribute("tabindex","0");
+img.replaceWith(svg);
+const parts=[...svg.querySelectorAll("[data-constraints]")],splitTitle="Cut each factor into the clusters of the constraints";let cutted=false;
+const split=()=>{cutted=!cutted;parts.forEach(e=>{if((e.dataset.constraints==="clusters")===cutted)e.removeAttribute("display");else e.setAttribute("display","none")});
+const e=root.querySelector("[data-act=split]");e.textContent=cutted?"Areas":"Clusters";e.title=cutted?"Show the variables that stay joint as areas":splitTitle;e.setAttribute("aria-label",e.title);bar()};
+const tools=document.createElement("div");tools.className="gppl-tools";root.appendChild(tools);
+[["in","+","Zoom in (Ctrl or ⌘ and scroll)"],["out","−","Zoom out"],["fit","Fit","Show the complete model"],["save","↓ SVG","Download the complete picture as an SVG file"],...(parts.length?[["split","Clusters",splitTitle]]:[])].forEach(([act,text,title])=>{
+const e=document.createElement("button");e.dataset.act=act;e.textContent=text;e.title=title;e.setAttribute("aria-label",title);tools.appendChild(e)});
+const b=svg.viewBox.baseVal;const home={x:b.x,y:b.y,w:b.width,h:b.height};let v={...home};
+const height=Math.min(home.h,560);root.style.height=height+"px";root.classList.add("gppl-live");
+const draw=()=>svg.setAttribute("viewBox",[v.x,v.y,v.w,v.h].join(" "));
+const paint=document.createElement("canvas").getContext("2d",{willReadFrequently:true});const page=new AbortController(),watch=[];
+const theme=()=>{if(!root.isConnected){page.abort();watch.forEach(o=>o.disconnect());return}
+paint.fillStyle=getComputedStyle(root.parentElement).color;paint.fillRect(0,0,1,1);const [r,g,b]=paint.getImageData(0,0,1,1).data;root.classList.toggle("gppl-dark",.299*r+.587*g+.114*b>140)};
+const later=()=>{theme();setTimeout(theme,300)};
+theme();addEventListener("load",later,{signal:page.signal});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later,{signal:page.signal});
+[document.documentElement,document.body].forEach(e=>{const o=new MutationObserver(later);o.observe(e,{attributes:true});watch.push(o)});
+const bar=()=>{root.classList.remove("gppl-bar");const t=root.querySelector(".gppl-tools").getBoundingClientRect();if(!t.width)return;const hit=(l,o,r,b)=>r>t.left-6&&l<t.right+6&&b>t.top-6&&o<t.bottom+6;
+const covered=e=>{if(!e.dataset.from){const r=e.getBoundingClientRect();return hit(r.left,r.top,r.right,r.bottom)}const m=e.getScreenCTM(),n=e.getTotalLength();for(let i=0;i<=60;i++){const p=e.getPointAtLength(n*i/60).matrixTransform(m);if(hit(p.x,p.y,p.x,p.y))return true}return false};
+if([...svg.querySelectorAll("g[data-node],text,path[data-from]")].some(covered))root.classList.add("gppl-bar")};
+bar();addEventListener("load",bar,{signal:page.signal});
+const width=root.clientWidth,scale=0.7;if(width&&Math.min(width/home.w,height/home.h)<0.45){v={w:width/scale,h:height/scale,x:0,y:home.y};v.x=home.w<v.w?home.x+(home.w-v.w)/2:home.x;draw()}
+const point=(x,y)=>{const m=svg.getScreenCTM().inverse();return{x:x*m.a+m.e,y:y*m.d+m.f}};
+const zoom=(k,p)=>{const w=Math.min(home.w*4,Math.max(Math.min(home.w/20,(root.clientWidth||home.w)/3),v.w*k));k=w/v.w;v={x:p.x-(p.x-v.x)*k,y:p.y-(p.y-v.y)*k,w:w,h:v.h*k};draw()};
+const center=()=>({x:v.x+v.w/2,y:v.y+v.h/2});
+const save=()=>{const s=svg.cloneNode(true);s.setAttribute("viewBox",[home.x,home.y,home.w,home.h].join(" "));s.setAttribute("width",home.w);s.setAttribute("height",home.h);
+s.style.background="#fff";s.querySelectorAll(".gppl-on").forEach(e=>e.classList.remove("gppl-on"));
+const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"}));
+const a=document.createElement("a");a.href=url;a.download="model.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const act={in:()=>zoom(1/1.3,center()),out:()=>zoom(1.3,center()),fit:()=>{v={...home};draw()},save:save,split:split};
+root.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>act[e.dataset.act]()));
+svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.01),point(e.clientX,e.clientY))},{passive:false});
+svg.addEventListener("dblclick",e=>{e.preventDefault();zoom(e.shiftKey?1.6:1/1.6,point(e.clientX,e.clientY))});
+const fingers=new Map();let dragged=false;
+svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);dragged=true;root.classList.add("gppl-drag")});
+svg.addEventListener("pointermove",e=>{const last=fingers.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(fingers.size===1){const s=svg.getScreenCTM().a;v.x-=(now.x-last.x)/s;v.y-=(now.y-last.y)/s;draw()}
+else{const other=[...fingers].find(([id])=>id!==e.pointerId)[1],far=p=>Math.hypot(p.x-other.x,p.y-other.y);if(far(now)>0)zoom(far(last)/far(now),point((now.x+other.x)/2,(now.y+other.y)/2))}
+fingers.set(e.pointerId,now)});
+const stop=e=>{fingers.delete(e.pointerId);if(!fingers.size){dragged=false;root.classList.remove("gppl-drag")}};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+const move=(x,y)=>()=>{v.x+=x*v.w/10;v.y+=y*v.h/10;draw()};
+const keys={ArrowLeft:move(-1,0),ArrowRight:move(1,0),ArrowUp:move(0,-1),ArrowDown:move(0,1),"+":act.in,"=":act.in,"-":act.out,"0":act.fit};
+svg.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!keys[e.key])return;e.preventDefault();e.stopPropagation();keys[e.key]()});
+const note=document.createElement("div");note.className="gppl-note";note.setAttribute("role","status");root.appendChild(note);
+const tell=text=>{note.textContent=text;note.classList.toggle("gppl-on",!!text)};
+svg.querySelectorAll("[data-mark]").forEach(m=>{const text=m.querySelector("title").textContent;m.setAttribute("tabindex","0");m.setAttribute("role","note");m.setAttribute("aria-label",text);
+m.addEventListener("focus",()=>tell(text));m.addEventListener("blur",()=>tell(""));m.addEventListener("pointerup",()=>tell(text))});
+const nodes=svg.querySelectorAll("[data-node]"),edges=svg.querySelectorAll("[data-from]");
+nodes.forEach(n=>{const i=n.dataset.node;
+n.addEventListener("mouseenter",()=>{if(dragged)return;const on=new Set([i]);edges.forEach(e=>{const t=e.dataset.from===i||e.dataset.to===i;e.classList.toggle("gppl-on",t);if(t){on.add(e.dataset.from);on.add(e.dataset.to)}});nodes.forEach(m=>m.classList.toggle("gppl-on",on.has(m.dataset.node)));root.classList.add("gppl-focus")});
+n.addEventListener("mouseleave",()=>root.classList.remove("gppl-focus"))});
+})();
+</script></div><p>Now, this model, because we use <code>A</code> and <code>B</code> for every timestep, contains loops, so we have to initialize the inference procedure properly. Furthermore, <code>RxInfer</code> does not support learning a joint probability distribution over the parameters and the states, so we have to supply the model with variational constraints that reflect this:</p><pre><code class="language-julia hljs">init = <span class="hljs-meta">@initialization</span> <span class="hljs-keyword">begin</span>
+    q(A) = DirichletCollection(diageye(<span class="hljs-number">25</span>) .+ <span class="hljs-number">0.1</span>)
+    q(B) = DirichletCollection(ones(<span class="hljs-number">25</span>, <span class="hljs-number">25</span>, <span class="hljs-number">4</span>))
+<span class="hljs-keyword">end</span>
 
-constraints = @constraints begin
+constraints = <span class="hljs-meta">@constraints</span> <span class="hljs-keyword">begin</span>
     q(previous_state, previous_control, current_state, B) = q(previous_state, previous_control, current_state)q(B)
     q(current_state, current_y, A) = q(current_state, current_y)q(A)
     q(current_state, s, controls, B) = q(current_state, s, controls), q(B)
     q(s, future_y, A) = q(s, future_y), q(A)
-end</code></pre><pre><code class="nohighlight hljs">Constraints: 
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">Constraints: 
   q(previous_state, previous_control, current_state, B) = q(previous_state,
  previous_control, current_state)q(B)
   q(current_state, current_y, A) = q(current_state, current_y)q(A)
   q(current_state, s, controls, B) = q(current_state, s, controls)q(B)
-  q(s, future_y, A) = q(s, future_y)q(A)</code></pre><p>Now, in order to use this model, we have to define the priors for the model parameters. The WindyGridworld environment has a 5-by-5 grid, so we need to instantiate a prior 25-by-25 transition matrices for every control! That&#39;s quite a lot of parameters, but as we will see, <code>RxInfer</code> will handle this just fine. We will give our agent a control space of 4 actions, so we need to instantiate 4 transition matrices. Furthermore, we have to transform the output from the environment to a 1-in-25 index, and the controls from a 1-in-4 index to a direction tuple.</p><p>The prior on our observation model tells our model that the prior belief is to trust it&#39;s observations, but we might be able to deviate from this. However, in this example, the observation model is deterministic and has no noise, meaning that our agent won&#39;t have any reason to deviate from the prior.</p><pre><code class="language-julia hljs">p_A = DirichletCollection(diageye(25) .+ 0.1)
-p_B = DirichletCollection(ones(25, 25, 4))
+  q(s, future_y, A) = q(s, future_y)q(A)</code></pre><p>Now, in order to use this model, we have to define the priors for the model parameters. The WindyGridworld environment has a 5-by-5 grid, so we need to instantiate a prior 25-by-25 transition matrices for every control! That&#39;s quite a lot of parameters, but as we will see, <code>RxInfer</code> will handle this just fine. We will give our agent a control space of 4 actions, so we need to instantiate 4 transition matrices. Furthermore, we have to transform the output from the environment to a 1-in-25 index, and the controls from a 1-in-4 index to a direction tuple.</p><p>The prior on our observation model tells our model that the prior belief is to trust it&#39;s observations, but we might be able to deviate from this. However, in this example, the observation model is deterministic and has no noise, meaning that our agent won&#39;t have any reason to deviate from the prior.</p><pre><code class="language-julia hljs">p_A = DirichletCollection(diageye(<span class="hljs-number">25</span>) .+ <span class="hljs-number">0.1</span>)
+p_B = DirichletCollection(ones(<span class="hljs-number">25</span>, <span class="hljs-number">25</span>, <span class="hljs-number">4</span>))
 
-function grid_location_to_index(pos::Tuple{Int, Int})
-    return (pos[2] - 1) * 5 + pos[1]
-end
+<span class="hljs-keyword">function</span> grid_location_to_index(pos::<span class="hljs-built_in">Tuple</span>{<span class="hljs-built_in">Int</span>, <span class="hljs-built_in">Int</span>})
+    <span class="hljs-keyword">return</span> (pos[<span class="hljs-number">2</span>] - <span class="hljs-number">1</span>) * <span class="hljs-number">5</span> + pos[<span class="hljs-number">1</span>]
+<span class="hljs-keyword">end</span>
 
-function index_to_grid_location(index::Int)
-    return (index % 5, index ÷ 5 + 1,)
-end
+<span class="hljs-keyword">function</span> index_to_grid_location(index::<span class="hljs-built_in">Int</span>)
+    <span class="hljs-keyword">return</span> (index % <span class="hljs-number">5</span>, index ÷ <span class="hljs-number">5</span> + <span class="hljs-number">1</span>,)
+<span class="hljs-keyword">end</span>
 
-function index_to_one_hot(index::Int)
-    return [i == index ? 1.0 : 0.0 for i in 1:25]
-end
+<span class="hljs-keyword">function</span> index_to_one_hot(index::<span class="hljs-built_in">Int</span>)
+    <span class="hljs-keyword">return</span> [i == index ? <span class="hljs-number">1.0</span> : <span class="hljs-number">0.0</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-number">1</span>:<span class="hljs-number">25</span>]
+<span class="hljs-keyword">end</span>
 
-goal = Categorical(index_to_one_hot(grid_location_to_index((4, 3))))</code></pre><pre><code class="nohighlight hljs">Distributions.Categorical{Float64, Vector{Float64}}(
-support: Base.OneTo(25)
-p: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0  …  0.0, 0.0, 0.0, 0.0
-, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-)</code></pre><p><code>RxEnvironments.jl</code> is a package that allows us to easily communicate between our agent and our environment. We can send actions to the environment, and the environment will automatically respond with the corresponding observations. In order to access these in our model, we can subscribe to the observations and then use the <code>data</code> function to access the last observation.</p><p>Now for our main control loop, we will use a receding horizon control strategy. We will first take an action, observe the environment, and then update our belief. We will then repeat this process for a horizon of 10 steps. In order to learn the parameters of our model, we will conduct this experiment 100 times. We can use the <code>infer</code> function from <code>RxInfer</code> to perform inference on our model.</p><pre><code class="language-julia hljs"># Number of times to run the experiment
-n_experiments = 100
-# Number of steps in each experiment
-T = 4
-observations = keep(Any)
-# Subscribe the agent to receive observations
+goal = Categorical(index_to_one_hot(grid_location_to_index((<span class="hljs-number">4</span>, <span class="hljs-number">3</span>))))
+</code></pre><pre><code class="nohighlight hljs">Categorical distribution
+Parameters:
+  p = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0  …  0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]</code></pre><p><code>RxEnvironments.jl</code> is a package that allows us to easily communicate between our agent and our environment. We can send actions to the environment, and the environment will automatically respond with the corresponding observations. In order to access these in our model, we can subscribe to the observations and then use the <code>data</code> function to access the last observation.</p><p>Now for our main control loop, we will use a receding horizon control strategy. We will first take an action, observe the environment, and then update our belief. We will then repeat this process for a horizon of 10 steps. In order to learn the parameters of our model, we will conduct this experiment 100 times. We can use the <code>infer</code> function from <code>RxInfer</code> to perform inference on our model.</p><pre><code class="language-julia hljs"><span class="hljs-comment"># Number of times to run the experiment</span>
+n_experiments = <span class="hljs-number">100</span>
+<span class="hljs-comment"># Number of steps in each experiment</span>
+T = <span class="hljs-number">4</span>
+observations = keep(<span class="hljs-built_in">Any</span>)
+<span class="hljs-comment"># Subscribe the agent to receive observations</span>
 RxEnvironments.subscribe_to_observations!(agent, observations)
 successes = []
 
 
-@showprogress for i in 1:n_experiments
-    # Reset environment to initial state and initialize state belief to starting position (1,1)
+<span class="hljs-meta">@showprogress</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-number">1</span>:n_experiments
+    <span class="hljs-comment"># Reset environment to initial state and initialize state belief to starting position (1,1)</span>
     reset_env!(env)
-    p_s = Categorical(index_to_one_hot(grid_location_to_index((1, 1))))
-    # Initialize previous action as &quot;down&quot;, as this is neutral from the starting position
-    policy = [Categorical([0.0, 0.0, 1.0, 0.0])]
-    prev_u = [0.0, 0.0, 1.0, 0.0]
-    # Run for T-1 steps in each experiment
-    for t in 1:T
+    p_s = Categorical(index_to_one_hot(grid_location_to_index((<span class="hljs-number">1</span>, <span class="hljs-number">1</span>))))
+    <span class="hljs-comment"># Initialize previous action as &quot;down&quot;, as this is neutral from the starting position</span>
+    policy = [Categorical([<span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.0</span>])]
+    prev_u = [<span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.0</span>]
+    <span class="hljs-comment"># Run for T-1 steps in each experiment</span>
+    <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> <span class="hljs-number">1</span>:T
 
-         # Convert policy to actual movement in environment
+         <span class="hljs-comment"># Convert policy to actual movement in environment</span>
          current_action = mode(first(policy))
-         if current_action == 1
-             send!(env, agent, (0, 1))  # Move up 
-             prev_u = [1.0, 0.0, 0.0, 0.0]
-         elseif current_action == 2
-             send!(env, agent, (1, 0))  # Move right
-             prev_u = [0.0, 1.0, 0.0, 0.0]
-         elseif current_action == 3
-             send!(env, agent, (0, -1))  # Move down
-             prev_u = [0.0, 0.0, 1.0, 0.0]
-         elseif current_action == 4
-             send!(env, agent, (-1, 0))  # Move left
-             prev_u = [0.0, 0.0, 0.0, 1.0]
-         end
+         <span class="hljs-keyword">if</span> current_action == <span class="hljs-number">1</span>
+             send!(env, agent, (<span class="hljs-number">0</span>, <span class="hljs-number">1</span>))  <span class="hljs-comment"># Move up </span>
+             prev_u = [<span class="hljs-number">1.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>]
+         <span class="hljs-keyword">elseif</span> current_action == <span class="hljs-number">2</span>
+             send!(env, agent, (<span class="hljs-number">1</span>, <span class="hljs-number">0</span>))  <span class="hljs-comment"># Move right</span>
+             prev_u = [<span class="hljs-number">0.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>]
+         <span class="hljs-keyword">elseif</span> current_action == <span class="hljs-number">3</span>
+             send!(env, agent, (<span class="hljs-number">0</span>, -<span class="hljs-number">1</span>))  <span class="hljs-comment"># Move down</span>
+             prev_u = [<span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.0</span>]
+         <span class="hljs-keyword">elseif</span> current_action == <span class="hljs-number">4</span>
+             send!(env, agent, (-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>))  <span class="hljs-comment"># Move left</span>
+             prev_u = [<span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">1.0</span>]
+         <span class="hljs-keyword">end</span>
 
-        # Get last observation and convert to one-hot encoding
+        <span class="hljs-comment"># Get last observation and convert to one-hot encoding</span>
         last_observation = index_to_one_hot(grid_location_to_index(RxEnvironments.data(last(observations))))
         
-        # Perform inference using the POMDP model
+        <span class="hljs-comment"># Perform inference using the POMDP model</span>
         inference_result = infer(
             model = pomdp_model(
-                p_A = p_A,  # prior on observation model parameters
-                p_B = p_B,  # prior on transition model parameters
-                T = max(T - t, 1),  # remaining time steps
-                p_previous_state = p_s,  # posterior belief on previous state
-                p_goal = goal,  # prior on goal state
-                p_control = vague(Categorical, 4),  # prior over controls
+                p_A = p_A,  <span class="hljs-comment"># prior on observation model parameters</span>
+                p_B = p_B,  <span class="hljs-comment"># prior on transition model parameters</span>
+                T = max(T - t, <span class="hljs-number">1</span>),  <span class="hljs-comment"># remaining time steps</span>
+                p_previous_state = p_s,  <span class="hljs-comment"># posterior belief on previous state</span>
+                p_goal = goal,  <span class="hljs-comment"># prior on goal state</span>
+                p_control = vague(Categorical, <span class="hljs-number">4</span>),  <span class="hljs-comment"># prior over controls</span>
                 m_A = mean(p_A),
                 m_B = mean(p_B)
             ),
-            # Provide data for inference
+            <span class="hljs-comment"># Provide data for inference</span>
             data = (
-                previous_control = UnfactorizedData(prev_u),
-                current_y = UnfactorizedData(last_observation),
-                future_y = UnfactorizedData(fill(missing, max(T - t, 1)))
+                previous_control = prev_u,
+                current_y = last_observation,
+                future_y = UnfactorizedData(fill(<span class="hljs-literal">missing</span>, max(T - t, <span class="hljs-number">1</span>)))
             ),
             constraints = constraints,
             initialization = init,
-            iterations = 10
+            iterations = <span class="hljs-number">10</span>
         )
         
-        # Update beliefs based on inference results
-        p_s = last(inference_result.posteriors[:current_state])  # Update state belief
-        policy = last(inference_result.posteriors[:controls])  # Get policy
+        <span class="hljs-comment"># Update beliefs based on inference results</span>
+        p_s = last(inference_result.posteriors[:current_state])  <span class="hljs-comment"># Update state belief</span>
+        policy = last(inference_result.posteriors[:controls])  <span class="hljs-comment"># Get policy</span>
 
-        # Update model parameters globally for the entire notebook
-        global p_A = last(inference_result.posteriors[:A])  # Update observation model
-        global p_B = last(inference_result.posteriors[:B])  # Update transition model
+        <span class="hljs-comment"># Update model parameters globally for the entire notebook</span>
+        <span class="hljs-keyword">global</span> p_A = last(inference_result.posteriors[:A])  <span class="hljs-comment"># Update observation model</span>
+        <span class="hljs-keyword">global</span> p_B = last(inference_result.posteriors[:B])  <span class="hljs-comment"># Update transition model</span>
 
-        if RxEnvironments.data(last(observations)) == (4, 3)
-            break
-        end
-    end
-    if RxEnvironments.data(last(observations)) == (4, 3)
-        push!(successes, true)
-    else
-        push!(successes, false)
-    end
-end</code></pre><p>Now, in this example, we have used a trick: we supplied the mean of <code>p_A</code> and <code>p_B</code> to the model to do the predictions for the future in order to learn the controls. The real reason we did this is because we do not want messages from the future to influence the model parameters, instead only learning the model parameters from past data. This is a simple way to do this, but it is not the only way. We could have supplied the full distribution <code>p_A</code> and <code>p_B</code> to the model, and used <code>A</code> and <code>B</code> in the predictive step as well, but then we would need a separate way to make sure we do not use future messages to influence the model parameters.</p><pre><code class="language-julia hljs">mean(successes)</code></pre><pre><code class="nohighlight hljs">0.85</code></pre><p>We see that our agent is able to learn the optimal policy for this environment, and reaches the goal state in 85% of cases!</p><pre><code class="language-julia hljs">plot_environment(env)</code></pre><p><img src="POMDP Control_10_1.png" alt/></p><hr/><div class="admonition is-info"><header class="admonition-header">Contributing</header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><div class="admonition is-compat"><header class="admonition-header">Environment</header><div class="admonition-body"><p>This example was executed in a clean, isolated environment. Below are the exact package versions used:</p><p>For reproducibility:</p><ul><li>Use the same package versions when running locally</li><li>Report any issues with package compatibility</li></ul></div></div><pre><code class="nohighlight hljs">Status `~/work/RxInferExamples.jl/RxInferExamples.jl/docs/src/categories/basic_examples/pomdp_control/Project.toml`
-  [31c24e10] Distributions v0.25.117
-  [91a5bcdd] Plots v1.40.9
-  [92933f4c] ProgressMeter v1.10.2
+        <span class="hljs-keyword">if</span> RxEnvironments.data(last(observations)) == (<span class="hljs-number">4</span>, <span class="hljs-number">3</span>)
+            <span class="hljs-keyword">break</span>
+        <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">if</span> RxEnvironments.data(last(observations)) == (<span class="hljs-number">4</span>, <span class="hljs-number">3</span>)
+        push!(successes, <span class="hljs-literal">true</span>)
+    <span class="hljs-keyword">else</span>
+        push!(successes, <span class="hljs-literal">false</span>)
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre><p>Now, in this example, we have used a trick: we supplied the mean of <code>p_A</code> and <code>p_B</code> to the model to do the predictions for the future in order to learn the controls. The real reason we did this is because we do not want messages from the future to influence the model parameters, instead only learning the model parameters from past data. This is a simple way to do this, but it is not the only way. We could have supplied the full distribution <code>p_A</code> and <code>p_B</code> to the model, and used <code>A</code> and <code>B</code> in the predictive step as well, but then we would need a separate way to make sure we do not use future messages to influence the model parameters.</p><pre><code class="language-julia hljs">mean(successes)
+</code></pre><pre><code class="nohighlight hljs">0.85</code></pre><p>We see that our agent is able to learn the optimal policy for this environment, and reaches the goal state in 85% of cases!</p><pre><code class="language-julia hljs">plot_environment(env)
+</code></pre><p><img src="POMDP Control_11_1.png" alt/></p><hr/><div class="admonition is-info" id="Contributing-ed99edef2eb71018"><header class="admonition-header">Contributing<a class="admonition-anchor" href="#Contributing-ed99edef2eb71018" title="Permalink"></a></header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><div class="admonition is-compat" id="Environment-ff396b893972ebd3"><header class="admonition-header">Environment<a class="admonition-anchor" href="#Environment-ff396b893972ebd3" title="Permalink"></a></header><div class="admonition-body"><p>This example was executed in a clean, isolated environment. Below are the exact package versions used:</p><p>For reproducibility:</p><ul><li>Use the same package versions when running locally</li><li>Report any issues with package compatibility</li></ul></div></div><pre><code class="nohighlight hljs">Status `/tmp/jl_0pngd6/Project.toml`
+⌃ [31c24e10] Distributions v0.25.134
+  [91a5bcdd] Plots v1.41.11
+  [92933f4c] ProgressMeter v1.13.0
   [5ea003d0] RxEnvironments v0.2.15
-  [86711068] RxInfer v4.2.0
-</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../kalman_filtering_and_smoothing/">« Kalman Filtering And Smoothing</a><a class="docs-footer-nextpage" href="../predicting_bike_rental_demand/">Predicting Bike Rental Demand »</a><div class="flexbox-break"></div><p class="footer-message">Created in <a href="https://biaslab.github.io/">BIASlab</a>, maintained by <a href="https://github.com/ReactiveBayes">ReactiveBayes</a>, powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.8.1 on <span class="colophon-date" title="Friday 7 March 2025 13:50">Friday 7 March 2025</span>. Using Julia version 1.11.3.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+  [86711068] RxInfer v6.4.0
+Info Packages marked with ⌃ have new versions available and may be upgradable.
+</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../kalman_filtering_and_smoothing/">« Kalman Filtering And Smoothing</a><a class="docs-footer-nextpage" href="../predicting_bike_rental_demand/">Predicting Bike Rental Demand »</a><div class="flexbox-break"></div><p class="footer-message">Created in <a href="https://biaslab.github.io/">BIASlab</a>, maintained by <a href="https://github.com/ReactiveBayes">ReactiveBayes</a>, powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 25 December 2026 15:33">Friday 25 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

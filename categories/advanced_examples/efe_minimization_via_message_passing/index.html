@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Efe Minimization Via Message Passing · RxInfer.jl Examples</title><meta name="title" content="Efe Minimization Via Message Passing · RxInfer.jl Examples"/><meta property="og:title" content="Efe Minimization Via Message Passing · RxInfer.jl Examples"/><meta property="twitter:title" content="Efe Minimization Via Message Passing · RxInfer.jl Examples"/><meta name="description" content="EFE Minimization via Message Passing with RxInfer.jl\nThis example shows how to minimize Expected Free Energy inside the RxInfer framework.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="og:description" content="EFE Minimization via Message Passing with RxInfer.jl\nThis example shows how to minimize Expected Free Energy inside the RxInfer framework.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="twitter:description" content="EFE Minimization via Message Passing with RxInfer.jl\nThis example shows how to minimize Expected Free Energy inside the RxInfer framework.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="og:url" content="https://examples.rxinfer.com/categories/advanced_examples/efe_minimization_via_message_passing/"/><meta property="twitter:url" content="https://examples.rxinfer.com/categories/advanced_examples/efe_minimization_via_message_passing/"/><link rel="canonical" href="https://examples.rxinfer.com/categories/advanced_examples/efe_minimization_via_message_passing/"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-GMFX620VEP"></script><script>  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GMFX620VEP', {'page_path': location.pathname + location.search + location.hash});
+</script><script data-outdated-warner src="../../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../../assets/documenter.js"></script><script src="../../../search_index.js"></script><script src="../../../siteinfo.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../../assets/themeswap.js"></script><link href="../../../assets/theme.css" rel="stylesheet" type="text/css"/><link href="../../../assets/header.css" rel="stylesheet" type="text/css"/><script src="../../../assets/header.js"></script><script src="../../../assets/chat.js"></script><link href="../../../assets/favicon.ico" rel="icon" type="image/x-icon"/>
+    <meta property="og:title" content="EFE Minimization via Message Passing - RxInfer Examples">
+    <meta name="description" content="This example shows how to minimize Expected Free Energy inside the RxInfer framework.
+">
+    <meta property="og:description" content="This example shows how to minimize Expected Free Energy inside the RxInfer framework.
+">
+    <meta name="keywords" content="rxinfer, julia, bayesian inference, examples, probabilistic programming, message passing, probabilistic numerics, variational inference, belief propagation, advanced examples">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://examples.rxinfer.com/sitemap.xml">
+    </head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../../"><img class="docs-light-only" src="../../../assets/logo.svg" alt="RxInfer.jl Examples logo"/><img class="docs-dark-only" src="../../../assets/logo-dark.svg" alt="RxInfer.jl Examples logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../../../">RxInfer.jl Examples</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../../">Home</a></li><li><a class="tocitem" href="../../../how_to_contribute/">How to contribute</a></li><li><a class="tocitem" href="../../../autogenerated/list_of_examples/">List of Examples</a></li><li><span class="tocitem">Basic Examples</span><ul><li><a class="tocitem" href="../../basic_examples/bayesian_binomial_regression/">Bayesian Binomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_linear_regression/">Bayesian Linear Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_multinomial_regression/">Bayesian Multinomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_networks/">Bayesian Networks</a></li><li><a class="tocitem" href="../../basic_examples/coin_toss_model/">Coin Toss Model</a></li><li><a class="tocitem" href="../../basic_examples/contextual_bandits/">Contextual Bandits</a></li><li><a class="tocitem" href="../../basic_examples/feature_functions_in_bayesian_regression/">Feature Functions In Bayesian Regression</a></li><li><a class="tocitem" href="../../basic_examples/forgetting_factors_for_online_inference/">Forgetting Factors For Online Inference</a></li><li><a class="tocitem" href="../../basic_examples/hidden_markov_model/">Hidden Markov Model</a></li><li><a class="tocitem" href="../../basic_examples/incomplete_data/">Incomplete Data</a></li><li><a class="tocitem" href="../../basic_examples/kalman_filtering_and_smoothing/">Kalman Filtering And Smoothing</a></li><li><a class="tocitem" href="../../basic_examples/pomdp_control/">Pomdp Control</a></li><li><a class="tocitem" href="../../basic_examples/predicting_bike_rental_demand/">Predicting Bike Rental Demand</a></li><li><a class="tocitem" href="../../basic_examples/sentiment_clustering_with_a_custom_text_node/">Sentiment Clustering With A Custom Text Node</a></li><li><a class="tocitem" href="../../basic_examples/t-maze_active_inference/">T-Maze Active Inference</a></li></ul></li><li><span class="tocitem">Advanced Examples</span><ul><li><a class="tocitem" href="../active_inference_mountain_car/">Active Inference Mountain Car</a></li><li><a class="tocitem" href="../assessing_people_skills/">Assessing People Skills</a></li><li><a class="tocitem" href="../autoregressive_active_inference/">Autoregressive Active Inference</a></li><li><a class="tocitem" href="../bayesian_structured_time_series/">Bayesian Structured Time Series</a></li><li><a class="tocitem" href="../chance_constraints/">Chance Constraints</a></li><li><a class="tocitem" href="../conjugate-computational_variational_message_passing/">Conjugate-Computational Variational Message Passing</a></li><li><a class="tocitem" href="../drone_dynamics/">Drone Dynamics</a></li><li class="is-active"><a class="tocitem" href>Efe Minimization Via Message Passing</a><ul class="internal"><li><a class="tocitem" href="#The-Stochastic-Maze-environment"><span>The <code>Stochastic Maze</code> environment</span></a></li><li><a class="tocitem" href="#Generation-of-the-tensors"><span>Generation of the tensors</span></a></li><li><a class="tocitem" href="#Environment-step"><span>Environment step</span></a></li><li><a class="tocitem" href="#The-model"><span>The model</span></a></li><li><a class="tocitem" href="#Agent-step"><span>Agent step</span></a></li><li><a class="tocitem" href="#Running-the-simulation"><span>Running the simulation</span></a></li></ul></li><li><a class="tocitem" href="../gp_regression_by_ssm/">Gp Regression By Ssm</a></li><li><a class="tocitem" href="../infinite_data_stream/">Infinite Data Stream</a></li><li><a class="tocitem" href="../integrating_neural_networks_with_flux.jl_and_lux.jl/">Integrating Neural Networks With Flux.Jl And Lux.Jl</a></li><li><a class="tocitem" href="../learning_dynamics_with_vaes/">Learning Dynamics With Vaes</a></li><li><a class="tocitem" href="../multi-agent_trajectory_planning/">Multi-Agent Trajectory Planning</a></li><li><a class="tocitem" href="../nonlinear_sensor_fusion/">Nonlinear Sensor Fusion</a></li><li><a class="tocitem" href="../parameter_optimisation_with_optim.jl/">Parameter Optimisation With Optim.Jl</a></li><li><a class="tocitem" href="../robotic_arm/">Robotic Arm</a></li><li><a class="tocitem" href="../solving_linear_systems_with_message_passing/">Solving Linear Systems With Message Passing</a></li></ul></li><li><span class="tocitem">Making Inference Faster</span><ul><li><a class="tocitem" href="../../making_inference_faster/caching_matrix_factorizations/">Caching Matrix Factorizations</a></li><li><a class="tocitem" href="../../making_inference_faster/compiling_rxinfer_with_reactant/">Compiling Rxinfer With Reactant</a></li><li><a class="tocitem" href="../../making_inference_faster/global_variables_in_custom_rules/">Global Variables In Custom Rules</a></li></ul></li><li><span class="tocitem">Problem Specific</span><ul><li><a class="tocitem" href="../../problem_specific/autoregressive_models/">Autoregressive Models</a></li><li><a class="tocitem" href="../../problem_specific/gamma_mixture/">Gamma Mixture</a></li><li><a class="tocitem" href="../../problem_specific/gaussian_mixture/">Gaussian Mixture</a></li><li><a class="tocitem" href="../../problem_specific/hierarchical_gaussian_filter/">Hierarchical Gaussian Filter</a></li><li><a class="tocitem" href="../../problem_specific/invertible_neural_network_tutorial/">Invertible Neural Network Tutorial</a></li><li><a class="tocitem" href="../../problem_specific/ising_model/">Ising Model</a></li><li><a class="tocitem" href="../../problem_specific/litter_model/">Litter Model</a></li><li><a class="tocitem" href="../../problem_specific/ode_parameter_estimation/">Ode Parameter Estimation</a></li><li><a class="tocitem" href="../../problem_specific/probit_model/">Probit Model</a></li><li><a class="tocitem" href="../../problem_specific/rts_vs_bifm_smoothing/">Rts Vs Bifm Smoothing</a></li><li><a class="tocitem" href="../../problem_specific/simple_nonlinear_node/">Simple Nonlinear Node</a></li><li><a class="tocitem" href="../../problem_specific/structural_dynamics_with_augmented_kalman_filter/">Structural Dynamics With Augmented Kalman Filter</a></li><li><a class="tocitem" href="../../problem_specific/universal_mixtures/">Universal Mixtures</a></li></ul></li><li><span class="tocitem">Universal Inference</span><ul><li><a class="tocitem" href="../../universal_inference/bayesian_neural_network/">Bayesian Neural Network</a></li><li><a class="tocitem" href="../../universal_inference/bioassay_logistic_regression/">Bioassay Logistic Regression</a></li><li><a class="tocitem" href="../../universal_inference/constrained_variables/">Constrained Variables</a></li><li><a class="tocitem" href="../../universal_inference/gaussian_mixture_without_conjugacy/">Gaussian Mixture Without Conjugacy</a></li><li><a class="tocitem" href="../../universal_inference/hierarchical_model/">Hierarchical Model</a></li><li><a class="tocitem" href="../../universal_inference/inference_report/">Inference Report</a></li><li><a class="tocitem" href="../../universal_inference/pendulum_filter_and_smoother/">Pendulum Filter And Smoother</a></li><li><a class="tocitem" href="../../universal_inference/poisson_count_series/">Poisson Count Series</a></li><li><a class="tocitem" href="../../universal_inference/poisson_regression_of_doctor_visits/">Poisson Regression Of Doctor Visits</a></li><li><a class="tocitem" href="../../universal_inference/precision_without_mean_field/">Precision Without Mean Field</a></li><li><a class="tocitem" href="../../universal_inference/stochastic_volatility/">Stochastic Volatility</a></li><li><a class="tocitem" href="../../universal_inference/tracking_with_a_squared-distance_sensor/">Tracking With A Squared-Distance Sensor</a></li></ul></li><li><span class="tocitem">Experimental Examples</span><ul><li><a class="tocitem" href="../../experimental_examples/bayesian_trust_learning/">Bayesian Trust Learning</a></li><li><a class="tocitem" href="../../experimental_examples/latent_vector_autoregressive_model/">Latent Vector Autoregressive Model</a></li><li><a class="tocitem" href="../../experimental_examples/recurrent_switching_linear_dynamical_system/">Recurrent Switching Linear Dynamical System</a></li></ul></li><li><a class="tocitem" href="../../../how_build_works/">How we build the examples</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Advanced Examples</a></li><li class="is-active"><a href>Efe Minimization Via Message Passing</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Efe Minimization Via Message Passing</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><div class="admonition is-info" id="Contributing-ed99edef2eb71018"><header class="admonition-header">Contributing<a class="admonition-anchor" href="#Contributing-ed99edef2eb71018" title="Permalink"></a></header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><h1 id="EFE-Minimization-via-Message-Passing"><a class="docs-heading-anchor" href="#EFE-Minimization-via-Message-Passing">EFE Minimization via Message Passing</a><a id="EFE-Minimization-via-Message-Passing-1"></a><a class="docs-heading-anchor-permalink" href="#EFE-Minimization-via-Message-Passing" title="Permalink"></a></h1><p>This notebook reproduces the methodology from the paper <a href="https://arxiv.org/abs/2508.02197">A Message Passing Realization of Expected Free Energy Minimization</a>, which shows how Expected Free Energy minimization can be recast as Variational Free Energy minimization on factor graphs augmented with some epistemic priors, making it tractable via message passing.</p><p>The goal of this notebook is to build intuition for the core implementation ideas from the ground up. We only cover the <code>stochastic maze</code> environment here; the paper covers two additional ones. Since the code has been mostly rewritten for didactic purposes, it doesn&#39;t always follow the <a href="https://github.com/biaslab/EFEasVFE">accompanying code repo</a> conventions.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">using</span> Plots
+<span class="hljs-keyword">using</span> Base.Iterators
+<span class="hljs-keyword">using</span> LinearCombinations
+<span class="hljs-keyword">using</span> StableRNGs
+<span class="hljs-keyword">using</span> Distributions
+<span class="hljs-keyword">using</span> RxInfer
+<span class="hljs-keyword">using</span> Tullio
+<span class="hljs-keyword">using</span> LogExpFunctions: softmax, xlogx, xlogy
+<span class="hljs-keyword">using</span> LinearAlgebra: normalize!, normalize
+
+<span class="hljs-keyword">import</span> <span class="hljs-built_in">Pipe</span>: <span class="hljs-meta">@pipe</span> as <span class="hljs-meta">@p</span>
+</code></pre><h2 id="The-Stochastic-Maze-environment"><a class="docs-heading-anchor" href="#The-Stochastic-Maze-environment">The <code>Stochastic Maze</code> environment</a><a id="The-Stochastic-Maze-environment-1"></a><a class="docs-heading-anchor-permalink" href="#The-Stochastic-Maze-environment" title="Permalink"></a></h2><p>A <code>Stochastic Maze</code> is a gridworld where an agent navigates toward a goal state, impeded by:</p><ul><li>sink states that trap the agent (<code>sink_states</code>)</li><li>slippery cells where movement outcomes are uncertain (<code>stochastic_transitions</code>)</li><li>cells where the agent&#39;s perception is unreliable (<code>noisy_observations</code>)</li></ul><p>We&#39;ll define how each of these work when we construct the transition and observation tensors. For now, let&#39;s build a concrete example:</p><pre><code class="language-julia hljs">Coord = <span class="hljs-built_in">CartesianIndex</span>{<span class="hljs-number">2</span>}
+
+<span class="hljs-meta">@kwdef</span> <span class="hljs-keyword">struct</span> Grid
+    indices                :: <span class="hljs-built_in">CartesianIndices</span>{<span class="hljs-number">2</span>}
+    goal_state             :: Coord
+    sink_states            :: <span class="hljs-built_in">Vector</span>{Coord}
+    stochastic_transitions :: <span class="hljs-built_in">Vector</span>{Coord}
+    noisy_observations     :: <span class="hljs-built_in">Vector</span>{Coord}
+<span class="hljs-keyword">end</span>
+
+example_grid = Grid(
+    indices                = <span class="hljs-built_in">CartesianIndices</span>((<span class="hljs-number">5</span>, <span class="hljs-number">5</span>)),
+    goal_state             = Coord(<span class="hljs-number">3</span>,<span class="hljs-number">5</span>),
+    sink_states            = Coord.([(<span class="hljs-number">2</span>,<span class="hljs-number">4</span>), (<span class="hljs-number">4</span>,<span class="hljs-number">4</span>)]),
+    stochastic_transitions = Coord.([(<span class="hljs-number">3</span>,<span class="hljs-number">2</span>), (<span class="hljs-number">3</span>,<span class="hljs-number">3</span>), (<span class="hljs-number">3</span>,<span class="hljs-number">4</span>)]),
+    noisy_observations     = Coord.([(<span class="hljs-number">2</span>,<span class="hljs-number">2</span>),(<span class="hljs-number">2</span>,<span class="hljs-number">3</span>),(<span class="hljs-number">2</span>,<span class="hljs-number">4</span>),(<span class="hljs-number">3</span>,<span class="hljs-number">2</span>),(<span class="hljs-number">3</span>,<span class="hljs-number">3</span>),(<span class="hljs-number">3</span>,<span class="hljs-number">4</span>),(<span class="hljs-number">4</span>,<span class="hljs-number">2</span>),(<span class="hljs-number">4</span>,<span class="hljs-number">3</span>),(<span class="hljs-number">4</span>,<span class="hljs-number">4</span>),(<span class="hljs-number">5</span>,<span class="hljs-number">3</span>)])
+)
+</code></pre><pre><code class="nohighlight hljs">Main.var&quot;##WeaveSandBox#142&quot;.Grid(CartesianIndices((5, 5)), CartesianIndex(
+3, 5), CartesianIndex{2}[CartesianIndex(2, 4), CartesianIndex(4, 4)], Carte
+sianIndex{2}[CartesianIndex(3, 2), CartesianIndex(3, 3), CartesianIndex(3, 
+4)], CartesianIndex{2}[CartesianIndex(2, 2), CartesianIndex(2, 3), Cartesia
+nIndex(2, 4), CartesianIndex(3, 2), CartesianIndex(3, 3), CartesianIndex(3,
+ 4), CartesianIndex(4, 2), CartesianIndex(4, 3), CartesianIndex(4, 4), Cart
+esianIndex(5, 3)])</code></pre><p>Since we define the grid in cartesian coordinates but our transition and observation tensors will require linear indices, here are a few utility functions to convert between the two:</p><pre><code class="language-julia hljs">to_linear(grid::Grid,    coord::Coord) :: <span class="hljs-built_in">Int</span>   = <span class="hljs-built_in">LinearIndices</span>(grid.indices)[coord]
+to_cartesian(grid::Grid, coord::<span class="hljs-built_in">Int</span>)   :: Coord = grid.indices[coord]
+</code></pre><pre><code class="nohighlight hljs">to_cartesian (generic function with 1 method)</code></pre><p>Let&#39;s draw our example grid: The goal is shown in green, sink states in red, stochastic transition cells as horizontally banded, and noisy observation cells in grey.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">function</span> depict(grid::Grid, player::Coord)
+    n_rows, n_cols = size(grid.indices)
+
+    <span class="hljs-comment"># Helper function to create rectangles</span>
+    rectangle(x, y, w, h) = Shape(x .+ [<span class="hljs-number">0</span>, w, w, <span class="hljs-number">0</span>], y .+ [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, h, h])
+    
+    <span class="hljs-comment"># Create the plot</span>
+    p = plot(xlims=(<span class="hljs-number">0</span>, n_cols), ylims=(<span class="hljs-number">0</span>, n_rows), aspect_ratio=:equal,
+             grid=<span class="hljs-literal">false</span>, showaxis=<span class="hljs-literal">false</span>, ticks=<span class="hljs-literal">false</span>, legend=<span class="hljs-literal">false</span>
+    )
+    
+    <span class="hljs-keyword">for</span> idx <span class="hljs-keyword">in</span> grid.indices
+        i, j = <span class="hljs-built_in">Tuple</span>(idx)
+        x, y = j - <span class="hljs-number">1</span>, n_rows - i  <span class="hljs-comment"># Convert to plot coordinates</span>
+        
+        <span class="hljs-comment"># Draw square with color based on cell type</span>
+        color = idx <span class="hljs-keyword">in</span> grid.sink_states        ? :tomato2   :
+                idx == grid.goal_state         ? :palegreen :
+                idx <span class="hljs-keyword">in</span> grid.noisy_observations ? :grey90    : :white
+        plot!(p, rectangle(x, y, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>), fillcolor=color)
+        
+        <span class="hljs-comment"># Draw stochastic transition bands</span>
+        <span class="hljs-keyword">if</span> idx <span class="hljs-keyword">in</span> grid.stochastic_transitions
+            foreach(k -&gt; plot!(p, rectangle(x, y + k/<span class="hljs-number">7</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>/<span class="hljs-number">7</span>), fillcolor=:tan1), [<span class="hljs-number">1</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>])
+        <span class="hljs-keyword">end</span>
+        
+        <span class="hljs-comment"># Draw player</span>
+        <span class="hljs-keyword">if</span> idx == player
+            scatter!(p, [x + <span class="hljs-number">0.5</span>], [y + <span class="hljs-number">0.5</span>], markersize=<span class="hljs-number">20</span>, markercolor=:steelblue3)
+        <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">return</span> p
+<span class="hljs-keyword">end</span>
+
+depict(example_grid, Coord(<span class="hljs-number">3</span>,<span class="hljs-number">1</span>))
+</code></pre><p><img src="EFE Minimization via Message Passing_4_1.png" alt/></p><p>Notice that there is a short path to the goal state, but it passes through the stochastic transition and noisy observation cells, so the agent risks being thrown off the path or losing track of its position, ultimately ending up in a sink state.</p><p>One of the main points of the paper is that an agent endowed with the additional epistemic priors we&#39;ll discuss later can recognize the risk and choose the longer and more secure path, while simpler agents (for example those endowed with KL-control) tend to take the shorter but riskier route.</p><h2 id="Generation-of-the-tensors"><a class="docs-heading-anchor" href="#Generation-of-the-tensors">Generation of the tensors</a><a id="Generation-of-the-tensors-1"></a><a class="docs-heading-anchor-permalink" href="#Generation-of-the-tensors" title="Permalink"></a></h2><h3 id="The-state-transition-tensor"><a class="docs-heading-anchor" href="#The-state-transition-tensor">The state transition tensor</a><a id="The-state-transition-tensor-1"></a><a class="docs-heading-anchor-permalink" href="#The-state-transition-tensor" title="Permalink"></a></h3><p>We model the agent&#39;s position as a hidden state <span>$x_t$</span> evolving over time. In a <a href="https://en.wikipedia.org/wiki/Partially_observable_Markov_decision_process">POMDP</a>, the transition dynamics are captured by the conditional distribution:</p><p class="math-container">\[p(x_t \mid x_{t-1}, u_t)\]</p><p>We represent this by a tensor of size <code>(n_states, n_states, n_actions)</code>, where entry <code>[i, j, k]</code> gives the probability of transitioning to state <span>$i$</span> from state <span>$j$</span> under action <span>$k$</span>.</p><p>The movement rules are straightforward: the agent moves freely in open cells, stays in place when hitting a wall, and in stochastic drift cells there is a 70% chance of being displaced one step up or down regardless of the intended direction.</p><pre><code class="language-julia hljs"><span class="hljs-meta">@enum</span> Direction South=<span class="hljs-number">1</span> North East West
+
+CoordDelta = <span class="hljs-built_in">CartesianIndex</span>{<span class="hljs-number">2</span>}
+
+<span class="hljs-keyword">function</span> move(start::Coord, direction::Direction, g::Grid) :: Linear{Coord, <span class="hljs-built_in">Float64</span>}
+    translation = <span class="hljs-built_in">Dict</span>(South =&gt; CoordDelta(<span class="hljs-number">1</span>, <span class="hljs-number">0</span>),
+                       North =&gt; CoordDelta(-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>),
+                       East  =&gt; CoordDelta(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+                       West  =&gt; CoordDelta(<span class="hljs-number">0</span>, -<span class="hljs-number">1</span>))
+    destination = start + translation[direction]
+    destination <span class="hljs-keyword">in</span> g.indices ? Linear(destination =&gt; <span class="hljs-number">1.0</span>) : Linear(start =&gt; <span class="hljs-number">1.0</span>)
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">function</span> stochastic_drift(start::Coord, g::Grid) :: Linear{Coord, <span class="hljs-built_in">Float64</span>}
+    up = move(start, North, g)
+    down = move(start, South, g)
+    <span class="hljs-number">1</span>/<span class="hljs-number">2</span> * (up + down)
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">function</span> movement_tensor(grid :: Grid)
+    n_states  = length(grid.indices)
+    n_actions = length(instances(Direction))
+
+    movement = zeros((n_states, n_states, n_actions))
+
+    <span class="hljs-keyword">for</span> (source, direction) <span class="hljs-keyword">in</span> product(grid.indices, instances(Direction))
+        <span class="hljs-keyword">if</span> source <span class="hljs-keyword">in</span> grid.stochastic_transitions
+            destinations = <span class="hljs-number">0.3</span> * move(source, direction, grid) + <span class="hljs-number">0.7</span> * stochastic_drift(source, grid)
+        <span class="hljs-keyword">elseif</span> source <span class="hljs-keyword">in</span> grid.sink_states
+            destinations = Linear(source =&gt; <span class="hljs-number">1.0</span>)
+        <span class="hljs-keyword">else</span>
+            destinations = move(source, direction, grid)
+        <span class="hljs-keyword">end</span>
+
+        <span class="hljs-keyword">for</span> (destination, weight) <span class="hljs-keyword">in</span> destinations
+            movement[to_linear(grid, destination), to_linear(grid, source), <span class="hljs-built_in">Int</span>(direction)] = weight
+        <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">return</span> movement
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">movement_tensor (generic function with 1 method)</code></pre><p>A plot of the four slices of the transition tensor, according to the chosen action:</p><pre><code class="language-julia hljs">plots = [heatmap(movement_tensor(example_grid)[:,:,i], title=<span class="hljs-string">&quot;<span class="hljs-subst">$(instances(Direction)</span>[i])&quot;</span>) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-number">1</span>:<span class="hljs-number">4</span>]
+plot(plots..., layout=(<span class="hljs-number">2</span>,<span class="hljs-number">2</span>), size=(<span class="hljs-number">700</span>, <span class="hljs-number">600</span>))
+</code></pre><p><img src="EFE Minimization via Message Passing_6_1.png" alt/></p><h3 id="The-observation-tensor"><a class="docs-heading-anchor" href="#The-observation-tensor">The observation tensor</a><a id="The-observation-tensor-1"></a><a class="docs-heading-anchor-permalink" href="#The-observation-tensor" title="Permalink"></a></h3><p>We model observations as a conditional distribution over perceived states given the true hidden state:</p><p class="math-container">\[p(o_t \mid x_t)\]</p><p>We represent this as a tensor of size <code>(n_states, n_states)</code>, where entry <code>[i, j]</code> gives the probability of observing state <span>$i$</span> when the true state is <span>$j$</span>.</p><p>In normal cells the agent perceives its position accurately, while in noisy observation cells it perceives the correct position only 20% of the time, and with 80% probability observes one of the adjacent reachable states (including diagonals).</p><pre><code class="language-julia hljs"><span class="hljs-keyword">function</span> adjacent(coord::Coord, grid::Grid) :: <span class="hljs-built_in">Vector</span>{Coord}
+    deltas = [Coord(i, j) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> -<span class="hljs-number">1</span>:<span class="hljs-number">1</span> <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> -<span class="hljs-number">1</span>:<span class="hljs-number">1</span> <span class="hljs-keyword">if</span> (i, j) != (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>)]
+    coords = [coord + delta <span class="hljs-keyword">for</span> delta <span class="hljs-keyword">in</span> deltas <span class="hljs-keyword">if</span> coord + delta <span class="hljs-keyword">in</span> grid.indices]
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">function</span> exact(x :: T) :: Linear{T} <span class="hljs-keyword">where</span> {T}
+    Linear(x =&gt; <span class="hljs-number">1</span>)
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">function</span> linear_combination(xs :: <span class="hljs-built_in">Vector</span>{T}) :: Linear{T} <span class="hljs-keyword">where</span> {T}
+    sum(exact.(xs) * (<span class="hljs-number">1</span> / length(xs)))
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">function</span> observation_tensor(grid :: Grid)
+    n_states = length(grid.indices)
+    obss = zeros(n_states, n_states)
+    <span class="hljs-keyword">for</span> source <span class="hljs-keyword">in</span> grid.indices
+        <span class="hljs-keyword">if</span> source <span class="hljs-keyword">in</span> grid.noisy_observations
+            observations = <span class="hljs-number">0.2</span> * exact(source) + <span class="hljs-number">0.8</span> * linear_combination(adjacent(source, example_grid))
+        <span class="hljs-keyword">else</span>
+            observations = exact(source)
+        <span class="hljs-keyword">end</span>
+
+        <span class="hljs-keyword">for</span> (observation, weight) <span class="hljs-keyword">in</span> observations
+            obss[to_linear(grid, observation), to_linear(grid, source)] = weight
+        <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">return</span> obss
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">observation_tensor (generic function with 1 method)</code></pre><p>A plot of the observation tensor. We can directly observe the uncertainty in noisy observation states.</p><pre><code class="language-julia hljs">observation_tensor(example_grid) |&gt; heatmap
+</code></pre><p><img src="EFE Minimization via Message Passing_8_1.png" alt/></p><h2 id="Environment-step"><a class="docs-heading-anchor" href="#Environment-step">Environment step</a><a id="Environment-step-1"></a><a class="docs-heading-anchor-permalink" href="#Environment-step" title="Permalink"></a></h2><p>With the transition and observation tensors defined, we can now implement the environment, which at each timestep samples the next true state from the transition distribution, and a corresponding observation.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">function</span> sample_state(rng, grid::Grid, state::Coord, dir::Direction)
+    <span class="hljs-meta">@p</span> state |&gt; to_linear(grid, _) |&gt; movement_tensor(grid)[:,_,<span class="hljs-built_in">Int</span>(dir)] |&gt; Categorical |&gt; rand(rng, _) |&gt; to_cartesian(grid, _)
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">function</span> sample_observation(rng, grid::Grid, agent_pos::Coord)
+    <span class="hljs-meta">@p</span> agent_pos |&gt; to_linear(grid, _) |&gt; observation_tensor(grid)[:,_] |&gt; Categorical |&gt; rand(rng, _) |&gt; to_cartesian(grid, _)
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">function</span> world_step(rng, grid::Grid, player::Coord, direction::Direction)
+    next_state  = sample_state(rng, grid, player, direction)
+    observation = sample_observation(rng, grid, next_state)
+    
+    <span class="hljs-keyword">return</span> next_state, observation
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">world_step (generic function with 1 method)</code></pre><p>For example here the agent tries to move <code>East</code> while starting in <span>$(3,2)$</span>, which is a stochastic transition state. So it ends up going <code>North</code> instead, to <span>$(2,2)$</span>. Since the destination is also a noisy observation cell, it perceives itself in <span>$(1,1)$</span>!</p><pre><code class="language-julia hljs">world_step(StableRNG(<span class="hljs-number">0</span>), example_grid, <span class="hljs-built_in">CartesianIndex</span>(<span class="hljs-number">3</span>,<span class="hljs-number">2</span>), East)
+</code></pre><pre><code class="nohighlight hljs">(CartesianIndex(2, 2), CartesianIndex(1, 1))</code></pre><h2 id="The-model"><a class="docs-heading-anchor" href="#The-model">The model</a><a id="The-model-1"></a><a class="docs-heading-anchor-permalink" href="#The-model" title="Permalink"></a></h2><h3 id="Model-definition"><a class="docs-heading-anchor" href="#Model-definition">Model definition</a><a id="Model-definition-1"></a><a class="docs-heading-anchor-permalink" href="#Model-definition" title="Permalink"></a></h3><p>We are ready to construct the model for the agent. The agent has to infer its current state from the most recent observation, and plan over a horizon of length T. While the state inference part is standard, the planning part contains the key insight of the paper: two carefully chosen priors are added to the model, one over actions and the other over states.</p><p>The first encodes the expectation that the agent will favor actions that encourage exploration (i.e. maximize the entropy of the transition). In the code, the node responsible for this calculation is thus called <code>Exploration</code>. If <span>$q(x_t | x_{t-1}, u_t)$</span> is the variational transition distribution, and <span>$H_q$</span> its entropy, we would like a prior for action <span>$u$</span> proportional to</p><p class="math-container">\[H_q[x_t | x_{t-1}, u_t = u]\]</p><p>Note that, by the chain rule of conditional entropy, the quantity is equal to:</p><p class="math-container">\[H_q[x_t, x_{t-1} | u_t = u] - H_q[x_{t-1} | u_t = u]\]</p><p>which is why the paper writes:</p><p class="math-container">\[u_t \sim \text{Cat}(u_t |\sigma(H[q(x_t,x_{t-1}|u_t)] - H[q(x_{t-1}|u_t)]))\]</p><p>where the <span>$\sigma$</span> function (softmax) normalizes the distribution. </p><p>The prior over states encodes the expectation that the agent will tend to occupy states where its observations are reliable (i.e. that minimize the entropy of the observation). The effect is a bias <em>away</em> from ambiguity, and it is why the node responsible for the computation is called <code>Ambiguity</code>. As before, if <span>$q(y_t | x_t)$</span> is the variational observation distribution, and <span>$H_q$</span> its entropy, we would like a prior for state <span>$x$</span> proportional to:</p><p class="math-container">\[- H_q[y_t | x_t = x]\]</p><p>which the paper writes as:</p><p class="math-container">\[x_t \sim \text{Cat}(x_t | \sigma(-H[q(y_t|x_t)]))\]</p><pre><code class="language-julia hljs"><span class="hljs-meta">@model</span> <span class="hljs-keyword">function</span> efe_stochastic_maze_agent(A, B, p_s_0, y_current, u_prev, T, n_states, n_actions, goal)
+    <span class="hljs-comment"># Prior initialization</span>
+    s_0 ~ p_s_0
+
+    <span class="hljs-comment"># State inference (filtering)</span>
+    s_current ~ DiscreteTransition(s_0, B, u_prev)
+    y_current ~ DiscreteTransition(s_current, A)
+
+    <span class="hljs-comment"># Planning (Active Inference)</span>
+    s_prev = s_current
+    <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> <span class="hljs-number">1</span>:T
+        state_store = JointMarginalStore(Contingency(ones(size(B))))
+        u[t] ~ Exploration(y_current)              <span class="hljs-keyword">where</span> {algorithm=state_store}
+        s[t] ~ DiscreteTransition(s_prev, B, u[t]) <span class="hljs-keyword">where</span> {algorithm=state_store}
+        
+        observation_store = JointMarginalStore(Contingency(ones(size(A))))
+        s[t]        ~ Ambiguity(y_current)         <span class="hljs-keyword">where</span> {algorithm=observation_store}
+        y_future[t] ~ DiscreteTransition(s[t], A)  <span class="hljs-keyword">where</span> {algorithm=observation_store}
+        
+        y_future[t] ~ Categorical(fill(<span class="hljs-number">1</span> / n_states, n_states))
+        s_prev = s[t]
+    <span class="hljs-keyword">end</span>
+    s[<span class="hljs-keyword">end</span>] ~ goal
+<span class="hljs-keyword">end</span>
+</code></pre><p>The figure below shows the factor graph for the state inference part and the first planning step (the planning structure repeats for each subsequent step): <img src="graph.png" alt="A graph of the model"/></p><p>Two aspects of this implementation deserve clarification.</p><p>Firstly, we know that, to compute the priors, the <code>Exploration</code> and <code>Ambiguity</code> nodes need to know the joint distribution in the respective <code>DiscreteTransition</code> nodes. But that transfer of information is not an edge in the factor graph (edges are for variables shared between factors). So instead stateful back-channels are used: each pair of nodes shares one mutable object, given to both as their <code>algorithm</code>. This is marked in red in the diagram.</p><p>Secondly, the <code>Exploration</code> and <code>Ambiguity</code> nodes seem to be taking <code>y_current</code> as input, which they don&#39;t need. That is needed because by default, RxInfer only computes the value of a node if it has at least one reactive input. Since the <code>Exploration</code> and <code>Ambiguity</code> nodes have no natural inputs in the graph, they would never be triggered. To work around this, the authors introduced an artificial dependency on <code>y_current</code>, marked in blue in the diagram.</p><p>Both workarounds are known limitations of the current RxInfer implementation.</p><h3 id="Stateful-container-containing-the-joint-categorical"><a class="docs-heading-anchor" href="#Stateful-container-containing-the-joint-categorical">Stateful container containing the joint categorical</a><a id="Stateful-container-containing-the-joint-categorical-1"></a><a class="docs-heading-anchor-permalink" href="#Stateful-container-containing-the-joint-categorical" title="Permalink"></a></h3><p>A <code>JointMarginalStore</code> is a mutable container that we use to store a <code>Contingency</code>, which is a joint categorical over multiple discrete variables (defined in RxInfer).</p><p>It is the <em>algorithm</em> of the two nodes that share it, so their rules receive it and can read and write its field. It extends the default algorithm (<code>DefaultAlgorithmExtension</code>), so the <code>DiscreteTransition</code> nodes that carry it keep every rule of their package and only gain the marginal rules defined below. Because the rules under it keep state between calls, it declares itself impure.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">mutable struct</span> JointMarginalStore{C} &lt;: DefaultAlgorithmExtension
+    joint_marginal::C
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-comment"># Rules under this algorithm write and read the stored joint, state that persists between calls</span>
+MessagePassingRulesBase.ispure(::<span class="hljs-built_in">Type</span>{&lt;:JointMarginalStore}) = <span class="hljs-literal">false</span>
+
+<span class="hljs-keyword">function</span> set_marginal!(store::JointMarginalStore{C}, marginal::C) <span class="hljs-keyword">where</span> {C}
+    store.joint_marginal = marginal
+    <span class="hljs-keyword">return</span> store
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">set_marginal! (generic function with 1 method)</code></pre><h3 id="Additional-marginal-rules-for-DiscreteTransitions"><a class="docs-heading-anchor" href="#Additional-marginal-rules-for-DiscreteTransitions">Additional marginal rules for DiscreteTransitions</a><a id="Additional-marginal-rules-for-DiscreteTransitions-1"></a><a class="docs-heading-anchor-permalink" href="#Additional-marginal-rules-for-DiscreteTransitions" title="Permalink"></a></h3><p>Now we&#39;ll implement the mechanism with which the <code>DiscreteTransition</code> nodes store the joint marginal information in the <code>JointMarginalStore</code>. </p><p>This marginal rule is for a joint marginal over two variables (as in the observation tensor case). The rule fires when the node&#39;s algorithm is a <code>JointMarginalStore</code>. It calls the rule that&#39;s already in the <a href="https://github.com/ReactiveBayes/ReactiveMP.jl/tree/main/lib/DiscreteTransitionMessagePassingRules">DiscreteTransitionMessagePassingRules</a> package, forwarding the rule&#39;s context <code>ctx</code>, and stores the result.</p><pre><code class="language-julia hljs"><span class="hljs-meta">@define_marginal_update_rule</span>(
+    node = DiscreteTransition, target = (:out, :<span class="hljs-keyword">in</span>), algorithm = JointMarginalStore,
+    args = (m[:out]::Categorical, m[:<span class="hljs-keyword">in</span>]::Categorical, q[:a]::PointMass{&lt;:<span class="hljs-built_in">AbstractMatrix</span>}),
+    body = (algo, ctx, args) -&gt; <span class="hljs-keyword">begin</span>
+        marginal = getresult(call_marginal_update_rule(DiscreteTransition, (:out, :<span class="hljs-keyword">in</span>);
+            m = (out = args.m[:out], <span class="hljs-keyword">in</span> = args.m[:<span class="hljs-keyword">in</span>]), q = (a = args.q[:a],), ctx))
+        set_marginal!(algo, marginal)
+        <span class="hljs-keyword">return</span> marginal
+    <span class="hljs-keyword">end</span>,
+)
+</code></pre><p>For a joint marginal over three variables (as in the transition tensor case), we define the same rule. The third edge of a <code>DiscreteTransition</code>, the action, is the only member of the node&#39;s group <code>T</code> of conditioning variables. A joint that holds the whole group names it once, so the cluster is <code>(:out, :in, :T)</code> and the message on the action is read as <code>m[:T][1]</code>. The package&#39;s marginal rule computes the joint for any cluster.</p><pre><code class="language-julia hljs"><span class="hljs-meta">@define_marginal_update_rule</span>(
+    node = DiscreteTransition, target = (:out, :<span class="hljs-keyword">in</span>, :T), algorithm = JointMarginalStore,
+    args = (m[:out]::Categorical, m[:<span class="hljs-keyword">in</span>]::Categorical, m[:T...]::Categorical, q[:a]::PointMass{&lt;:<span class="hljs-built_in">AbstractArray</span>{&lt;:<span class="hljs-built_in">Any</span>, <span class="hljs-number">3</span>}}),
+    body = (algo, ctx, args) -&gt; <span class="hljs-keyword">begin</span>
+        marginal = getresult(call_marginal_update_rule(DiscreteTransition, (:out, :<span class="hljs-keyword">in</span>, :T);
+            m = (out = args.m[:out], <span class="hljs-keyword">in</span> = args.m[:<span class="hljs-keyword">in</span>], T = args.m[:T]), q = (a = args.q[:a],), ctx))
+        set_marginal!(algo, marginal)
+        <span class="hljs-keyword">return</span> marginal
+    <span class="hljs-keyword">end</span>,
+)
+</code></pre><h3 id="Exploration-and-Ambiguity-nodes"><a class="docs-heading-anchor" href="#Exploration-and-Ambiguity-nodes">Exploration and Ambiguity nodes</a><a id="Exploration-and-Ambiguity-nodes-1"></a><a class="docs-heading-anchor-permalink" href="#Exploration-and-Ambiguity-nodes" title="Permalink"></a></h3><p>We now implement the <code>Exploration</code> node. We have to compute:</p><p class="math-container">\[H_q[x_t | x_{t-1}, u_t = u]\]</p><p>Recall that conditional entropy is defined as:</p><p class="math-container">\[H_p[A|B] = - \sum_{a, b} p(a, b) \log p(a|b)\]</p><pre><code class="language-julia hljs"><span class="hljs-keyword">struct</span> Exploration <span class="hljs-keyword">end</span>
+
+<span class="hljs-meta">@define_factor_node</span>(node = Exploration, type = Stochastic, interfaces = [:out, :<span class="hljs-keyword">in</span>])
+
+<span class="hljs-keyword">function</span> conditional_entropy(x)
+    h = sum(x, dims=<span class="hljs-number">1</span>)
+    <span class="hljs-meta">@tullio</span> res := - (xlogx(x[a,b]) - xlogy(x[a,b], h[b]))
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-meta">@define_message_update_rule</span>(
+    node = Exploration, target = :out, algorithm = JointMarginalStore,
+    args = (q[:<span class="hljs-keyword">in</span>]::<span class="hljs-built_in">Any</span>,),
+    body = (algo, args) -&gt; <span class="hljs-keyword">begin</span>
+        slices = <span class="hljs-meta">@p</span> algo.joint_marginal |&gt; components |&gt; eachslice(_, dims=<span class="hljs-number">3</span>) |&gt; normalize.(_, <span class="hljs-number">1</span>)
+        entropies = conditional_entropy.(slices)
+        <span class="hljs-keyword">return</span> Categorical(softmax(entropies))
+    <span class="hljs-keyword">end</span>,
+)
+</code></pre><p>For the <code>Ambiguity</code> node, we have to compute:</p><p class="math-container">\[- H_q[y_t | x_t = x]\]</p><pre><code class="language-julia hljs"><span class="hljs-keyword">struct</span> Ambiguity <span class="hljs-keyword">end</span>
+
+<span class="hljs-meta">@define_factor_node</span>(node = Ambiguity, type = Stochastic, interfaces = [:out, :<span class="hljs-keyword">in</span>])
+
+<span class="hljs-meta">@define_message_update_rule</span>(
+    node = Ambiguity, target = :out, algorithm = JointMarginalStore,
+    args = (q[:<span class="hljs-keyword">in</span>]::<span class="hljs-built_in">Any</span>,),
+    body = (algo, args) -&gt; <span class="hljs-keyword">begin</span>
+        slices = <span class="hljs-meta">@p</span> algo.joint_marginal |&gt; components |&gt; eachslice(_, dims=<span class="hljs-number">2</span>) |&gt; normalize.(_, <span class="hljs-number">1</span>)
+        entropies = entropy.(slices)
+        <span class="hljs-keyword">return</span> Categorical(softmax(-entropies))
+    <span class="hljs-keyword">end</span>,
+)
+</code></pre><pre><code class="language-julia hljs">
+</code></pre><h2 id="Agent-step"><a class="docs-heading-anchor" href="#Agent-step">Agent step</a><a id="Agent-step-1"></a><a class="docs-heading-anchor-permalink" href="#Agent-step" title="Permalink"></a></h2><p>We can now create a function that advances the agent by one timestep, instantiating the model, running inference, extracting the first planned action and the updated state belief from the posterior distributions.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">function</span> model_step(; grid::Grid, observation::Coord, current_belief, time_remaining::<span class="hljs-built_in">Int</span>, previous_action::<span class="hljs-built_in">Union</span>{Direction, <span class="hljs-built_in">Nothing</span>})
+    n_states  = length(grid.indices)
+    n_actions = length(instances(Direction))
+
+    onehot(x::<span class="hljs-built_in">Int</span>, n::<span class="hljs-built_in">Int</span>) = <span class="hljs-built_in">Int</span>.(<span class="hljs-number">1</span>:n .== x)
+    goal_ohe               = <span class="hljs-meta">@p</span> grid.goal_state |&gt; to_linear(grid, _) |&gt; onehot(_, n_states) |&gt; Categorical
+    previous_action_ohe    = isnothing(previous_action) ? [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>] : (<span class="hljs-meta">@p</span> previous_action |&gt; <span class="hljs-built_in">Int</span> |&gt; onehot(_, n_actions))
+    observation_ohe        = <span class="hljs-meta">@p</span> observation |&gt; to_linear(grid, _) |&gt; onehot(_, n_states)
+
+    <span class="hljs-comment"># Run inference</span>
+    result = infer(;
+        model = efe_stochastic_maze_agent(
+                    A = observation_tensor(grid),
+                    B = movement_tensor(grid),
+                    p_s_0 = current_belief,
+                    T = time_remaining,
+                    n_states = n_states,
+                    n_actions = n_actions,
+                    goal = goal_ohe),
+        data=(
+            y_current = observation_ohe,
+            u_prev = previous_action_ohe
+        ),
+        initialization = (<span class="hljs-meta">@initialization</span> <span class="hljs-keyword">begin</span> (s) = vague(Categorical, n_states) <span class="hljs-keyword">end</span>),
+        options        = (force_marginal_computation=<span class="hljs-literal">true</span>,),
+        iterations     = <span class="hljs-number">10</span>,
+    )
+
+    get_last_iteration = last
+    get_first_action   = first
+    next_action = <span class="hljs-meta">@p</span> result.posteriors[:u]         |&gt; get_last_iteration |&gt; get_first_action |&gt; mode |&gt; Direction
+    new_belief  = <span class="hljs-meta">@p</span> result.posteriors[:s_current] |&gt; get_last_iteration
+
+    <span class="hljs-keyword">return</span> next_action, new_belief
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">model_step (generic function with 1 method)</code></pre><p>This is the structure of <code>efe_stochastic_maze_agent</code>, for a planning horizon of three steps:</p><pre><code class="language-julia hljs"><span class="hljs-keyword">let</span> n_states = length(example_grid.indices), n_actions = length(instances(Direction))
+    visualize_model(
+        efe_stochastic_maze_agent(
+            A = observation_tensor(example_grid), B = movement_tensor(example_grid),
+            p_s_0 = Categorical(fill(<span class="hljs-number">1</span> / n_states, n_states)), T = <span class="hljs-number">3</span>, n_states = n_states, n_actions = n_actions,
+            goal = Categorical(fill(<span class="hljs-number">1</span> / n_states, n_states)),
+        ) | (y_current = zeros(n_states), u_prev = zeros(n_actions))
+    )
+<span class="hljs-keyword">end</span>
+</code></pre><div class="gppl-view" id="gppl-view-0-4c902b8621fa7701"><style>.gppl-view{position:relative;border:1px solid #d0d7de;border-radius:8px;background:#fff;overflow:hidden;max-width:100%}
+.gppl-view svg,.gppl-view img{display:block;max-width:100%;margin:0 auto}
+.gppl-view.gppl-live svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gppl-view.gppl-drag svg{cursor:grabbing}
+.gppl-view .gppl-tools{display:none;position:absolute;top:8px;right:8px;gap:4px}
+.gppl-view.gppl-live .gppl-tools{display:flex}
+.gppl-view.gppl-bar{padding-top:40px}
+.gppl-view svg:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+.gppl-view .gppl-note{display:none;position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px}
+.gppl-view .gppl-note.gppl-on{display:block}
+.gppl-view .gppl-tools button{all:unset;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;text-align:center;line-height:26px;font:14px/26px system-ui,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer}
+.gppl-view .gppl-tools button:hover{background:#eaeef2}
+.gppl-view .gppl-tools button:focus-visible{outline:2px solid #0969da}
+.gppl-view [data-node],.gppl-view [data-from]{transition:opacity .12s}
+.gppl-view.gppl-focus [data-node]:not(.gppl-on),.gppl-view.gppl-focus [data-from]:not(.gppl-on){opacity:.18}
+.gppl-view.gppl-dark{background:#0d1117;border-color:#30363d}
+.gppl-dark .gppl-note{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button:hover{background:#30363d}
+.gppl-dark svg [fill="#ffffff"]:not(text){fill:#0d1117}
+.gppl-dark svg [stroke="#ffffff"]{stroke:#0d1117}
+.gppl-dark svg [fill="#ddf4ff"]{fill:#0c2d4a}
+.gppl-dark svg [stroke="#0969da"]{stroke:#4493f8}
+.gppl-dark svg [fill="#d0d7de"]{fill:#3d444d}
+.gppl-dark svg [stroke="#1f2328"]{stroke:#c9d1d9}
+.gppl-dark svg [fill="#1f2328"]{fill:#e6edf3}
+.gppl-dark svg [fill="#57606a"]{fill:#9198a1}
+.gppl-dark svg [stroke="#8d96a0"]{stroke:#656c76}
+.gppl-dark svg [stroke="#6e7781"]{stroke:#8b949e}
+.gppl-dark svg [fill="#6e7781"]{fill:#8b949e}
+.gppl-dark svg [stroke="#8250df"]{stroke:#ab7df8}
+.gppl-dark svg [fill="#8250df"]{fill:#ab7df8}
+.gppl-dark svg [fill="#fff1e5"]{fill:#4a2a10}
+.gppl-dark svg [fill="#bc4c00"]{fill:#ffa657}
+.gppl-dark svg [stroke="#bc4c00"]{stroke:#ffa657}
+.gppl-dark svg [fill="#ffeff7"]{fill:#42182f}
+.gppl-dark svg [fill="#bf3989"]{fill:#ff8bc7}
+.gppl-dark svg [stroke="#bf3989"]{stroke:#ff8bc7}
+.gppl-dark svg [stroke="#1a7f37"]{stroke:#3fb950}
+.gppl-dark svg [fill="#1a7f37"]{fill:#3fb950}
+.gppl-dark svg [fill="#0a5cff"]{fill:#5b93ff}
+.gppl-dark svg [stroke="#0a5cff"]{stroke:#5b93ff}
+.gppl-dark svg [fill="#e6261f"]{fill:#ff6a61}
+.gppl-dark svg [stroke="#e6261f"]{stroke:#ff6a61}
+.gppl-dark svg [fill="#00915a"]{fill:#35c488}
+.gppl-dark svg [stroke="#00915a"]{stroke:#35c488}
+.gppl-dark svg [fill="#c47f00"]{fill:#ffb400}
+.gppl-dark svg [stroke="#c47f00"]{stroke:#ffb400}
+.gppl-dark svg [fill="#8a3ffc"]{fill:#b58cff}
+.gppl-dark svg [stroke="#8a3ffc"]{stroke:#b58cff}
+.gppl-dark svg [fill="#00889e"]{fill:#3cc7dd}
+.gppl-dark svg [stroke="#00889e"]{stroke:#3cc7dd}
+</style><img alt="The structure of the model" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDQyLjAiIGhlaWdodD0iMTEwNi4wIiB2aWV3Qm94PSItMjM1LjEgLTEyLjAgMTA0Mi4wIDExMDYuMCIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxTRk1vbm8tUmVndWxhcixNZW5sbyxtb25vc3BhY2UiPjxyZWN0IHg9Ii0yMzUuMSIgeT0iLTEyLjAiIHdpZHRoPSIxMDQyLjAiIGhlaWdodD0iMTEwNi4wIiBmaWxsPSIjZmZmZmZmIi8+PGRlZnM+PG1hcmtlciBpZD0iZ3BwbC1hcnJvdyIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjNmU3NzgxIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1lYXJsaWVyIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiM4MjUwZGYiLz48L21hcmtlcj48bWFya2VyIGlkPSJncHBsLWxpbmsiIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzFhN2YzNyIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB4PSItMjA3LjEiIHk9IjUyNi4wIiB3aWR0aD0iODEwLjMiIGhlaWdodD0iNTU2LjAiIHJ4PSI4IiBmaWxsPSIjODI1MGRmIiBmaWxsLW9wYWNpdHk9IjAuMDUiIHN0cm9rZT0iIzgyNTBkZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNSIvPjxwYXRoIGRhdGEtZnJvbT0iMSIgZGF0YS10bz0iMTAiIGQ9Ik0zOC4xLDMwLjBDMzguMSw2MC4wIDM4LjEsNjAuMCAzOC4xLDkwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMiIgZGF0YS10bz0iMTEiIGQ9Ik03OS41LDIyNC4wQzc5LjUsMjU0LjAgNzkuNSwyNTQuMCA3OS41LDI4NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjMiIGRhdGEtdG89IjEzIiBkPSJNMjAzLjcsNDE4LjBDMjAzLjcsNDQ4LjAgMjAzLjcsNDQ4LjAgMjAzLjcsNDc4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iNCIgZGF0YS10bz0iMTQiIGQ9Ik0zNy42LDU5OS41QzM3LjYsNjAwLjIgMzcuNiw2MDAuMiAzNy42LDYwMS4wQzM3LjYsNjMxLjAgMjMuNiw2MzEuMCAyMy42LDY2MS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjUiIGRhdGEtdG89IjE1IiBkPSJNODUuMyw4MTguMEwyNzEuOCw4MTguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSI2IiBkYXRhLXRvPSIxNSIgZD0iTTM2OS44LDU5OS41QzM2OS44LDYwMC4yIDM2OS44LDYwMC4yIDM2OS44LDYwMS4wQzM2OS44LDY0Mi4wIDM3Ni44LDY0Mi4wIDM3Ni44LDY4My4wQzM3Ni44LDcyNC4wIDI5MS40LDcyNC4wIDI5MS40LDc2NS4wQzI5MS40LDc4MC41IDI5MS40LDc4MC41IDI5MS40LDc5Ni4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjciIGRhdGEtdG89IjE2IiBkPSJNMzAzLjAsOTY0LjBDMzAzLjAsOTk0LjAgMjM4LjIsOTk0LjAgMjM4LjIsMTAyNC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjgiIGRhdGEtdG89IjE2IiBkPSJNMTQ1LjUsOTY0LjBDMTQ1LjUsOTk0LjAgMjEwLjIsOTk0LjAgMjEwLjIsMTAyNC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjkiIGRhdGEtdG89IjE1IiBkPSJNNzA0LjEsNjk4LjBDNzA0LjEsNzMxLjUgMzE0LjYsNzMxLjUgMzE0LjYsNzY1LjBDMzE0LjYsNzgwLjUgMzE0LjYsNzgwLjUgMzE0LjYsNzk2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMTAiIGRhdGEtdG89IjIiIGQ9Ik0zOC4xLDEyMC4wQzM4LjEsMTUwLjAgNjUuNSwxNTAuMCA2NS41LDE4MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjEyIiBkYXRhLXRvPSIyIiBkPSJNMTIxLjAsMTIwLjBDMTIxLjAsMTUwLjAgOTMuNSwxNTAuMCA5My41LDE4MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjExIiBkYXRhLXRvPSIzIiBkPSJNOTMuNSwzMTQuMEM5My41LDM0NC4wIDIwMy43LDM0NC4wIDIwMy43LDM3NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjEzIiBkYXRhLXRvPSI0IiBkPSJNMTg5LjcsNTA4LjBDMTg5LjcsNTM4LjAgMzcuNiw1MzguMCAzNy42LDU2OC4wQzM3LjYsNTY4LjggMzcuNiw1NjguOCAzNy42LDU2OS41IiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjExIiBkYXRhLXRvPSI1IiBkPSJNNjUuNSwzMTQuMEM2NS41LDM1NS4wIC00NC42LDM1NS4wIC00NC42LDM5Ni4wQy00NC42LDQ0NC41IC00NC42LDQ0NC41IC00NC42LDQ5My4wQy00NC42LDUzMC41IC0yMjMuMSw1MzAuNSAtMjIzLjEsNTY4LjBDLTIyMy4xLDU4NC41IC0yMjMuMSw1ODQuNSAtMjIzLjEsNjAxLjBDLTIyMy4xLDY0Mi4wIC0yMjMuMSw2NDIuMCAtMjIzLjEsNjgzLjBDLTIyMy4xLDcyNC4wIC02LjYsNzI0LjAgLTYuNiw3NjUuMEMtNi42LDc4MC41IC02LjYsNzgwLjUgLTYuNiw3OTYuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIxNCIgZGF0YS10bz0iNSIgZD0iTTIzLjYsNzA1LjBDMjMuNiw3MzUuMCAyMS40LDczNS4wIDIxLjQsNzY1LjBDMjEuNCw3ODAuNSAyMS40LDc4MC41IDIxLjQsNzk2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMTMiIGRhdGEtdG89IjYiIGQ9Ik0yMTcuNyw1MDguMEMyMTcuNyw1MzguMCAzNjkuOCw1MzguMCAzNjkuOCw1NjguMEMzNjkuOCw1NjguOCAzNjkuOCw1NjguOCAzNjkuOCw1NjkuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIxNSIgZGF0YS10bz0iNyIgZD0iTTMxNC42LDg0MC4wQzMxNC42LDg4MC4wIDMwMy4wLDg4MC4wIDMwMy4wLDkyMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjE3IiBkYXRhLXRvPSI1IiBkPSJNLTExMC41LDgxOC4wTC03MC41LDgxOC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjE1IiBkYXRhLXRvPSIxNyIgZD0iTTI5MS40LDg0MC4wQzI5MS40LDg3NC4wIC0xNTEuOCw4NzQuMCAtMTUxLjgsODMzLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzgyNTBkZiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtZWFybGllcikiLz48dGV4dCB4PSI2NS41IiB5PSIxNjkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW48L3RleHQ+PHRleHQgeD0iOTMuNSIgeT0iMTY5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPlQ8L3RleHQ+PHRleHQgeD0iMjAzLjciIHk9IjM2My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjwvdGV4dD48dGV4dCB4PSIzNy42IiB5PSI1NTguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW48L3RleHQ+PHRleHQgeD0iLTYuNiIgeT0iNzg1LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmluPC90ZXh0Pjx0ZXh0IHg9IjIxLjQiIHk9Ijc4NS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5UPC90ZXh0Pjx0ZXh0IHg9IjM2OS44IiB5PSI1NTguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW48L3RleHQ+PHRleHQgeD0iMzAzLjAiIHk9IjkwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjwvdGV4dD48dGV4dCB4PSItOTIuNSIgeT0iODEzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmluPC90ZXh0Pjx0ZXh0IHg9IjQ5MS42IiB5PSI1NDAuMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM4MjUwZGYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5mb3IgdCBpbiAxOlQgIMOXIDM8L3RleHQ+PGcgZGF0YS1ub2RlPSIxIj48dGl0bGU+c18wIH4gcF9zXzA8L3RpdGxlPjxyZWN0IHg9Ii01MC44IiB5PSIwLjAiIHdpZHRoPSIxNzcuNyIgaGVpZ2h0PSIzMC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIzOC4xIiB5PSIxOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPkRpc2NyZXRlTm9uUGFyYW1ldHJpYzwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIyIj48dGl0bGU+c19jdXJyZW50IH4gRGlzY3JldGVUcmFuc2l0aW9uKHNfMCwgQiwgdV9wcmV2KTwvdGl0bGU+PHJlY3QgeD0iMS43IiB5PSIxODAuMCIgd2lkdGg9IjE1NS44IiBoZWlnaHQ9IjQ0LjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9Ijc5LjUiIHk9IjE5OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPkRpc2NyZXRlVHJhbnNpdGlvbjwvdGV4dD48dGV4dCB4PSI3OS41IiB5PSIyMTMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj5hID0gMjXDlzI1w5c0IGFycmF5PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjMiPjx0aXRsZT55X2N1cnJlbnQgfiBEaXNjcmV0ZVRyYW5zaXRpb24oc19jdXJyZW50LCBBKTwvdGl0bGU+PHJlY3QgeD0iMTI1LjgiIHk9IjM3NC4wIiB3aWR0aD0iMTU1LjgiIGhlaWdodD0iNDQuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMjAzLjciIHk9IjM5My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPkRpc2NyZXRlVHJhbnNpdGlvbjwvdGV4dD48dGV4dCB4PSIyMDMuNyIgeT0iNDA3LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+YSA9IDI1w5cyNSBtYXRyaXg8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iNCI+PHRpdGxlPnVbdF0gfiAoRXhwbG9yYXRpb24oeV9jdXJyZW50KSB3aGVyZSAoYWxnb3JpdGhtID0gc3RhdGVfc3RvcmUpKTwvdGl0bGU+PHJlY3QgeD0iLTE0LjYiIHk9IjU2OS41IiB3aWR0aD0iMTA0LjUiIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMzcuNiIgeT0iNTg4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+RXhwbG9yYXRpb248L3RleHQ+PGcgZGF0YS10YWc9IiI+PHRpdGxlPmFsZ29yaXRobTogSm9pbnRNYXJnaW5hbFN0b3JlKENvbnRpbmdlbmN5KFswLjAwMDQgMC4wMDA0IOKApiAwLjAwMDQgMC4wMDA0OyAwLjAwMDQgMC4wMDA0IOKApiAwLjAwMDQgMC4wMDA0OyDigKYgOyAwLjAwMDQgMC4wMDA0IOKApiAwLjAwMDQgMC4wMDA0OyAwLjAwMDQgMC4wMDA0IOKApiAwLjAwMDQgMC4wMDA0Ozs7IDAuMDAwNCAwLjAwMDQg4oCmIDAuMDAwNCAwLjAwMDQ7IDAuMDAwNCAwLjAwMDQg4oCmIDAuMDAwNCAwLjAwMDQ7IOKApiA7IDAuMDAwNCAwLjAwMDQg4oCmIDAuMDAwNCAwLjAwMDQ7IDAuMDAwNCAwLjAwMDQg4oCmIDAuMDAwNCAwLjAwMDQ7OzsgMC4wMDA0IDAuMDAwNCDigKYgMC4wMDA0IDAuMDAwNDsgMC4wMDA0IDAuMDAwNCDigKYgMC4wMDA0IDAuMDAwNDsg4oCmIDsgMC4wMDA0IDAuMDAwNCDigKYgMC4wMDA0IDAuMDAwNDsgMC4wMDA0IDAuMOKApjwvdGl0bGU+PHBhdGggZD0iTTg5LjksNTg0LjVIMTA5LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JjNGMwMCIgc3Ryb2tlLWRhc2hhcnJheT0iMiAzIi8+PHJlY3QgeD0iMTA5LjkiIHk9IjU2OC4wIiB3aWR0aD0iMTU0LjUiIGhlaWdodD0iMzMuMCIgcng9IjMiIGZpbGw9IiNmZmYxZTUiIHN0cm9rZT0iI2JjNGMwMCIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjx0ZXh0IHg9IjE4Ny4xIiB5PSI1ODEuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI5LjAiIGZpbGw9IiM1NzYwNmEiPmFsZ29yaXRobTwvdGV4dD48dGV4dCB4PSIxODcuMSIgeT0iNTk0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iI2JjNGMwMCI+Sm9pbnRNYXJnaW5hbFN0b3JlKOKApik8L3RleHQ+PC9nPjwvZz48ZyBkYXRhLW5vZGU9IjUiPjx0aXRsZT5zW3RdIH4gKERpc2NyZXRlVHJhbnNpdGlvbihzX3ByZXYsIEIsIHVbdF0pIHdoZXJlIChhbGdvcml0aG0gPSBzdGF0ZV9zdG9yZSkpPC90aXRsZT48cmVjdCB4PSItNzAuNSIgeT0iNzk2LjAiIHdpZHRoPSIxNTUuOCIgaGVpZ2h0PSI0NC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI3LjQiIHk9IjgxNS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPkRpc2NyZXRlVHJhbnNpdGlvbjwvdGV4dD48dGV4dCB4PSI3LjQiIHk9IjgyOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPmEgPSAyNcOXMjXDlzQgYXJyYXk8L3RleHQ+PGcgZGF0YS10YWc9IiI+PHRpdGxlPmFsZ29yaXRobTogSm9pbnRNYXJnaW5hbFN0b3JlKENvbnRpbmdlbmN5KFswLjAwMDQgMC4wMDA0IOKApiAwLjAwMDQgMC4wMDA0OyAwLjAwMDQgMC4wMDA0IOKApiAwLjAwMDQgMC4wMDA0OyDigKYgOyAwLjAwMDQgMC4wMDA0IOKApiAwLjAwMDQgMC4wMDA0OyAwLjAwMDQgMC4wMDA0IOKApiAwLjAwMDQgMC4wMDA0Ozs7IDAuMDAwNCAwLjAwMDQg4oCmIDAuMDAwNCAwLjAwMDQ7IDAuMDAwNCAwLjAwMDQg4oCmIDAuMDAwNCAwLjAwMDQ7IOKApiA7IDAuMDAwNCAwLjAwMDQg4oCmIDAuMDAwNCAwLjAwMDQ7IDAuMDAwNCAwLjAwMDQg4oCmIDAuMDAwNCAwLjAwMDQ7OzsgMC4wMDA0IDAuMDAwNCDigKYgMC4wMDA0IDAuMDAwNDsgMC4wMDA0IDAuMDAwNCDigKYgMC4wMDA0IDAuMDAwNDsg4oCmIDsgMC4wMDA0IDAuMDAwNCDigKYgMC4wMDA0IDAuMDAwNDsgMC4wMDA0IDAuMOKApjwvdGl0bGU+PHBhdGggZD0iTTc5LjMsNzk2LjBRNzkuMyw3ODEuNSAxMDUuMyw3ODEuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmM0YzAwIiBzdHJva2UtZGFzaGFycmF5PSIyIDMiLz48cmVjdCB4PSIxMDUuMyIgeT0iNzY1LjAiIHdpZHRoPSIxNTQuNSIgaGVpZ2h0PSIzMy4wIiByeD0iMyIgZmlsbD0iI2ZmZjFlNSIgc3Ryb2tlPSIjYmM0YzAwIiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PHRleHQgeD0iMTgyLjUiIHk9Ijc3OC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjkuMCIgZmlsbD0iIzU3NjA2YSI+YWxnb3JpdGhtPC90ZXh0Pjx0ZXh0IHg9IjE4Mi41IiB5PSI3OTEuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjYmM0YzAwIj5Kb2ludE1hcmdpbmFsU3RvcmUo4oCmKTwvdGV4dD48L2c+PC9nPjxnIGRhdGEtbm9kZT0iNiI+PHRpdGxlPnNbdF0gfiAoQW1iaWd1aXR5KHlfY3VycmVudCkgd2hlcmUgKGFsZ29yaXRobSA9IG9ic2VydmF0aW9uX3N0b3JlKSk8L3RpdGxlPjxyZWN0IHg9IjMyNC45IiB5PSI1NjkuNSIgd2lkdGg9Ijg5LjkiIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMzY5LjgiIHk9IjU4OC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPkFtYmlndWl0eTwvdGV4dD48ZyBkYXRhLXRhZz0iIj48dGl0bGU+YWxnb3JpdGhtOiBKb2ludE1hcmdpbmFsU3RvcmUoQ29udGluZ2VuY3koWzAuMDAxNiAwLjAwMTYg4oCmIDAuMDAxNiAwLjAwMTY7IDAuMDAxNiAwLjAwMTYg4oCmIDAuMDAxNiAwLjAwMTY7IOKApiA7IDAuMDAxNiAwLjAwMTYg4oCmIDAuMDAxNiAwLjAwMTY7IDAuMDAxNiAwLjAwMTYg4oCmIDAuMDAxNiAwLjAwMTZdKSk8L3RpdGxlPjxwYXRoIGQ9Ik00MTQuOCw1ODQuNUg0MzQuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmM0YzAwIiBzdHJva2UtZGFzaGFycmF5PSIyIDMiLz48cmVjdCB4PSI0MzQuOCIgeT0iNTY4LjAiIHdpZHRoPSIxNTQuNSIgaGVpZ2h0PSIzMy4wIiByeD0iMyIgZmlsbD0iI2ZmZjFlNSIgc3Ryb2tlPSIjYmM0YzAwIiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PHRleHQgeD0iNTEyLjAiIHk9IjU4MS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjkuMCIgZmlsbD0iIzU3NjA2YSI+YWxnb3JpdGhtPC90ZXh0Pjx0ZXh0IHg9IjUxMi4wIiB5PSI1OTQuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjYmM0YzAwIj5Kb2ludE1hcmdpbmFsU3RvcmUo4oCmKTwvdGV4dD48L2c+PC9nPjxnIGRhdGEtbm9kZT0iNyI+PHRpdGxlPnlfZnV0dXJlW3RdIH4gKERpc2NyZXRlVHJhbnNpdGlvbihzW3RdLCBBKSB3aGVyZSAoYWxnb3JpdGhtID0gb2JzZXJ2YXRpb25fc3RvcmUpKTwvdGl0bGU+PHJlY3QgeD0iMjI1LjEiIHk9IjkyMC4wIiB3aWR0aD0iMTU1LjgiIGhlaWdodD0iNDQuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMzAzLjAiIHk9IjkzOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPkRpc2NyZXRlVHJhbnNpdGlvbjwvdGV4dD48dGV4dCB4PSIzMDMuMCIgeT0iOTUzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+YSA9IDI1w5cyNSBtYXRyaXg8L3RleHQ+PGcgZGF0YS10YWc9IiI+PHRpdGxlPmFsZ29yaXRobTogSm9pbnRNYXJnaW5hbFN0b3JlKENvbnRpbmdlbmN5KFswLjAwMTYgMC4wMDE2IOKApiAwLjAwMTYgMC4wMDE2OyAwLjAwMTYgMC4wMDE2IOKApiAwLjAwMTYgMC4wMDE2OyDigKYgOyAwLjAwMTYgMC4wMDE2IOKApiAwLjAwMTYgMC4wMDE2OyAwLjAwMTYgMC4wMDE2IOKApiAwLjAwMTYgMC4wMDE2XSkpPC90aXRsZT48cGF0aCBkPSJNMzgwLjksOTQyLjBINDAwLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JjNGMwMCIgc3Ryb2tlLWRhc2hhcnJheT0iMiAzIi8+PHJlY3QgeD0iNDAwLjkiIHk9IjkyNS41IiB3aWR0aD0iMTU0LjUiIGhlaWdodD0iMzMuMCIgcng9IjMiIGZpbGw9IiNmZmYxZTUiIHN0cm9rZT0iI2JjNGMwMCIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjx0ZXh0IHg9IjQ3OC4xIiB5PSI5MzguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI5LjAiIGZpbGw9IiM1NzYwNmEiPmFsZ29yaXRobTwvdGV4dD48dGV4dCB4PSI0NzguMSIgeT0iOTUxLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iI2JjNGMwMCI+Sm9pbnRNYXJnaW5hbFN0b3JlKOKApik8L3RleHQ+PC9nPjwvZz48ZyBkYXRhLW5vZGU9IjgiPjx0aXRsZT55X2Z1dHVyZVt0XSB+IENhdGVnb3JpY2FsKGZpbGwoMSAvIG5fc3RhdGVzLCBuX3N0YXRlcykpPC90aXRsZT48cmVjdCB4PSI5MS44IiB5PSI5MjAuMCIgd2lkdGg9IjEwNy4zIiBoZWlnaHQ9IjQ0LjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjE0NS41IiB5PSI5MzkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5DYXRlZ29yaWNhbDwvdGV4dD48dGV4dCB4PSIxNDUuNSIgeT0iOTUzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+cCA9IDI1IHZlY3RvcjwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI5Ij48dGl0bGU+c1t2YXImcXVvdDtlbmQmcXVvdDtdIH4gZ29hbDwvdGl0bGU+PHJlY3QgeD0iNjE1LjMiIHk9IjY2OC4wIiB3aWR0aD0iMTc3LjciIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNzA0LjEiIHk9IjY4Ny4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPkRpc2NyZXRlTm9uUGFyYW1ldHJpYzwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxMCI+PHRpdGxlPnNfMDwvdGl0bGU+PHJlY3QgeD0iMTUuMSIgeT0iOTAuMCIgd2lkdGg9IjQ2LjAiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjM4LjEiIHk9IjEwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnNfMDwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxMSI+PHRpdGxlPnNfY3VycmVudDwvdGl0bGU+PHJlY3QgeD0iMzQuNiIgeT0iMjg0LjAiIHdpZHRoPSI4OS45IiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI3OS41IiB5PSIzMDMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5zX2N1cnJlbnQ8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTIiPjx0aXRsZT51X3ByZXY8L3RpdGxlPjxyZWN0IHg9Ijg3LjAiIHk9IjkwLjAiIHdpZHRoPSI2Ny45IiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZDBkN2RlIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIxMjEuMCIgeT0iMTA5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+dV9wcmV2PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjEzIj48dGl0bGU+eV9jdXJyZW50PC90aXRsZT48cmVjdCB4PSIxNTguOCIgeT0iNDc4LjAiIHdpZHRoPSI4OS45IiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZDBkN2RlIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIyMDMuNyIgeT0iNDk3LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+eV9jdXJyZW50PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjE0Ij48dGl0bGU+dVt0XTwvdGl0bGU+PHJlY3QgeD0iLTcuNiIgeT0iNjYxLjAiIHdpZHRoPSI2Mi40IiBoZWlnaHQ9IjQ0LjAiIHJ4PSIyMi4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIyMy42IiB5PSI2ODAuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij51W3RdPC90ZXh0Pjx0ZXh0IHg9IjIzLjYiIHk9IjY5NC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPnVbMTozXTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxNSI+PHRpdGxlPnNbdF08L3RpdGxlPjxyZWN0IHg9IjI3MS44IiB5PSI3OTYuMCIgd2lkdGg9IjYyLjQiIGhlaWdodD0iNDQuMCIgcng9IjIyLjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjMwMy4wIiB5PSI4MTUuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5zW3RdPC90ZXh0Pjx0ZXh0IHg9IjMwMy4wIiB5PSI4MjkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj5zWzE6M108L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTYiPjx0aXRsZT55X2Z1dHVyZVt0XTwvdGl0bGU+PHJlY3QgeD0iMTcwLjYiIHk9IjEwMjQuMCIgd2lkdGg9IjEwNy4zIiBoZWlnaHQ9IjQ0LjAiIHJ4PSIyMi4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIyMjQuMiIgeT0iMTA0My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnlfZnV0dXJlW3RdPC90ZXh0Pjx0ZXh0IHg9IjIyNC4yIiB5PSIxMDU3LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+eV9mdXR1cmVbMTozXTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxNyI+PHRpdGxlPnNbdCAtIDFdPC90aXRsZT48cmVjdCB4PSItMTkzLjEiIHk9IjgwMy4wIiB3aWR0aD0iODIuNiIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjODI1MGRmIiBvcGFjaXR5PSIxIiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz48dGV4dCB4PSItMTUxLjgiIHk9IjgyMi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnNbdCAtIDFdPC90ZXh0PjwvZz48L3N2Zz4="><script>(function(){
+const root=document.getElementById("gppl-view-0-4c902b8621fa7701");if(!root||root.classList.contains("gppl-live"))return;
+const img=root.querySelector("img");const code=new TextDecoder().decode(Uint8Array.from(atob(img.src.split(",")[1]),c=>c.charCodeAt(0)));
+const parsed=new DOMParser().parseFromString(code,"image/svg+xml");if(parsed.querySelector("parsererror"))return;
+const svg=document.importNode(parsed.documentElement,true);
+svg.querySelectorAll("marker").forEach(m=>{const id=m.id,own=id+"-gppl-view-0-4c902b8621fa7701";m.id=own;svg.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(e=>e.setAttribute("marker-end",`url(#${own})`))});
+svg.setAttribute("role","group");svg.setAttribute("aria-label",img.alt+". Arrow keys move the picture, + and - zoom, 0 shows the complete model.");svg.setAttribute("tabindex","0");
+img.replaceWith(svg);
+const parts=[...svg.querySelectorAll("[data-constraints]")],splitTitle="Cut each factor into the clusters of the constraints";let cutted=false;
+const split=()=>{cutted=!cutted;parts.forEach(e=>{if((e.dataset.constraints==="clusters")===cutted)e.removeAttribute("display");else e.setAttribute("display","none")});
+const e=root.querySelector("[data-act=split]");e.textContent=cutted?"Areas":"Clusters";e.title=cutted?"Show the variables that stay joint as areas":splitTitle;e.setAttribute("aria-label",e.title);bar()};
+const tools=document.createElement("div");tools.className="gppl-tools";root.appendChild(tools);
+[["in","+","Zoom in (Ctrl or ⌘ and scroll)"],["out","−","Zoom out"],["fit","Fit","Show the complete model"],["save","↓ SVG","Download the complete picture as an SVG file"],...(parts.length?[["split","Clusters",splitTitle]]:[])].forEach(([act,text,title])=>{
+const e=document.createElement("button");e.dataset.act=act;e.textContent=text;e.title=title;e.setAttribute("aria-label",title);tools.appendChild(e)});
+const b=svg.viewBox.baseVal;const home={x:b.x,y:b.y,w:b.width,h:b.height};let v={...home};
+const height=Math.min(home.h,560);root.style.height=height+"px";root.classList.add("gppl-live");
+const draw=()=>svg.setAttribute("viewBox",[v.x,v.y,v.w,v.h].join(" "));
+const paint=document.createElement("canvas").getContext("2d",{willReadFrequently:true});const page=new AbortController(),watch=[];
+const theme=()=>{if(!root.isConnected){page.abort();watch.forEach(o=>o.disconnect());return}
+paint.fillStyle=getComputedStyle(root.parentElement).color;paint.fillRect(0,0,1,1);const [r,g,b]=paint.getImageData(0,0,1,1).data;root.classList.toggle("gppl-dark",.299*r+.587*g+.114*b>140)};
+const later=()=>{theme();setTimeout(theme,300)};
+theme();addEventListener("load",later,{signal:page.signal});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later,{signal:page.signal});
+[document.documentElement,document.body].forEach(e=>{const o=new MutationObserver(later);o.observe(e,{attributes:true});watch.push(o)});
+const bar=()=>{root.classList.remove("gppl-bar");const t=root.querySelector(".gppl-tools").getBoundingClientRect();if(!t.width)return;const hit=(l,o,r,b)=>r>t.left-6&&l<t.right+6&&b>t.top-6&&o<t.bottom+6;
+const covered=e=>{if(!e.dataset.from){const r=e.getBoundingClientRect();return hit(r.left,r.top,r.right,r.bottom)}const m=e.getScreenCTM(),n=e.getTotalLength();for(let i=0;i<=60;i++){const p=e.getPointAtLength(n*i/60).matrixTransform(m);if(hit(p.x,p.y,p.x,p.y))return true}return false};
+if([...svg.querySelectorAll("g[data-node],text,path[data-from]")].some(covered))root.classList.add("gppl-bar")};
+bar();addEventListener("load",bar,{signal:page.signal});
+const width=root.clientWidth,scale=0.7;if(width&&Math.min(width/home.w,height/home.h)<0.45){v={w:width/scale,h:height/scale,x:0,y:home.y};v.x=home.w<v.w?home.x+(home.w-v.w)/2:home.x;draw()}
+const point=(x,y)=>{const m=svg.getScreenCTM().inverse();return{x:x*m.a+m.e,y:y*m.d+m.f}};
+const zoom=(k,p)=>{const w=Math.min(home.w*4,Math.max(Math.min(home.w/20,(root.clientWidth||home.w)/3),v.w*k));k=w/v.w;v={x:p.x-(p.x-v.x)*k,y:p.y-(p.y-v.y)*k,w:w,h:v.h*k};draw()};
+const center=()=>({x:v.x+v.w/2,y:v.y+v.h/2});
+const save=()=>{const s=svg.cloneNode(true);s.setAttribute("viewBox",[home.x,home.y,home.w,home.h].join(" "));s.setAttribute("width",home.w);s.setAttribute("height",home.h);
+s.style.background="#fff";s.querySelectorAll(".gppl-on").forEach(e=>e.classList.remove("gppl-on"));
+const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"}));
+const a=document.createElement("a");a.href=url;a.download="model.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const act={in:()=>zoom(1/1.3,center()),out:()=>zoom(1.3,center()),fit:()=>{v={...home};draw()},save:save,split:split};
+root.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>act[e.dataset.act]()));
+svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.01),point(e.clientX,e.clientY))},{passive:false});
+svg.addEventListener("dblclick",e=>{e.preventDefault();zoom(e.shiftKey?1.6:1/1.6,point(e.clientX,e.clientY))});
+const fingers=new Map();let dragged=false;
+svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);dragged=true;root.classList.add("gppl-drag")});
+svg.addEventListener("pointermove",e=>{const last=fingers.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(fingers.size===1){const s=svg.getScreenCTM().a;v.x-=(now.x-last.x)/s;v.y-=(now.y-last.y)/s;draw()}
+else{const other=[...fingers].find(([id])=>id!==e.pointerId)[1],far=p=>Math.hypot(p.x-other.x,p.y-other.y);if(far(now)>0)zoom(far(last)/far(now),point((now.x+other.x)/2,(now.y+other.y)/2))}
+fingers.set(e.pointerId,now)});
+const stop=e=>{fingers.delete(e.pointerId);if(!fingers.size){dragged=false;root.classList.remove("gppl-drag")}};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+const move=(x,y)=>()=>{v.x+=x*v.w/10;v.y+=y*v.h/10;draw()};
+const keys={ArrowLeft:move(-1,0),ArrowRight:move(1,0),ArrowUp:move(0,-1),ArrowDown:move(0,1),"+":act.in,"=":act.in,"-":act.out,"0":act.fit};
+svg.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!keys[e.key])return;e.preventDefault();e.stopPropagation();keys[e.key]()});
+const note=document.createElement("div");note.className="gppl-note";note.setAttribute("role","status");root.appendChild(note);
+const tell=text=>{note.textContent=text;note.classList.toggle("gppl-on",!!text)};
+svg.querySelectorAll("[data-mark]").forEach(m=>{const text=m.querySelector("title").textContent;m.setAttribute("tabindex","0");m.setAttribute("role","note");m.setAttribute("aria-label",text);
+m.addEventListener("focus",()=>tell(text));m.addEventListener("blur",()=>tell(""));m.addEventListener("pointerup",()=>tell(text))});
+const nodes=svg.querySelectorAll("[data-node]"),edges=svg.querySelectorAll("[data-from]");
+nodes.forEach(n=>{const i=n.dataset.node;
+n.addEventListener("mouseenter",()=>{if(dragged)return;const on=new Set([i]);edges.forEach(e=>{const t=e.dataset.from===i||e.dataset.to===i;e.classList.toggle("gppl-on",t);if(t){on.add(e.dataset.from);on.add(e.dataset.to)}});nodes.forEach(m=>m.classList.toggle("gppl-on",on.has(m.dataset.node)));root.classList.add("gppl-focus")});
+n.addEventListener("mouseleave",()=>root.classList.remove("gppl-focus"))});
+})();
+</script></div><h2 id="Running-the-simulation"><a class="docs-heading-anchor" href="#Running-the-simulation">Running the simulation</a><a id="Running-the-simulation-1"></a><a class="docs-heading-anchor-permalink" href="#Running-the-simulation" title="Permalink"></a></h2><p>Finally, we can run the whole simulation. We initialize four quantities: the agent&#39;s true position, its belief over the hidden state, the action it will take, and the observation returned by the environment, updating them at each iteration. At each timestep, we run one agent inference and one environment simulation, until the agent reaches the goal state or the time horizon is exhausted.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">function</span> run_stochastic_maze_simulation(; seed, grid, initial_agent_pos)
+    rng = StableRNG(seed)
+    time_horizon = <span class="hljs-number">11</span>
+    n_states = length(grid.indices)
+
+    agent_pos    = initial_agent_pos
+    agent_belief = Categorical(fill(<span class="hljs-number">1.0</span> / n_states, n_states))
+    next_action  = <span class="hljs-literal">nothing</span>
+    observation  = sample_observation(rng, grid, initial_agent_pos)
+
+    episode_data = <span class="hljs-built_in">Dict</span>(
+        <span class="hljs-string">&quot;actions&quot;</span>      =&gt; Direction[],
+        <span class="hljs-string">&quot;states&quot;</span>       =&gt; Coord[],
+        <span class="hljs-string">&quot;observations&quot;</span> =&gt; Coord[],
+        <span class="hljs-string">&quot;seed&quot;</span>         =&gt; seed
+    )
+    push!(episode_data[<span class="hljs-string">&quot;states&quot;</span>], initial_agent_pos)
+    push!(episode_data[<span class="hljs-string">&quot;observations&quot;</span>], observation)
+
+    <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> time_horizon:-<span class="hljs-number">1</span>:<span class="hljs-number">1</span>
+        <span class="hljs-comment"># The agent decides on an action</span>
+        next_action, agent_belief = model_step(
+            grid = grid,
+            observation = observation,
+            current_belief = agent_belief,
+            time_remaining = t,
+            previous_action = next_action
+        )
+
+        <span class="hljs-comment"># The world reacts</span>
+        agent_pos, observation = world_step(rng, grid, agent_pos, next_action)
+
+        push!(episode_data[<span class="hljs-string">&quot;actions&quot;</span>], next_action)
+        push!(episode_data[<span class="hljs-string">&quot;states&quot;</span>], agent_pos)
+        push!(episode_data[<span class="hljs-string">&quot;observations&quot;</span>], observation)
+
+        <span class="hljs-keyword">if</span> agent_pos == grid.goal_state <span class="hljs-keyword">break</span> <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+    episode_data[<span class="hljs-string">&quot;final_state&quot;</span>] = agent_pos
+    episode_data[<span class="hljs-string">&quot;seed&quot;</span>] = seed
+    <span class="hljs-keyword">return</span> episode_data
+<span class="hljs-keyword">end</span>
+
+episode_data = run_stochastic_maze_simulation(seed=<span class="hljs-number">123</span>, grid=example_grid, initial_agent_pos=Coord(<span class="hljs-number">3</span>,<span class="hljs-number">1</span>))
+</code></pre><pre><code class="nohighlight hljs">Dict{String, Any} with 5 entries:
+  &quot;states&quot;       =&gt; CartesianIndex{2}[CartesianIndex(3, 1), CartesianIndex(
+2, 1…
+  &quot;observations&quot; =&gt; CartesianIndex{2}[CartesianIndex(3, 1), CartesianIndex(
+2, 1…
+  &quot;actions&quot;      =&gt; Direction[North, North, East, East, East, East, South, 
+Sout…
+  &quot;seed&quot;         =&gt; 123
+  &quot;final_state&quot;  =&gt; CartesianIndex(3, 5)</code></pre><p>Let&#39;s create an animation to visualize the agent&#39;s trajectory. Modify the grid definition or the agent&#39;s starting position to experiment with different scenarios. Keep in mind that planning has a fixed time horizon, and you might need to increase it to allow the agent to reach the goal safely.</p><pre><code class="language-julia hljs">animation = <span class="hljs-meta">@animate</span> <span class="hljs-keyword">for</span> agent_pos <span class="hljs-keyword">in</span> episode_data[<span class="hljs-string">&quot;states&quot;</span>]
+    depict(example_grid, agent_pos)
+<span class="hljs-keyword">end</span>
+
+gif(animation, <span class="hljs-string">&quot;simulation.gif&quot;</span>, fps=<span class="hljs-number">4</span>, show_msg = <span class="hljs-literal">false</span>);
+</code></pre><p><img src="simulation.gif" alt/></p><hr/><div class="admonition is-info" id="Contributing-ed99edef2eb71018"><header class="admonition-header">Contributing<a class="admonition-anchor" href="#Contributing-ed99edef2eb71018" title="Permalink"></a></header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><div class="admonition is-compat" id="Environment-ff396b893972ebd3"><header class="admonition-header">Environment<a class="admonition-anchor" href="#Environment-ff396b893972ebd3" title="Permalink"></a></header><div class="admonition-body"><p>This example was executed in a clean, isolated environment. Below are the exact package versions used:</p><p>For reproducibility:</p><ul><li>Use the same package versions when running locally</li><li>Report any issues with package compatibility</li></ul></div></div><pre><code class="nohighlight hljs">Status `/tmp/jl_0pngd6/Project.toml`
+⌃ [31c24e10] Distributions v0.25.134
+  [67be3549] LinearCombinations v0.5.1
+⌅ [2ab3a3ac] LogExpFunctions v0.3.29
+  [b98c9c47] Pipe v1.3.0
+  [91a5bcdd] Plots v1.41.11
+  [86711068] RxInfer v6.4.0
+  [860ef19b] StableRNGs v1.1.0
+  [bc48ee85] Tullio v0.3.10
+  [37e2e46d] LinearAlgebra v1.13.0
+Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated`
+</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../drone_dynamics/">« Drone Dynamics</a><a class="docs-footer-nextpage" href="../gp_regression_by_ssm/">Gp Regression By Ssm »</a><div class="flexbox-break"></div><p class="footer-message">Created in <a href="https://biaslab.github.io/">BIASlab</a>, maintained by <a href="https://github.com/ReactiveBayes">ReactiveBayes</a>, powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 25 December 2026 15:33">Friday 25 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

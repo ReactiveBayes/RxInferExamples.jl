@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Bayesian Structured Time Series · RxInfer.jl Examples</title><meta name="title" content="Bayesian Structured Time Series · RxInfer.jl Examples"/><meta property="og:title" content="Bayesian Structured Time Series · RxInfer.jl Examples"/><meta property="twitter:title" content="Bayesian Structured Time Series · RxInfer.jl Examples"/><meta name="description" content="Bayesian Structured Time Series with RxInfer.jl\nThis notebooks covers RxInfer usage in the Bayesian Structured Time Series setting.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="og:description" content="Bayesian Structured Time Series with RxInfer.jl\nThis notebooks covers RxInfer usage in the Bayesian Structured Time Series setting.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="twitter:description" content="Bayesian Structured Time Series with RxInfer.jl\nThis notebooks covers RxInfer usage in the Bayesian Structured Time Series setting.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="og:url" content="https://examples.rxinfer.com/categories/advanced_examples/bayesian_structured_time_series/"/><meta property="twitter:url" content="https://examples.rxinfer.com/categories/advanced_examples/bayesian_structured_time_series/"/><link rel="canonical" href="https://examples.rxinfer.com/categories/advanced_examples/bayesian_structured_time_series/"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-GMFX620VEP"></script><script>  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GMFX620VEP', {'page_path': location.pathname + location.search + location.hash});
+</script><script data-outdated-warner src="../../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../../assets/documenter.js"></script><script src="../../../search_index.js"></script><script src="../../../siteinfo.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../../assets/themeswap.js"></script><link href="../../../assets/theme.css" rel="stylesheet" type="text/css"/><link href="../../../assets/header.css" rel="stylesheet" type="text/css"/><script src="../../../assets/header.js"></script><script src="../../../assets/chat.js"></script><link href="../../../assets/favicon.ico" rel="icon" type="image/x-icon"/>
+    <meta property="og:title" content="Bayesian Structured Time Series - RxInfer Examples">
+    <meta name="description" content="This notebooks covers RxInfer usage in the Bayesian Structured Time Series setting.
+">
+    <meta property="og:description" content="This notebooks covers RxInfer usage in the Bayesian Structured Time Series setting.
+">
+    <meta name="keywords" content="rxinfer, julia, bayesian inference, examples, probabilistic programming, message passing, probabilistic numerics, variational inference, belief propagation, advanced examples, bayesian, time series, structured">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://examples.rxinfer.com/sitemap.xml">
+    </head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../../"><img class="docs-light-only" src="../../../assets/logo.svg" alt="RxInfer.jl Examples logo"/><img class="docs-dark-only" src="../../../assets/logo-dark.svg" alt="RxInfer.jl Examples logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../../../">RxInfer.jl Examples</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../../">Home</a></li><li><a class="tocitem" href="../../../how_to_contribute/">How to contribute</a></li><li><a class="tocitem" href="../../../autogenerated/list_of_examples/">List of Examples</a></li><li><span class="tocitem">Basic Examples</span><ul><li><a class="tocitem" href="../../basic_examples/bayesian_binomial_regression/">Bayesian Binomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_linear_regression/">Bayesian Linear Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_multinomial_regression/">Bayesian Multinomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_networks/">Bayesian Networks</a></li><li><a class="tocitem" href="../../basic_examples/coin_toss_model/">Coin Toss Model</a></li><li><a class="tocitem" href="../../basic_examples/contextual_bandits/">Contextual Bandits</a></li><li><a class="tocitem" href="../../basic_examples/feature_functions_in_bayesian_regression/">Feature Functions In Bayesian Regression</a></li><li><a class="tocitem" href="../../basic_examples/forgetting_factors_for_online_inference/">Forgetting Factors For Online Inference</a></li><li><a class="tocitem" href="../../basic_examples/hidden_markov_model/">Hidden Markov Model</a></li><li><a class="tocitem" href="../../basic_examples/incomplete_data/">Incomplete Data</a></li><li><a class="tocitem" href="../../basic_examples/kalman_filtering_and_smoothing/">Kalman Filtering And Smoothing</a></li><li><a class="tocitem" href="../../basic_examples/pomdp_control/">Pomdp Control</a></li><li><a class="tocitem" href="../../basic_examples/predicting_bike_rental_demand/">Predicting Bike Rental Demand</a></li><li><a class="tocitem" href="../../basic_examples/sentiment_clustering_with_a_custom_text_node/">Sentiment Clustering With A Custom Text Node</a></li><li><a class="tocitem" href="../../basic_examples/t-maze_active_inference/">T-Maze Active Inference</a></li></ul></li><li><span class="tocitem">Advanced Examples</span><ul><li><a class="tocitem" href="../active_inference_mountain_car/">Active Inference Mountain Car</a></li><li><a class="tocitem" href="../assessing_people_skills/">Assessing People Skills</a></li><li><a class="tocitem" href="../autoregressive_active_inference/">Autoregressive Active Inference</a></li><li class="is-active"><a class="tocitem" href>Bayesian Structured Time Series</a><ul class="internal"><li><a class="tocitem" href="#1.-Setup-and-Data-Generation"><span>1. Setup &amp; Data Generation</span></a></li><li><a class="tocitem" href="#2.-The-Gaussian-STS-Model"><span>2. The Gaussian STS Model</span></a></li><li><a class="tocitem" href="#3.-Bonus-Track:-Poisson-Likelihood-(Counting-Tacos)"><span>3. Bonus Track: Poisson Likelihood (Counting Tacos)</span></a></li></ul></li><li><a class="tocitem" href="../chance_constraints/">Chance Constraints</a></li><li><a class="tocitem" href="../conjugate-computational_variational_message_passing/">Conjugate-Computational Variational Message Passing</a></li><li><a class="tocitem" href="../drone_dynamics/">Drone Dynamics</a></li><li><a class="tocitem" href="../efe_minimization_via_message_passing/">Efe Minimization Via Message Passing</a></li><li><a class="tocitem" href="../gp_regression_by_ssm/">Gp Regression By Ssm</a></li><li><a class="tocitem" href="../infinite_data_stream/">Infinite Data Stream</a></li><li><a class="tocitem" href="../integrating_neural_networks_with_flux.jl_and_lux.jl/">Integrating Neural Networks With Flux.Jl And Lux.Jl</a></li><li><a class="tocitem" href="../learning_dynamics_with_vaes/">Learning Dynamics With Vaes</a></li><li><a class="tocitem" href="../multi-agent_trajectory_planning/">Multi-Agent Trajectory Planning</a></li><li><a class="tocitem" href="../nonlinear_sensor_fusion/">Nonlinear Sensor Fusion</a></li><li><a class="tocitem" href="../parameter_optimisation_with_optim.jl/">Parameter Optimisation With Optim.Jl</a></li><li><a class="tocitem" href="../robotic_arm/">Robotic Arm</a></li><li><a class="tocitem" href="../solving_linear_systems_with_message_passing/">Solving Linear Systems With Message Passing</a></li></ul></li><li><span class="tocitem">Making Inference Faster</span><ul><li><a class="tocitem" href="../../making_inference_faster/caching_matrix_factorizations/">Caching Matrix Factorizations</a></li><li><a class="tocitem" href="../../making_inference_faster/compiling_rxinfer_with_reactant/">Compiling Rxinfer With Reactant</a></li><li><a class="tocitem" href="../../making_inference_faster/global_variables_in_custom_rules/">Global Variables In Custom Rules</a></li></ul></li><li><span class="tocitem">Problem Specific</span><ul><li><a class="tocitem" href="../../problem_specific/autoregressive_models/">Autoregressive Models</a></li><li><a class="tocitem" href="../../problem_specific/gamma_mixture/">Gamma Mixture</a></li><li><a class="tocitem" href="../../problem_specific/gaussian_mixture/">Gaussian Mixture</a></li><li><a class="tocitem" href="../../problem_specific/hierarchical_gaussian_filter/">Hierarchical Gaussian Filter</a></li><li><a class="tocitem" href="../../problem_specific/invertible_neural_network_tutorial/">Invertible Neural Network Tutorial</a></li><li><a class="tocitem" href="../../problem_specific/ising_model/">Ising Model</a></li><li><a class="tocitem" href="../../problem_specific/litter_model/">Litter Model</a></li><li><a class="tocitem" href="../../problem_specific/ode_parameter_estimation/">Ode Parameter Estimation</a></li><li><a class="tocitem" href="../../problem_specific/probit_model/">Probit Model</a></li><li><a class="tocitem" href="../../problem_specific/rts_vs_bifm_smoothing/">Rts Vs Bifm Smoothing</a></li><li><a class="tocitem" href="../../problem_specific/simple_nonlinear_node/">Simple Nonlinear Node</a></li><li><a class="tocitem" href="../../problem_specific/structural_dynamics_with_augmented_kalman_filter/">Structural Dynamics With Augmented Kalman Filter</a></li><li><a class="tocitem" href="../../problem_specific/universal_mixtures/">Universal Mixtures</a></li></ul></li><li><span class="tocitem">Universal Inference</span><ul><li><a class="tocitem" href="../../universal_inference/bayesian_neural_network/">Bayesian Neural Network</a></li><li><a class="tocitem" href="../../universal_inference/bioassay_logistic_regression/">Bioassay Logistic Regression</a></li><li><a class="tocitem" href="../../universal_inference/constrained_variables/">Constrained Variables</a></li><li><a class="tocitem" href="../../universal_inference/gaussian_mixture_without_conjugacy/">Gaussian Mixture Without Conjugacy</a></li><li><a class="tocitem" href="../../universal_inference/hierarchical_model/">Hierarchical Model</a></li><li><a class="tocitem" href="../../universal_inference/inference_report/">Inference Report</a></li><li><a class="tocitem" href="../../universal_inference/pendulum_filter_and_smoother/">Pendulum Filter And Smoother</a></li><li><a class="tocitem" href="../../universal_inference/poisson_count_series/">Poisson Count Series</a></li><li><a class="tocitem" href="../../universal_inference/poisson_regression_of_doctor_visits/">Poisson Regression Of Doctor Visits</a></li><li><a class="tocitem" href="../../universal_inference/precision_without_mean_field/">Precision Without Mean Field</a></li><li><a class="tocitem" href="../../universal_inference/stochastic_volatility/">Stochastic Volatility</a></li><li><a class="tocitem" href="../../universal_inference/tracking_with_a_squared-distance_sensor/">Tracking With A Squared-Distance Sensor</a></li></ul></li><li><span class="tocitem">Experimental Examples</span><ul><li><a class="tocitem" href="../../experimental_examples/bayesian_trust_learning/">Bayesian Trust Learning</a></li><li><a class="tocitem" href="../../experimental_examples/latent_vector_autoregressive_model/">Latent Vector Autoregressive Model</a></li><li><a class="tocitem" href="../../experimental_examples/recurrent_switching_linear_dynamical_system/">Recurrent Switching Linear Dynamical System</a></li></ul></li><li><a class="tocitem" href="../../../how_build_works/">How we build the examples</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Advanced Examples</a></li><li class="is-active"><a href>Bayesian Structured Time Series</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Bayesian Structured Time Series</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><div class="admonition is-info" id="Contributing-ed99edef2eb71018"><header class="admonition-header">Contributing<a class="admonition-anchor" href="#Contributing-ed99edef2eb71018" title="Permalink"></a></header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><h1 id="Bayesian-Structured-Time-Series"><a class="docs-heading-anchor" href="#Bayesian-Structured-Time-Series">Bayesian Structured Time Series</a><a id="Bayesian-Structured-Time-Series-1"></a><a class="docs-heading-anchor-permalink" href="#Bayesian-Structured-Time-Series" title="Permalink"></a></h1><h3 id="The-Great-NeurIPS-2025-Taco-Forecast"><a class="docs-heading-anchor" href="#The-Great-NeurIPS-2025-Taco-Forecast">The Great NeurIPS 2025 Taco Forecast 🌮</a><a id="The-Great-NeurIPS-2025-Taco-Forecast-1"></a><a class="docs-heading-anchor-permalink" href="#The-Great-NeurIPS-2025-Taco-Forecast" title="Permalink"></a></h3><p><strong>Location</strong>: San Diego, CA <strong>Objective</strong>: Decompose the latent drivers of Al Pastor consumption.</p><p>Welcome to San Diego! You are attending <strong>NeurIPS 2025</strong>. Between the Deep Learning keynotes and the poster sessions, there is one variable that dominates the conference dynamics: <strong>The hunger for Tacos.</strong></p><p>We suspect that local weather plays a role (San Diegans are notoriously sensitive to the cold), but it implies only part of the story. There are hidden rhythms—weekly cycles, trend shifts, and random shocks—that govern the lines at the taqueria.</p><p>In this notebook, we will build a <strong>Bayesian Structured Time Series (STS)</strong> model using <code>RxInfer.jl</code> to predict this demand.</p><p>This notebook is inspired by the excellent STS repository from <a href="https://github.com/probml/sts-jax">here (sts-jax)</a>.</p><p>We are going to extend it by <strong>treating the transition dynamics matrix</strong> (which governs the frequency and damping of these cycles) as a collection of <strong>unknown random variables</strong> and learn them simultaneously with the states. Instead of hard-coding &quot;Taco Tuesday&quot; to exactly 7 days, we let the model discover the rhythm.</p><h2 id="1.-Setup-and-Data-Generation"><a class="docs-heading-anchor" href="#1.-Setup-and-Data-Generation">1. Setup &amp; Data Generation</a><a id="1.-Setup-and-Data-Generation-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Setup-and-Data-Generation" title="Permalink"></a></h2><p>We need <code>RxInfer</code> for the probabilistic inference. To ground our simulation in reality we use a pre-downloaded snapshot of real San Diego weather data (originally fetched from <a href="https://open-meteo.com/">open-meteo</a>), which ships with this example so the notebook stays fully reproducible and offline.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">using</span> RxInfer, ContinuousTransitionMessagePassingRules, LinearAlgebra, Statistics, Plots, StableRNGs
+<span class="hljs-keyword">using</span> CSV, DataFrames, Dates, Random, Distributions
+
+theme(:wong)
+
+rng = StableRNG(<span class="hljs-number">42</span>)
+
+println(<span class="hljs-string">&quot;Libraries loaded. Preparation for consumption initiated.&quot;</span>)
+</code></pre><pre><code class="nohighlight hljs">Libraries loaded. Preparation for consumption initiated.</code></pre><h3 id="The-Data:-&quot;World-Knowledge&quot;-Logic"><a class="docs-heading-anchor" href="#The-Data:-&quot;World-Knowledge&quot;-Logic">The Data: &quot;World Knowledge&quot; Logic</a><a id="The-Data:-&quot;World-Knowledge&quot;-Logic-1"></a><a class="docs-heading-anchor-permalink" href="#The-Data:-&quot;World-Knowledge&quot;-Logic" title="Permalink"></a></h3><p>We don&#39;t have the actual sales ledger from the taqueria yet, so we will generate a <strong>Taco Demand Index</strong> based on real weather history and some &quot;World Knowledge&quot; assumptions:</p><ol><li><strong>The Patio Curve:</strong> Humans prefer eating tacos outside at 72°F.</li><li><strong>The Rain Penalty:</strong> Rain kills the vibe.</li><li><strong>The Calendar:</strong> Tuesdays and Weekends imply higher demand.</li></ol><pre><code class="language-julia hljs"><span class="hljs-comment"># We load a pre-downloaded snapshot of San Diego weather (open-meteo) that ships with this</span>
+<span class="hljs-comment"># example. This keeps the notebook fully reproducible and offline. The snapshot was fetched once</span>
+<span class="hljs-comment"># with the open-meteo Archive API for `lat=32.7157, lon=-117.1611` over a 3-year window; nulls</span>
+<span class="hljs-comment"># returned by the API were cleaned (temperature linearly interpolated, rain filled with 0.0).</span>
+<span class="hljs-comment"># To regenerate it against fresh data, re-run the fetch and overwrite `weather_history.csv`.</span>
+<span class="hljs-keyword">function</span> load_real_weather()
+    println(<span class="hljs-string">&quot;📂 Loading San Diego Weather snapshot...&quot;</span>)
+    <span class="hljs-keyword">return</span> CSV.read(joinpath(<span class="hljs-meta">@__DIR__</span>, <span class="hljs-string">&quot;weather_history.csv&quot;</span>), DataFrame; types = <span class="hljs-built_in">Dict</span>(:Date =&gt; Date))
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-comment"># Feel free to change the logic or use real data (please share!)</span>
+<span class="hljs-keyword">function</span> calculate_taco_demand(df_weather::DataFrame; 
+                                   <span class="hljs-comment"># 1. Define &quot;True&quot; Parameters</span>
+                                   β_true = <span class="hljs-number">2.0</span>,           <span class="hljs-comment"># Temp coefficient</span>
+                                   σ_obs  = <span class="hljs-number">5.0</span>,           <span class="hljs-comment"># Measurement noise (epsilon)</span>
+                                   
+                                   <span class="hljs-comment"># 2. Process Noise Variances (The &quot;Jitter&quot; of the states)</span>
+                                   σ_level  = <span class="hljs-number">0.5</span>,         <span class="hljs-comment"># Trend wobble</span>
+                                   σ_daily  = <span class="hljs-number">1.0</span>,         <span class="hljs-comment"># Daily cycle wobble</span>
+                                   σ_weekly = <span class="hljs-number">0.8</span>,         <span class="hljs-comment"># Weekly cycle wobble</span>
+                                   σ_ar     = <span class="hljs-number">2.0</span>,         <span class="hljs-comment"># AR residual noise</span>
+                                   
+                                   <span class="hljs-comment"># 3. Cycle Dynamics (Damping &amp; Frequency)</span>
+                                   <span class="hljs-comment"># We pick reasonable &quot;Physics&quot; for the cycles</span>
+                                   damp_daily = <span class="hljs-number">0.99</span>, freq_daily = <span class="hljs-number">2</span><span class="hljs-literal">π</span>/<span class="hljs-number">1</span>,  
+                                   damp_week  = <span class="hljs-number">0.98</span>, freq_week  = <span class="hljs-number">2</span><span class="hljs-literal">π</span>/<span class="hljs-number">7</span>,
+                                   rho_ar     = <span class="hljs-number">0.7</span>)
+    
+    <span class="hljs-comment"># --- A. Construct Matrices ---</span>
+    
+    <span class="hljs-comment"># State Dimensions: [Level, DailyCos, DailySin, WeeklyCos, WeeklySin, AR]</span>
+    D = <span class="hljs-number">6</span> 
+    
+    <span class="hljs-comment"># R Matrix: Maps 4 noise sources to 6 states</span>
+    R = [<span class="hljs-number">1.0</span> <span class="hljs-number">0.0</span> <span class="hljs-number">0.0</span> <span class="hljs-number">0.0</span>;
+         <span class="hljs-number">0.0</span> <span class="hljs-number">1.0</span> <span class="hljs-number">0.0</span> <span class="hljs-number">0.0</span>;
+         <span class="hljs-number">0.0</span> <span class="hljs-number">0.0</span> <span class="hljs-number">0.0</span> <span class="hljs-number">0.0</span>; <span class="hljs-comment"># Sine component gets no direct noise (deterministic rotation)</span>
+         <span class="hljs-number">0.0</span> <span class="hljs-number">0.0</span> <span class="hljs-number">1.0</span> <span class="hljs-number">0.0</span>;
+         <span class="hljs-number">0.0</span> <span class="hljs-number">0.0</span> <span class="hljs-number">0.0</span> <span class="hljs-number">0.0</span>; <span class="hljs-comment"># Sine component gets no direct noise</span>
+         <span class="hljs-number">0.0</span> <span class="hljs-number">0.0</span> <span class="hljs-number">0.0</span> <span class="hljs-number">1.0</span>]
+
+    <span class="hljs-comment"># Q Matrix: Covariance of Process Noise eta</span>
+    Q_diag = [σ_level^<span class="hljs-number">2</span>, σ_daily^<span class="hljs-number">2</span>, σ_weekly^<span class="hljs-number">2</span>, σ_ar^<span class="hljs-number">2</span>]
+    dist_η = MvNormal(zeros(<span class="hljs-number">4</span>), diagm(Q_diag))
+
+    <span class="hljs-comment"># H Matrix: Observation Selection</span>
+    H = [<span class="hljs-number">1.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">1.0</span>]
+
+    <span class="hljs-comment"># F Matrix: Transition Dynamics</span>
+    <span class="hljs-comment"># We build the rotation blocks manually for the &quot;True&quot; simulation</span>
+    F = zeros(D, D)
+    F[<span class="hljs-number">1</span>,<span class="hljs-number">1</span>] = <span class="hljs-number">1.0</span> <span class="hljs-comment"># Random Walk Trend</span>
+    
+    <span class="hljs-comment"># Daily Block</span>
+    F[<span class="hljs-number">2</span>,<span class="hljs-number">2</span>] = damp_daily * cos(freq_daily); F[<span class="hljs-number">2</span>,<span class="hljs-number">3</span>] = damp_daily * sin(freq_daily)
+    F[<span class="hljs-number">3</span>,<span class="hljs-number">2</span>] = -damp_daily * sin(freq_daily); F[<span class="hljs-number">3</span>,<span class="hljs-number">3</span>] = damp_daily * cos(freq_daily)
+    
+    <span class="hljs-comment"># Weekly Block</span>
+    F[<span class="hljs-number">4</span>,<span class="hljs-number">4</span>] = damp_week * cos(freq_week); F[<span class="hljs-number">4</span>,<span class="hljs-number">5</span>] = damp_week * sin(freq_week)
+    F[<span class="hljs-number">5</span>,<span class="hljs-number">4</span>] = -damp_week * sin(freq_week); F[<span class="hljs-number">5</span>,<span class="hljs-number">5</span>] = damp_week * cos(freq_week)
+    
+    <span class="hljs-comment"># AR Block</span>
+    F[<span class="hljs-number">6</span>,<span class="hljs-number">6</span>] = rho_ar
+
+    <span class="hljs-comment"># --- B. Simulation Loop ---</span>
+    
+    n_steps = size(df_weather, <span class="hljs-number">1</span>)
+    
+    <span class="hljs-comment"># Storage</span>
+    z_history = zeros(D, n_steps)
+    y_history = zeros(n_steps)
+    
+    <span class="hljs-comment"># Initial State z_0</span>
+    <span class="hljs-comment"># [Level=150, Daily=10, DailySin=0, Weekly=20, WeeklySin=0, AR=0]</span>
+    z_current = [<span class="hljs-number">150.0</span>, <span class="hljs-number">10.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">20.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>]
+    
+    <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> <span class="hljs-number">1</span>:n_steps
+        <span class="hljs-comment"># 1. Sample Noise</span>
+        η_t = rand(rng, dist_η)       <span class="hljs-comment"># Process Noise</span>
+        ϵ_t = randn(rng) * σ_obs    <span class="hljs-comment"># Measurement Noise</span>
+        
+        <span class="hljs-comment"># 2. State Transition: z(t) = F * z(t-1) + R * η</span>
+        <span class="hljs-comment"># Note: In the formula z(t+1) depends on z(t), here we update step-by-step</span>
+        z_new = F * z_current + R * η_t
+        
+        <span class="hljs-comment"># 3. Regression Component: x(t)&#x27; * beta</span>
+        <span class="hljs-comment"># Center temp at 72F (Patio curve proxy) just for linearity</span>
+        temp_effect = (df_weather.Max_Temp_F[t] - <span class="hljs-number">72.0</span>) * β_true
+        
+        <span class="hljs-comment"># 4. Observation: y(t) = H * z(t) + Regression + epsilon</span>
+        y_val = dot(H, z_new) + temp_effect + ϵ_t
+        
+        <span class="hljs-comment"># Store &amp; Update</span>
+        z_history[:, t] = z_new
+        y_history[t]    = y_val
+        z_current       = z_new
+    <span class="hljs-keyword">end</span>
+    
+    df_out = deepcopy(df_weather)
+    df_out.Taco_Demand_Index = round.(y_history, digits=<span class="hljs-number">1</span>)
+    
+    <span class="hljs-keyword">return</span> df_out
+<span class="hljs-keyword">end</span>
+
+df_weather_history = load_real_weather()
+df_history = calculate_taco_demand(deepcopy(df_weather_history))
+demand = df_history.Taco_Demand_Index
+temperature = df_history.Max_Temp_F
+dates = df_history.Date
+
+<span class="hljs-comment"># Reference &quot;today&quot; for plotting: the last day covered by the historical snapshot.</span>
+REFERENCE_DATE = last(dates)
+
+<span class="hljs-comment"># Split Train/Test</span>
+n_total = length(demand)
+n_predict = round(<span class="hljs-built_in">Int</span>, n_total * <span class="hljs-number">0.1</span>) <span class="hljs-comment"># Holdout 10% of data</span>
+n_train = n_total - n_predict
+
+println(<span class="hljs-string">&quot;Data Ready. Training on <span class="hljs-variable">$n_train</span> days.&quot;</span>)
+p1 = plot(dates[<span class="hljs-number">1</span>:n_train], demand[<span class="hljs-number">1</span>:n_train], label=<span class="hljs-string">&quot;Observed Demand&quot;</span>, title=<span class="hljs-string">&quot;Taco Demand Index&quot;</span>, color=:gray)
+p2 = plot(dates[<span class="hljs-number">1</span>:n_train], temperature[<span class="hljs-number">1</span>:n_train], label=<span class="hljs-string">&quot;Temperature&quot;</span>, color=:red)
+plot(p1, p2, layout=(<span class="hljs-number">2</span>,<span class="hljs-number">1</span>), size=(<span class="hljs-number">1000</span>, <span class="hljs-number">600</span>))
+</code></pre><pre><code class="nohighlight hljs">📂 Loading San Diego Weather snapshot...
+Data Ready. Training on 987 days.</code></pre><p><img src="Bayesian Structured Time Series_2_1.png" alt/></p><h2 id="2.-The-Gaussian-STS-Model"><a class="docs-heading-anchor" href="#2.-The-Gaussian-STS-Model">2. The Gaussian STS Model</a><a id="2.-The-Gaussian-STS-Model-1"></a><a class="docs-heading-anchor-permalink" href="#2.-The-Gaussian-STS-Model" title="Permalink"></a></h2><p>We define a State Space Model (SSM) with the following full formulation:</p><p class="math-container">\[y_t = H_t z_t + x_t^T \beta + \epsilon_t, \quad \epsilon_t \sim N(0, \sigma_t^2)\]</p><p class="math-container">\[z_{t+1} = F_t z_t + R_t \eta_t, \quad \eta_t \sim N(0, Q_t)\]</p><h3 id="The-Latent-Dynamics"><a class="docs-heading-anchor" href="#The-Latent-Dynamics">The Latent Dynamics</a><a id="The-Latent-Dynamics-1"></a><a class="docs-heading-anchor-permalink" href="#The-Latent-Dynamics" title="Permalink"></a></h3><p>Our state vector <span>$z_t$</span> has dimension <span>$D=6$</span>, representing: <code>[Level, Daily_Cos, Daily_Sin, Weekly_Cos, Weekly_Sin, AR_Residual]</code></p><h4 id="a.-The-Transition-Matrix-(F)"><a class="docs-heading-anchor" href="#a.-The-Transition-Matrix-(F)">a. The Transition Matrix (<span>$F$</span>)</a><a id="a.-The-Transition-Matrix-(F)-1"></a><a class="docs-heading-anchor-permalink" href="#a.-The-Transition-Matrix-(F)" title="Permalink"></a></h4><p>The transition matrix <span>$F$</span> is constructed from <strong>5 non-zero learnable components</strong> (parameters), which we infer from data. These aren&#39;t just static numbers; they represent the physics of seasonality:</p><ul><li><p class="math-container">\[F_1, F_2\]</p>: Control the <strong>damping</strong> and <strong>rotation frequency</strong> of the <strong>Daily</strong> cycle.</li><li><p class="math-container">\[F_3, F_4\]</p>: Control the <strong>damping</strong> and <strong>rotation frequency</strong> of the <strong>Weekly</strong> cycle.</li><li><p class="math-container">\[F_5\]</p>: Controls the decay rate of the <strong>Autoregressive (AR)</strong> trend.</li></ul><p><span>$F(\theta) = \begin{pmatrix}   1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+  0 &amp; F_1 &amp; F_2 &amp; 0 &amp; 0 &amp; 0 \\
+  0 &amp; -F_2 &amp; F_1 &amp; 0 &amp; 0 &amp; 0 \\
+  0 &amp; 0 &amp; 0 &amp; F_3 &amp; F_4 &amp; 0 \\
+  0 &amp; 0 &amp; 0 &amp; -F_4 &amp; F_3 &amp; 0 \\
+  0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; F_5   \end{pmatrix}$</span></p><h4 id="b.-The-Selection-Matrix-(R)"><a class="docs-heading-anchor" href="#b.-The-Selection-Matrix-(R)">b. The Selection Matrix (<span>$R$</span>)</a><a id="b.-The-Selection-Matrix-(R)-1"></a><a class="docs-heading-anchor-permalink" href="#b.-The-Selection-Matrix-(R)" title="Permalink"></a></h4><p class="math-container">\[R\]</p><p>is a selection matrix, which is a subset of columns of the base vector <span>$e_i$</span>. It acts as a bridge, converting the non-singular covariance matrix <span>$Q_t$</span> (of the lower-dimensional noise <span>$\eta_t$</span>) into the (possibly singular) covariance matrix of the latent state <span>$z_t$</span>.</p><p>In our case, we have 4 sources of noise driving 6 states (Level, Daily Base, Weekly Base, AR), so <span>$R$</span> maps <span>$\mathbb{R}^4 \to \mathbb{R}^6$</span>.</p><pre><code class="language-julia hljs"><span class="hljs-comment"># State Dimension</span>
+D = <span class="hljs-number">6</span>
+<span class="hljs-comment"># Observation Matrix: We sum Level(1) + Daily(2) + Weekly(4) + AR(6)</span>
+H_vec = [<span class="hljs-number">1.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.0</span>, <span class="hljs-number">1.0</span>]
+
+<span class="hljs-comment"># Transition Function: Dynamically builds M based on parameter F</span>
+<span class="hljs-keyword">function</span> transition(F)
+    FT = eltype(F)
+    M = zeros(FT, <span class="hljs-number">6</span>, <span class="hljs-number">6</span>)
+    M[<span class="hljs-number">1</span>,<span class="hljs-number">1</span>] = one(FT) <span class="hljs-comment"># Random Walk Trend</span>
+    
+    <span class="hljs-comment"># Daily Block (Rotation Matrix)</span>
+    M[<span class="hljs-number">2</span>,<span class="hljs-number">2</span>] = F[<span class="hljs-number">1</span>]; M[<span class="hljs-number">2</span>,<span class="hljs-number">3</span>] = F[<span class="hljs-number">2</span>]; 
+    M[<span class="hljs-number">3</span>,<span class="hljs-number">2</span>] = -F[<span class="hljs-number">2</span>]; M[<span class="hljs-number">3</span>,<span class="hljs-number">3</span>] = F[<span class="hljs-number">1</span>]
+    
+    <span class="hljs-comment"># Weekly Block (Rotation Matrix)</span>
+    M[<span class="hljs-number">4</span>,<span class="hljs-number">4</span>] = F[<span class="hljs-number">3</span>]; M[<span class="hljs-number">4</span>,<span class="hljs-number">5</span>] = F[<span class="hljs-number">4</span>]; 
+    M[<span class="hljs-number">5</span>,<span class="hljs-number">4</span>] = -F[<span class="hljs-number">4</span>]; M[<span class="hljs-number">5</span>,<span class="hljs-number">5</span>] = F[<span class="hljs-number">3</span>]
+    
+    <span class="hljs-comment"># AR Block</span>
+    M[<span class="hljs-number">6</span>,<span class="hljs-number">6</span>] = F[<span class="hljs-number">5</span>]
+    <span class="hljs-keyword">return</span> M
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">transition (generic function with 1 method)</code></pre><pre><code class="language-julia hljs"><span class="hljs-comment"># The Gaussian STS Model</span>
+<span class="hljs-meta">@model</span> <span class="hljs-keyword">function</span> rxsts(H, X, y, R, priors)
+    <span class="hljs-comment"># Hyperparameters</span>
+    τy    ~ priors[:τy]
+    β     ~ priors[:β]
+    <span class="hljs-comment"># Prior for the covariance matrix Q</span>
+    Q     ~ Wishart(priors[:Q].df, priors[:Q].S)
+    zprev ~ priors[:z0]
+    F     ~ priors[:F] <span class="hljs-comment"># Learning the 5 non-zero components</span>
+    
+    <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> eachindex(y)
+        <span class="hljs-comment"># Process Noise sampled FRESH at every step</span>
+        η[t] ~ MvNormal(mean=zeros(<span class="hljs-number">4</span>), precision=Q)
+        <span class="hljs-comment"># 1. State Transition</span>
+        <span class="hljs-comment"># We use ContinuousTransition because M depends on the random variable F</span>
+        z_mean[t] ~ ContinuousTransition(zprev, F, diageye(D)) <span class="hljs-comment"># z₁[t] := F * z₁[t-1]</span>
+        <span class="hljs-comment"># Map the 4D noise to 6D state</span>
+        z_shock[t] ~ R * η[t]
+
+        <span class="hljs-comment"># Combine: Next State = (F * Prev) + (R * Noise)</span>
+        z[t]  ~ z_mean[t] + z_shock[t]
+        
+        <span class="hljs-comment"># 2. Observation</span>
+        μ[t]  ~ dot(H, z[t]) + dot(X[t], β)
+        y[t]  ~ Normal(mean = μ[t], precision = τy)
+        
+        zprev = z[t]
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="language-julia hljs"><span class="hljs-comment"># Constraints &amp; Algorithm</span>
+<span class="hljs-meta">@constraints</span> <span class="hljs-keyword">function</span> rxsts_constraints()
+    q(z, z_mean, z_shock, zprev, F, Q, η, μ, y, τy, β) = q(z, z_mean, z_shock, zprev,μ, y, β, η)q(F)q(Q)q(τy)
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-meta">@algorithm</span> <span class="hljs-keyword">function</span> rxsts_algorithm()
+    ContinuousTransition() -&gt; CTVMP(transition)
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">rxsts_algorithm (generic function with 1 method)</code></pre><h3 id="Inference"><a class="docs-heading-anchor" href="#Inference">Inference</a><a id="Inference-1"></a><a class="docs-heading-anchor-permalink" href="#Inference" title="Permalink"></a></h3><p>We prepare the priors and the <span>$R$</span> matrix. Note that we center the temperature data (Regressors <code>X</code>) so the <span>$\beta$</span> coefficient is interpretable as deviation from the mean.</p><pre><code class="language-julia hljs"><span class="hljs-comment"># R Matrix: Selection matrix mapping noise to specific states</span>
+<span class="hljs-comment"># Indices 1(Level), 2(Daily), 4(Weekly), 6(AR) get noise.</span>
+R = [<span class="hljs-number">1</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span>; 
+     <span class="hljs-number">0</span> <span class="hljs-number">1</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span>; 
+     <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span>; 
+     <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">1</span> <span class="hljs-number">0</span>; 
+     <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span>; 
+     <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">1</span>]
+
+<span class="hljs-comment"># Data Prep</span>
+X_input = [[temp] <span class="hljs-keyword">for</span> temp <span class="hljs-keyword">in</span> temperature]
+y_input = [demand[<span class="hljs-number">1</span>:n_train]; fill(<span class="hljs-literal">missing</span>, n_predict)]
+
+priors = <span class="hljs-built_in">Dict</span>(
+    :τy =&gt; GammaShapeRate(<span class="hljs-number">10.0</span>, <span class="hljs-number">1.0</span>),
+    :β  =&gt; MvNormalMeanPrecision(zeros(<span class="hljs-number">1</span>), diageye(<span class="hljs-number">1</span>)),
+    :z0 =&gt; MvNormalMeanPrecision(ones(D), diageye(D)),
+    :F  =&gt; MvNormalMeanPrecision(randn(rng, <span class="hljs-number">5</span>), diageye(<span class="hljs-number">5</span>)),
+    :Q  =&gt; Wishart(<span class="hljs-number">6</span>, diagm([<span class="hljs-number">1.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">1.0</span>])),
+    :η  =&gt; MvNormalMeanPrecision(zeros(<span class="hljs-number">4</span>), diageye(<span class="hljs-number">4</span>))
+)
+
+<span class="hljs-meta">@initialization</span> <span class="hljs-keyword">function</span> rxsts_init(priors)
+    q(F)  = priors[:F]
+    q(Q)  = priors[:Q]
+    q(τy) = priors[:τy]
+    μ(z)  = priors[:z0]
+
+<span class="hljs-keyword">end</span>
+
+results = infer(
+    model = rxsts(H=H_vec, X=X_input, R=R, priors=priors),
+    data = (y = y_input,),
+    constraints = rxsts_constraints(),
+    algorithm = rxsts_algorithm(),
+    initialization = rxsts_init(priors),
+    options = (limit_stack_depth = <span class="hljs-number">100</span>,),
+    returnvars = KeepLast(),
+    iterations = <span class="hljs-number">15</span>, <span class="hljs-comment"># VMP Iterations</span>
+    showprogress = <span class="hljs-literal">true</span>
+)
+</code></pre><pre><code class="nohighlight hljs">Inference results:
+  Posteriors       | available for (z_shock, μ, F, τy, Q, z, β, η, zprev, z
+_mean)
+  Predictions      | available for (y)</code></pre><p>This is the structure of <code>rxsts</code>:</p><pre><code class="language-julia hljs">results.model.structure
+</code></pre><div class="gppl-view" id="gppl-view-0-51f41edd0f80e442"><style>.gppl-view{position:relative;border:1px solid #d0d7de;border-radius:8px;background:#fff;overflow:hidden;max-width:100%}
+.gppl-view svg,.gppl-view img{display:block;max-width:100%;margin:0 auto}
+.gppl-view.gppl-live svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gppl-view.gppl-drag svg{cursor:grabbing}
+.gppl-view .gppl-tools{display:none;position:absolute;top:8px;right:8px;gap:4px}
+.gppl-view.gppl-live .gppl-tools{display:flex}
+.gppl-view.gppl-bar{padding-top:40px}
+.gppl-view svg:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+.gppl-view .gppl-note{display:none;position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px}
+.gppl-view .gppl-note.gppl-on{display:block}
+.gppl-view .gppl-tools button{all:unset;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;text-align:center;line-height:26px;font:14px/26px system-ui,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer}
+.gppl-view .gppl-tools button:hover{background:#eaeef2}
+.gppl-view .gppl-tools button:focus-visible{outline:2px solid #0969da}
+.gppl-view [data-node],.gppl-view [data-from]{transition:opacity .12s}
+.gppl-view.gppl-focus [data-node]:not(.gppl-on),.gppl-view.gppl-focus [data-from]:not(.gppl-on){opacity:.18}
+.gppl-view.gppl-dark{background:#0d1117;border-color:#30363d}
+.gppl-dark .gppl-note{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button:hover{background:#30363d}
+.gppl-dark svg [fill="#ffffff"]:not(text){fill:#0d1117}
+.gppl-dark svg [stroke="#ffffff"]{stroke:#0d1117}
+.gppl-dark svg [fill="#ddf4ff"]{fill:#0c2d4a}
+.gppl-dark svg [stroke="#0969da"]{stroke:#4493f8}
+.gppl-dark svg [fill="#d0d7de"]{fill:#3d444d}
+.gppl-dark svg [stroke="#1f2328"]{stroke:#c9d1d9}
+.gppl-dark svg [fill="#1f2328"]{fill:#e6edf3}
+.gppl-dark svg [fill="#57606a"]{fill:#9198a1}
+.gppl-dark svg [stroke="#8d96a0"]{stroke:#656c76}
+.gppl-dark svg [stroke="#6e7781"]{stroke:#8b949e}
+.gppl-dark svg [fill="#6e7781"]{fill:#8b949e}
+.gppl-dark svg [stroke="#8250df"]{stroke:#ab7df8}
+.gppl-dark svg [fill="#8250df"]{fill:#ab7df8}
+.gppl-dark svg [fill="#fff1e5"]{fill:#4a2a10}
+.gppl-dark svg [fill="#bc4c00"]{fill:#ffa657}
+.gppl-dark svg [stroke="#bc4c00"]{stroke:#ffa657}
+.gppl-dark svg [fill="#ffeff7"]{fill:#42182f}
+.gppl-dark svg [fill="#bf3989"]{fill:#ff8bc7}
+.gppl-dark svg [stroke="#bf3989"]{stroke:#ff8bc7}
+.gppl-dark svg [stroke="#1a7f37"]{stroke:#3fb950}
+.gppl-dark svg [fill="#1a7f37"]{fill:#3fb950}
+.gppl-dark svg [fill="#0a5cff"]{fill:#5b93ff}
+.gppl-dark svg [stroke="#0a5cff"]{stroke:#5b93ff}
+.gppl-dark svg [fill="#e6261f"]{fill:#ff6a61}
+.gppl-dark svg [stroke="#e6261f"]{stroke:#ff6a61}
+.gppl-dark svg [fill="#00915a"]{fill:#35c488}
+.gppl-dark svg [stroke="#00915a"]{stroke:#35c488}
+.gppl-dark svg [fill="#c47f00"]{fill:#ffb400}
+.gppl-dark svg [stroke="#c47f00"]{stroke:#ffb400}
+.gppl-dark svg [fill="#8a3ffc"]{fill:#b58cff}
+.gppl-dark svg [stroke="#8a3ffc"]{stroke:#b58cff}
+.gppl-dark svg [fill="#00889e"]{fill:#3cc7dd}
+.gppl-dark svg [stroke="#00889e"]{stroke:#3cc7dd}
+</style><img alt="The structure of the model" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTExLjkiIGhlaWdodD0iMTU4My4wIiB2aWV3Qm94PSItNDY0LjAgLTIyLjAgMTExMS45IDE1ODMuMCIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxTRk1vbm8tUmVndWxhcixNZW5sbyxtb25vc3BhY2UiPjxyZWN0IHg9Ii00NjQuMCIgeT0iLTIyLjAiIHdpZHRoPSIxMTExLjkiIGhlaWdodD0iMTU4My4wIiBmaWxsPSIjZmZmZmZmIi8+PGRlZnM+PG1hcmtlciBpZD0iZ3BwbC1hcnJvdyIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjNmU3NzgxIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1lYXJsaWVyIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiM4MjUwZGYiLz48L21hcmtlcj48bWFya2VyIGlkPSJncHBsLWxpbmsiIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzFhN2YzNyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImdwcGwtYXJlYS0wYTVjZmYiIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSIzLjQiIG1hcmtlckhlaWdodD0iMy40IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiMwYTVjZmYiLz48L21hcmtlcj48bWFya2VyIGlkPSJncHBsLWFyZWEtZTYyNjFmIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iMy40IiBtYXJrZXJIZWlnaHQ9IjMuNCIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjZTYyNjFmIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1hcmVhLTAwOTE1YSIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjMuNCIgbWFya2VySGVpZ2h0PSIzLjQiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzAwOTE1YSIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImdwcGwtYXJlYS1jNDdmMDAiIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSIzLjQiIG1hcmtlckhlaWdodD0iMy40IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiNjNDdmMDAiLz48L21hcmtlcj48L2RlZnM+PHJlY3QgeD0iLTQwNC4wIiB5PSIxOTIuMCIgd2lkdGg9IjkzMC40IiBoZWlnaHQ9IjEzNDcuMCIgcng9IjgiIGZpbGw9IiM4MjUwZGYiIGZpbGwtb3BhY2l0eT0iMC4wNSIgc3Ryb2tlPSIjODI1MGRmIiBzdHJva2Utb3BhY2l0eT0iMC41Ii8+PGcgZGF0YS1jb25zdHJhaW50cz0iYXJlYXMiIG9wYWNpdHk9IjAuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGE1Y2ZmIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjM3MS42IiB5PSIxMTQuMCIgd2lkdGg9IjY0LjAiIGhlaWdodD0iNTAuMCIgcng9IjI0LjAiIGZpbGw9IiMwYTVjZmYiIHN0cm9rZT0ibm9uZSIvPjwvZz48ZyBkYXRhLWNvbnN0cmFpbnRzPSJhcmVhcyIgb3BhY2l0eT0iMC4yIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNDQxLjYiIHk9IjExNC4wIiB3aWR0aD0iNjQuMCIgaGVpZ2h0PSI1MC4wIiByeD0iMjQuMCIgZmlsbD0iI2U2MjYxZiIgc3Ryb2tlPSJub25lIi8+PHJlY3QgeD0iLTI0NS4wIiB5PSIxMTQuMCIgd2lkdGg9IjgwLjYiIGhlaWdodD0iNTAuMCIgcng9IjI0LjAiIGZpbGw9IiNlNjI2MWYiIHN0cm9rZT0ibm9uZSIvPjxyZWN0IHg9IjE4OC40IiB5PSIzNDguMCIgd2lkdGg9IjEwMS42IiBoZWlnaHQ9IjY0LjAiIHJ4PSIyNC4wIiBmaWxsPSIjZTYyNjFmIiBzdHJva2U9Im5vbmUiLz48cmVjdCB4PSI1NC43IiB5PSI3NTEuMCIgd2lkdGg9IjEzMy43IiBoZWlnaHQ9IjY0LjAiIHJ4PSIyNC4wIiBmaWxsPSIjZTYyNjFmIiBzdHJva2U9Im5vbmUiLz48cmVjdCB4PSIxNjkuNyIgeT0iNTk2LjAiIHdpZHRoPSIxNDAuMSIgaGVpZ2h0PSI2NC4wIiByeD0iMjQuMCIgZmlsbD0iI2U2MjYxZiIgc3Ryb2tlPSJub25lIi8+PHJlY3QgeD0iMzA0LjgiIHk9Ijc1MS4wIiB3aWR0aD0iMTAxLjYiIGhlaWdodD0iNjQuMCIgcng9IjI0LjAiIGZpbGw9IiNlNjI2MWYiIHN0cm9rZT0ibm9uZSIvPjxyZWN0IHg9IjM4Ni45IiB5PSIxMjIzLjAiIHdpZHRoPSIxMDEuNiIgaGVpZ2h0PSI2NC4wIiByeD0iMjQuMCIgZmlsbD0iI2U2MjYxZiIgc3Ryb2tlPSJub25lIi8+PHJlY3QgeD0iNDA4LjQiIHk9IjEwMTkuMCIgd2lkdGg9IjM0LjAiIGhlaWdodD0iMzQuMCIgcng9IjE3LjAiIGZpbGw9IiNlNjI2MWYiIHN0cm9rZT0ibm9uZSIvPjxyZWN0IHg9IjQzOS4wIiB5PSIzNjMuMCIgd2lkdGg9IjM0LjAiIGhlaWdodD0iMzQuMCIgcng9IjE3LjAiIGZpbGw9IiNlNjI2MWYiIHN0cm9rZT0ibm9uZSIvPjxyZWN0IHg9Ii00MDAuMCIgeT0iNzU4LjAiIHdpZHRoPSIxMDIuNiIgaGVpZ2h0PSI1MC4wIiByeD0iMjQuMCIgZmlsbD0iI2U2MjYxZiIgc3Ryb2tlPSJub25lIi8+PHJlY3QgeD0iMTc5LjkiIHk9IjQ3OS4wIiB3aWR0aD0iMTE5LjciIGhlaWdodD0iNTAuMCIgcng9IjguMCIgZmlsbD0iI2U2MjYxZiIgc3Ryb2tlPSJub25lIi8+PHBhdGggZD0iTTIzOS44LDUyNi4wQzIzOS44LDU2Ni4wIDIzOS44LDU2Ni4wIDIzOS44LDYwNi4wIi8+PHBhdGggZD0iTTIzOS4yLDQwMi4wQzIzOS4yLDQ0Mi4wIDIzOS44LDQ0Mi4wIDIzOS44LDQ4Mi4wIi8+PHJlY3QgeD0iLTI3MC41IiB5PSI3NTguMCIgd2lkdGg9IjE3Ny4zIiBoZWlnaHQ9IjUwLjAiIHJ4PSI4LjAiIGZpbGw9IiNlNjI2MWYiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik0tOTYuMiw3ODMuMEw2NC43LDc4My4wIi8+PHBhdGggZD0iTS0yMDQuNywxNTQuMEMtMjA0LjcsMjA1LjAgLTQ0Mi4wLDIwNS4wIC00NDIuMCwyNTYuMEMtNDQyLjAsMzE4LjAgLTQ0Mi4wLDMxOC4wIC00NDIuMCwzODAuMEMtNDQyLjAsNDQyLjAgLTQ0Mi4wLDQ0Mi4wIC00NDIuMCw1MDQuMEMtNDQyLjAsNTY2LjAgLTQ0Mi4wLDU2Ni4wIC00NDIuMCw2MjguMEMtNDQyLjAsNjc5LjAgLTE5NS44LDY3OS4wIC0xOTUuOCw3MzAuMEMtMTk1LjgsNzQ1LjUgLTE5NS44LDc0NS41IC0xOTUuOCw3NjEuMCIvPjxwYXRoIGQ9Ik0tMzA3LjUsNzgzLjBMLTI2Ny41LDc4My4wIi8+PHJlY3QgeD0iMzU0LjMiIHk9IjkwMi4wIiB3aWR0aD0iMTE5LjciIGhlaWdodD0iNTAuMCIgcng9IjguMCIgZmlsbD0iI2U2MjYxZiIgc3Ryb2tlPSJub25lIi8+PHBhdGggZD0iTTQxNC4yLDk0OS4wQzQxNC4yLDk4OS4wIDQyNS40LDk4OS4wIDQyNS40LDEwMjkuMCIvPjxwYXRoIGQ9Ik0zNjkuNiw4MDUuMEMzNjkuNiw4NTUuMCA0MTQuMiw4NTUuMCA0MTQuMiw5MDUuMCIvPjxyZWN0IHg9IjQ0MC41IiB5PSIyMzEuMCIgd2lkdGg9Ijc0LjgiIGhlaWdodD0iNTAuMCIgcng9IjguMCIgZmlsbD0iI2U2MjYxZiIgc3Ryb2tlPSJub25lIi8+PHBhdGggZD0iTTQ3OC4wLDI3OC4wQzQ3OC4wLDMyNS41IDQ1Ni4wLDMyNS41IDQ1Ni4wLDM3My4wIi8+PHBhdGggZD0iTTQ3My42LDE1NC4wQzQ3My42LDE5NC4wIDQ3OC4wLDE5NC4wIDQ3OC4wLDIzNC4wIi8+PHJlY3QgeD0iNDA2LjYiIHk9IjExMjAuMCIgd2lkdGg9IjYyLjQiIGhlaWdodD0iMzYuMCIgcng9IjguMCIgZmlsbD0iI2U2MjYxZiIgc3Ryb2tlPSJub25lIi8+PHBhdGggZD0iTTQzNy44LDExNTMuMEM0MzcuOCwxMTkzLjAgNDM3LjgsMTE5My4wIDQzNy44LDEyMzMuMCIvPjxwYXRoIGQ9Ik00MjUuNCwxMDQzLjBDNDI1LjQsMTA4My4wIDQyNy43LDEwODMuMCA0MjcuNywxMTIzLjAiLz48cGF0aCBkPSJNNDU2LjAsMzg3LjBDNDU2LjAsNDQ1LjUgNDUzLjYsNDQ1LjUgNDUzLjYsNTA0LjBDNDUzLjYsNTY2LjAgNDUzLjYsNTY2LjAgNDUzLjYsNjI4LjBDNDUzLjYsNjc5LjAgNDYwLjQsNjc5LjAgNDYwLjQsNzMwLjBDNDYwLjQsNzY3LjUgNDYwLjQsNzY3LjUgNDYwLjQsODA1LjBDNDYwLjQsODY2LjAgNTAxLjAsODY2LjAgNTAxLjAsOTI3LjBDNTAxLjAsOTgxLjUgNDYyLjQsOTgxLjUgNDYyLjQsMTAzNi4wQzQ2Mi40LDEwNzkuNSA0NDcuOSwxMDc5LjUgNDQ3LjksMTEyMy4wIi8+PHJlY3QgeD0iMjE1LjQiIHk9Ijc2NS4wIiB3aWR0aD0iNjIuNCIgaGVpZ2h0PSIzNi4wIiByeD0iOC4wIiBmaWxsPSIjZTYyNjFmIiBzdHJva2U9Im5vbmUiLz48cGF0aCBkPSJNMjc0LjgsNzgzLjBMMzE0LjgsNzgzLjAiLz48cGF0aCBkPSJNMTc4LjQsNzgzLjBMMjE4LjQsNzgzLjAiLz48cGF0aCBkPSJNMjM5LjgsNjUwLjBDMjM5LjgsNjkwLjAgMjQ2LjYsNjkwLjAgMjQ2LjYsNzMwLjBDMjQ2LjYsNzQ5LjAgMjQ2LjYsNzQ5LjAgMjQ2LjYsNzY4LjAiLz48cGF0aCBkPSJNMzQxLjYsODA1LjBDMzQxLjYsODM5LjAgLTM0OC44LDgzOS4wIC0zNDguOCw3OTguMCIvPjwvZz48ZyBkYXRhLWNvbnN0cmFpbnRzPSJhcmVhcyIgb3BhY2l0eT0iMC4yIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDkxNWEiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMTkxLjciIHk9IjExNC4wIiB3aWR0aD0iNjQuMCIgaGVpZ2h0PSI1MC4wIiByeD0iMjQuMCIgZmlsbD0iIzAwOTE1YSIgc3Ryb2tlPSJub25lIi8+PC9nPjxnIGRhdGEtY29uc3RyYWludHM9ImFyZWFzIiBvcGFjaXR5PSIwLjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M0N2YwMCIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSItMTU4LjQiIHk9IjExNC4wIiB3aWR0aD0iNjQuMCIgaGVpZ2h0PSI1MC4wIiByeD0iMjQuMCIgZmlsbD0iI2M0N2YwMCIgc3Ryb2tlPSJub25lIi8+PC9nPjxwYXRoIGRhdGEtZnJvbT0iMSIgZGF0YS10bz0iMTQiIGQ9Ik0zNTYuOSwzNy4wQzM1Ni45LDgwLjUgNDAzLjYsODAuNSA0MDMuNiwxMjQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGE1Y2ZmIiBzdHJva2Utd2lkdGg9IjIuNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtMGE1Y2ZmKSIvPjxwYXRoIGRhdGEtZnJvbT0iMiIgZGF0YS10bz0iMTUiIGQ9Ik01MzUuMCwzNy4wQzUzNS4wLDgwLjUgNDczLjYsODAuNSA0NzMuNiwxMjQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIuNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtZTYyNjFmKSIvPjxwYXRoIGRhdGEtZnJvbT0iMyIgZGF0YS10bz0iMTYiIGQ9Ik0xNzcuMCw0NC4wQzE3Ny4wLDg0LjAgMjIzLjcsODQuMCAyMjMuNywxMjQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA5MTVhIiBzdHJva2Utd2lkdGg9IjIuNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtMDA5MTVhKSIvPjxwYXRoIGRhdGEtZnJvbT0iNCIgZGF0YS10bz0iMTciIGQ9Ik0tMjUxLjQsMzcuMEMtMjUxLjQsODAuNSAtMjA0LjcsODAuNSAtMjA0LjcsMTI0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLWU2MjYxZikiLz48cGF0aCBkYXRhLWZyb209IjUiIGRhdGEtdG89IjE4IiBkPSJNLTQ3LjcsMzcuMEMtNDcuNyw4MC41IC0xMjYuNCw4MC41IC0xMjYuNCwxMjQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzQ3ZjAwIiBzdHJva2Utd2lkdGg9IjIuNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtYzQ3ZjAwKSIvPjxwYXRoIGRhdGEtZnJvbT0iNiIgZGF0YS10bz0iMTkiIGQ9Ik0yMzMuNywyNzguMEMyMzMuNywzMTguMCAyMzkuMiwzMTguMCAyMzkuMiwzNTguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNyA1IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS1lNjI2MWYpIi8+PHBhdGggZGF0YS1mcm9tPSI3IiBkYXRhLXRvPSIyMCIgZD0iTS05Ni4yLDc4My4wTDY0LjcsNzgzLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLWU2MjYxZikiLz48cGF0aCBkYXRhLWZyb209IjgiIGRhdGEtdG89IjIxIiBkPSJNMjM5LjgsNTI2LjBDMjM5LjgsNTY2LjAgMjM5LjgsNTY2LjAgMjM5LjgsNjA2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLWU2MjYxZikiLz48cGF0aCBkYXRhLWZyb209IjkiIGRhdGEtdG89IjIyIiBkPSJNMjc0LjgsNzgzLjBMMzE0LjgsNzgzLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLWU2MjYxZikiLz48cGF0aCBkYXRhLWZyb209IjEwIiBkYXRhLXRvPSIyNCIgZD0iTTQxNC4yLDk0OS4wQzQxNC4yLDk4OS4wIDQyNS40LDk4OS4wIDQyNS40LDEwMjkuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIuNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtZTYyNjFmKSIvPjxwYXRoIGRhdGEtZnJvbT0iMTEiIGRhdGEtdG89IjI1IiBkPSJNNDc4LjAsMjc4LjBDNDc4LjAsMzI1LjUgNDU2LjAsMzI1LjUgNDU2LjAsMzczLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLWU2MjYxZikiLz48cGF0aCBkYXRhLWZyb209IjEyIiBkYXRhLXRvPSIyMyIgZD0iTTQzNy44LDExNTMuMEM0MzcuOCwxMTkzLjAgNDM3LjgsMTE5My4wIDQzNy44LDEyMzMuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIuNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtZTYyNjFmKSIvPjxwYXRoIGRhdGEtZnJvbT0iMTMiIGRhdGEtdG89IjI2IiBkPSJNNDAyLjMsMTM4Ny4wQzQwMi4zLDE0MjcuMCA0MDIuMywxNDI3LjAgNDAyLjMsMTQ2Ny4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjE2IiBkYXRhLXRvPSI2IiBkPSJNMjIzLjcsMTU0LjBDMjIzLjcsMTk0LjAgMjMzLjcsMTk0LjAgMjMzLjcsMjM0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwOTE1YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtMDA5MTVhKSIvPjxwYXRoIGRhdGEtZnJvbT0iMTciIGRhdGEtdG89IjciIGQ9Ik0tMjA0LjcsMTU0LjBDLTIwNC43LDIwNS4wIC00NDIuMCwyMDUuMCAtNDQyLjAsMjU2LjBDLTQ0Mi4wLDMxOC4wIC00NDIuMCwzMTguMCAtNDQyLjAsMzgwLjBDLTQ0Mi4wLDQ0Mi4wIC00NDIuMCw0NDIuMCAtNDQyLjAsNTA0LjBDLTQ0Mi4wLDU2Ni4wIC00NDIuMCw1NjYuMCAtNDQyLjAsNjI4LjBDLTQ0Mi4wLDY3OS4wIC0xOTUuOCw2NzkuMCAtMTk1LjgsNzMwLjBDLTE5NS44LDc0NS41IC0xOTUuOCw3NDUuNSAtMTk1LjgsNzYxLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLWU2MjYxZikiLz48cGF0aCBkYXRhLWZyb209IjE4IiBkYXRhLXRvPSI3IiBkPSJNLTEyNi40LDE1NC4wQy0xMjYuNCwyMDUuMCAtNDIwLjAsMjA1LjAgLTQyMC4wLDI1Ni4wQy00MjAuMCwzMTguMCAtNDIwLjAsMzE4LjAgLTQyMC4wLDM4MC4wQy00MjAuMCw0NDIuMCAtNDIwLjAsNDQyLjAgLTQyMC4wLDUwNC4wQy00MjAuMCw1NjYuMCAtNDIwLjAsNTY2LjAgLTQyMC4wLDYyOC4wQy00MjAuMCw2NzkuMCAtMTY3LjgsNjc5LjAgLTE2Ny44LDczMC4wQy0xNjcuOCw3NDUuNSAtMTY3LjgsNzQ1LjUgLTE2Ny44LDc2MS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNjNDdmMDAiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtZGFzaGFycmF5PSI3IDUiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLWM0N2YwMCkiLz48cGF0aCBkYXRhLWZyb209IjE5IiBkYXRhLXRvPSI4IiBkPSJNMjM5LjIsNDAyLjBDMjM5LjIsNDQyLjAgMjM5LjgsNDQyLjAgMjM5LjgsNDgyLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLWU2MjYxZikiLz48cGF0aCBkYXRhLWZyb209IjIwIiBkYXRhLXRvPSI5IiBkPSJNMTc4LjQsNzgzLjBMMjE4LjQsNzgzLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLWU2MjYxZikiLz48cGF0aCBkYXRhLWZyb209IjIxIiBkYXRhLXRvPSI5IiBkPSJNMjM5LjgsNjUwLjBDMjM5LjgsNjkwLjAgMjQ2LjYsNjkwLjAgMjQ2LjYsNzMwLjBDMjQ2LjYsNzQ5LjAgMjQ2LjYsNzQ5LjAgMjQ2LjYsNzY4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLWU2MjYxZikiLz48cGF0aCBkYXRhLWZyb209IjIyIiBkYXRhLXRvPSIxMCIgZD0iTTM2OS42LDgwNS4wQzM2OS42LDg1NS4wIDQxNC4yLDg1NS4wIDQxNC4yLDkwNS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMi40IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS1lNjI2MWYpIi8+PHBhdGggZGF0YS1mcm9tPSIxNSIgZGF0YS10bz0iMTEiIGQ9Ik00NzMuNiwxNTQuMEM0NzMuNiwxOTQuMCA0NzguMCwxOTQuMCA0NzguMCwyMzQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIuNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtZTYyNjFmKSIvPjxwYXRoIGRhdGEtZnJvbT0iMjQiIGRhdGEtdG89IjEyIiBkPSJNNDI1LjQsMTA0My4wQzQyNS40LDEwODMuMCA0MjcuNywxMDgzLjAgNDI3LjcsMTEyMy4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMi40IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS1lNjI2MWYpIi8+PHBhdGggZGF0YS1mcm9tPSIyNSIgZGF0YS10bz0iMTIiIGQ9Ik00NTYuMCwzODcuMEM0NTYuMCw0NDUuNSA0NTMuNiw0NDUuNSA0NTMuNiw1MDQuMEM0NTMuNiw1NjYuMCA0NTMuNiw1NjYuMCA0NTMuNiw2MjguMEM0NTMuNiw2NzkuMCA0NjAuNCw2NzkuMCA0NjAuNCw3MzAuMEM0NjAuNCw3NjcuNSA0NjAuNCw3NjcuNSA0NjAuNCw4MDUuMEM0NjAuNCw4NjYuMCA1MDEuMCw4NjYuMCA1MDEuMCw5MjcuMEM1MDEuMCw5ODEuNSA0NjIuNCw5ODEuNSA0NjIuNCwxMDM2LjBDNDYyLjQsMTA3OS41IDQ0Ny45LDEwNzkuNSA0NDcuOSwxMTIzLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLWU2MjYxZikiLz48cGF0aCBkYXRhLWZyb209IjIzIiBkYXRhLXRvPSIxMyIgZD0iTTQzNy44LDEyNzcuMEM0MzcuOCwxMzE3LjAgMzg4LjMsMTMxNy4wIDM4OC4zLDEzNTcuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNyA1IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS1lNjI2MWYpIi8+PHBhdGggZGF0YS1mcm9tPSIxNCIgZGF0YS10bz0iMTMiIGQ9Ik00MDMuNiwxNTQuMEM0MDMuNiwyMDUuMCA1NDIuNCwyMDUuMCA1NDIuNCwyNTYuMEM1NDIuNCwzMTguMCA1NDIuNCwzMTguMCA1NDIuNCwzODAuMEM1NDIuNCw0NDIuMCA1NDIuNCw0NDIuMCA1NDIuNCw1MDQuMEM1NDIuNCw1NjYuMCA1NDIuNCw1NjYuMCA1NDIuNCw2MjguMEM1NDIuNCw2NzkuMCA1NDIuNCw2NzkuMCA1NDIuNCw3MzAuMEM1NDIuNCw3NjcuNSA1NDIuNCw3NjcuNSA1NDIuNCw4MDUuMEM1NDIuNCw4NjYuMCA1NDIuNCw4NjYuMCA1NDIuNCw5MjcuMEM1NDIuNCw5ODEuNSA1NDIuNCw5ODEuNSA1NDIuNCwxMDM2LjBDNTQyLjQsMTA4Ny4wIDU0Mi40LDEwODcuMCA1NDIuNCwxMTM4LjBDNTQyLjQsMTE5Ni41IDU0Mi40LDExOTYuNSA1NDIuNCwxMjU1LjBDNTQyLjQsMTMwNi4wIDQxNi4zLDEzMDYuMCA0MTYuMywxMzU3LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtMGE1Y2ZmKSIvPjxwYXRoIGRhdGEtZnJvbT0iMjciIGRhdGEtdG89IjciIGQ9Ik0tMzA3LjUsNzgzLjBMLTI2Ny41LDc4My4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMi40IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS1lNjI2MWYpIi8+PHBhdGggZGF0YS1mcm9tPSIyMiIgZGF0YS10bz0iMjciIGQ9Ik0zNDEuNiw4MDUuMEMzNDEuNiw4MzkuMCAtMzQ4LjgsODM5LjAgLTM0OC44LDc5OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM4MjUwZGYiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWVhcmxpZXIpIi8+PHBhdGggZGF0YS1mcm9tPSI2IiBkYXRhLXRvPSIxOSIgZD0iTTI0Mi44LDMwNC4wTDIyNy40LDMxMS4yIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iOCIvPjxwYXRoIGRhdGEtZnJvbT0iNiIgZGF0YS10bz0iMTkiIGQ9Ik0yNDIuOCwzMDQuMEwyMjcuNCwzMTEuMiIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZGF0YS1mcm9tPSIxNiIgZGF0YS10bz0iNiIgZD0iTTIyMy44LDIwOC42TDIzOC41LDIwMC4xIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iOCIvPjxwYXRoIGRhdGEtZnJvbT0iMTYiIGRhdGEtdG89IjYiIGQ9Ik0yMjMuOCwyMDguNkwyMzguNSwyMDAuMSIgc3Ryb2tlPSIjMDA5MTVhIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZGF0YS1mcm9tPSIxOCIgZGF0YS10bz0iNyIgZD0iTS0xNzUuOCw3MzYuNEwtMTU5LjgsNzMwLjgiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PHBhdGggZGF0YS1mcm9tPSIxOCIgZGF0YS10bz0iNyIgZD0iTS0xNzUuOCw3MzYuNEwtMTU5LjgsNzMwLjgiIHN0cm9rZT0iI2M0N2YwMCIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGRhdGEtZnJvbT0iMjMiIGRhdGEtdG89IjEzIiBkPSJNMzkwLjUsMTMyNy40TDQwNi41LDEzMzMuMSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjgiLz48cGF0aCBkYXRhLWZyb209IjIzIiBkYXRhLXRvPSIxMyIgZD0iTTM5MC41LDEzMjcuNEw0MDYuNSwxMzMzLjEiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGRhdGEtZnJvbT0iMTQiIGRhdGEtdG89IjEzIiBkPSJNNDIzLjAsMTMyNi45TDQzOC4wLDEzMzQuOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjgiLz48cGF0aCBkYXRhLWZyb209IjE0IiBkYXRhLXRvPSIxMyIgZD0iTTQyMy4wLDEzMjYuOUw0MzguMCwxMzM0LjgiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjx0ZXh0IHg9IjIzMy43IiB5PSIyMjMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+zps8L3RleHQ+PHRleHQgeD0iLTE5NS44IiB5PSI3NTAuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+eDwvdGV4dD48dGV4dCB4PSItMTY3LjgiIHk9Ijc1MC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5hPC90ZXh0Pjx0ZXh0IHg9IjIzOS44IiB5PSI0NzEuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW48L3RleHQ+PHRleHQgeD0iMTk2LjQiIHk9Ijc3OC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjwvdGV4dD48dGV4dCB4PSIyNDYuNiIgeT0iNzU3LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmluPC90ZXh0Pjx0ZXh0IHg9IjQxNC4yIiB5PSI4OTQuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW4yPC90ZXh0Pjx0ZXh0IHg9IjQ3OC4wIiB5PSIyMjMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW4yPC90ZXh0Pjx0ZXh0IHg9IjQyNy43IiB5PSIxMTEyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmluPC90ZXh0Pjx0ZXh0IHg9IjQ0Ny45IiB5PSIxMTEyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmluPC90ZXh0Pjx0ZXh0IHg9IjM4OC4zIiB5PSIxMzQ2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPs68PC90ZXh0Pjx0ZXh0IHg9IjQxNi4zIiB5PSIxMzQ2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPs+EPC90ZXh0Pjx0ZXh0IHg9Ii0yODkuNSIgeT0iNzc4LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPng8L3RleHQ+PHRleHQgeD0iLTM5Ni4wIiB5PSIxNTMzLjAiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjODI1MGRmIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+Zm9yIHQgaW4gZWFjaGluZGV4KHkpICDDlyAxMDk3PC90ZXh0PjxnIGRhdGEtbm9kZT0iMSI+PHRpdGxlPs+EeSB+IHByaW9yc1s6z4R5XTwvdGl0bGU+PHJlY3QgeD0iMjkzLjYiIHk9IjcuMCIgd2lkdGg9IjEyNi41IiBoZWlnaHQ9IjMwLjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjM1Ni45IiB5PSIyNi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPkdhbW1hU2hhcGVSYXRlPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjIiPjx0aXRsZT7OsiB+IHByaW9yc1s6zrJdPC90aXRsZT48cmVjdCB4PSI0NDYuMSIgeT0iNy4wIiB3aWR0aD0iMTc3LjciIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNTM1LjAiIHk9IjI2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+TXZOb3JtYWxNZWFuUHJlY2lzaW9uPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjMiPjx0aXRsZT5RIH4gV2lzaGFydCgocHJpb3JzWzpRXSkuZGYsIChwcmlvcnNbOlFdKS5TKTwvdGl0bGU+PHJlY3QgeD0iOTEuNCIgeT0iMC4wIiB3aWR0aD0iMTcxLjMiIGhlaWdodD0iNDQuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMTc3LjAiIHk9IjE5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+V2lzaGFydDwvdGV4dD48dGV4dCB4PSIxNzcuMCIgeT0iMzMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj7OvSA9IDYuMCwgUyA9IDTDlzQgbWF0cml4PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjQiPjx0aXRsZT56cHJldiB+IHByaW9yc1s6ejBdPC90aXRsZT48cmVjdCB4PSItMzQwLjMiIHk9IjcuMCIgd2lkdGg9IjE3Ny43IiBoZWlnaHQ9IjMwLjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9Ii0yNTEuNCIgeT0iMjYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5Ndk5vcm1hbE1lYW5QcmVjaXNpb248L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iNSI+PHRpdGxlPkYgfiBwcmlvcnNbOkZdPC90aXRsZT48cmVjdCB4PSItMTM2LjUiIHk9IjcuMCIgd2lkdGg9IjE3Ny43IiBoZWlnaHQ9IjMwLjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9Ii00Ny43IiB5PSIyNi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk12Tm9ybWFsTWVhblByZWNpc2lvbjwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI2Ij48dGl0bGU+zrdbdF0gfiBNdk5vcm1hbChtZWFuID0gemVyb3MoNCksIHByZWNpc2lvbiA9IFEpPC90aXRsZT48cmVjdCB4PSIxNDQuOCIgeT0iMjM0LjAiIHdpZHRoPSIxNzcuNyIgaGVpZ2h0PSI0NC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIyMzMuNyIgeT0iMjUzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+TXZOb3JtYWxNZWFuUHJlY2lzaW9uPC90ZXh0Pjx0ZXh0IHg9IjIzMy43IiB5PSIyNjcuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj7OvCA9IHplcm9zKDQpPC90ZXh0PjxnIGRhdGEtY29uc3RyYWludHM9ImNsdXN0ZXJzIiBkaXNwbGF5PSJub25lIj48cmVjdCB4PSIxNDIuOCIgeT0iMjMyLjAiIHdpZHRoPSIxODEuNyIgaGVpZ2h0PSI0OC4wIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMTQ0LjgiIHk9IjIzNC4wIiB3aWR0aD0iODUuOSIgaGVpZ2h0PSI0NC4wIiByeD0iNCIgZmlsbD0iI2U2MjYxZiIgZmlsbC1vcGFjaXR5PSIwLjI1IiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjIzNi43IiB5PSIyMzQuMCIgd2lkdGg9Ijg1LjkiIGhlaWdodD0iNDQuMCIgcng9IjQiIGZpbGw9IiMwMDkxNWEiIGZpbGwtb3BhY2l0eT0iMC4yNSIgc3Ryb2tlPSIjMDA5MTVhIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIyMzMuNyIgeT0iMjUzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPk12Tm9ybWFsTWVhblByZWNpc2lvbjwvdGV4dD48dGV4dCB4PSIyMzMuNyIgeT0iMjY3LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPs68ID0gemVyb3MoNCk8L3RleHQ+PC9nPjwvZz48ZyBkYXRhLW5vZGU9IjciPjx0aXRsZT56X21lYW5bdF0gfiBDb250aW51b3VzVHJhbnNpdGlvbih6cHJldiwgRiwgZGlhZ2V5ZShEKSk8L3RpdGxlPjxyZWN0IHg9Ii0yNjcuNSIgeT0iNzYxLjAiIHdpZHRoPSIxNzEuMyIgaGVpZ2h0PSI0NC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSItMTgxLjgiIHk9Ijc4MC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPkNvbnRpbnVvdXNUcmFuc2l0aW9uPC90ZXh0Pjx0ZXh0IHg9Ii0xODEuOCIgeT0iNzk0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+VyA9IDbDlzYgaWRlbnRpdHkgbWF0cml4PC90ZXh0PjxnIGRhdGEtY29uc3RyYWludHM9ImNsdXN0ZXJzIiBkaXNwbGF5PSJub25lIj48cmVjdCB4PSItMjY5LjUiIHk9Ijc1OS4wIiB3aWR0aD0iMTc1LjMiIGhlaWdodD0iNDguMCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9Ii0yNjcuNSIgeT0iNzYxLjAiIHdpZHRoPSIxNzEuMyIgaGVpZ2h0PSI0NC4wIiByeD0iNCIgZmlsbD0iI2U2MjYxZiIgZmlsbC1vcGFjaXR5PSIwLjI1IiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9Ii0xNzkuOCIgeT0iNzU2LjAiIHdpZHRoPSIyNi4wIiBoZWlnaHQ9IjE0LjAiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSItMTc3LjgiIHk9Ijc1OC4wIiB3aWR0aD0iMjIuMCIgaGVpZ2h0PSIxMC4wIiByeD0iNCIgZmlsbD0iI2M0N2YwMCIgZmlsbC1vcGFjaXR5PSIwLjI1IiBzdHJva2U9IiNjNDdmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9Ii0xODEuOCIgeT0iNzgwLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPkNvbnRpbnVvdXNUcmFuc2l0aW9uPC90ZXh0Pjx0ZXh0IHg9Ii0xODEuOCIgeT0iNzk0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPlcgPSA2w5c2IGlkZW50aXR5IG1hdHJpeDwvdGV4dD48L2c+PGcgZGF0YS10YWc9IiI+PHRpdGxlPmFsZ29yaXRobTogQ1RWTVAodHJhbnNpdGlvbik8L3RpdGxlPjxwYXRoIGQ9Ik0tMTAyLjIsNzYxLjBRLTEwMi4yLDc0Ni41IC03Ni4yLDc0Ni41IiBmaWxsPSJub25lIiBzdHJva2U9IiNiYzRjMDAiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMyIvPjxyZWN0IHg9Ii03Ni4yIiB5PSI3MzAuMCIgd2lkdGg9IjEyOC45IiBoZWlnaHQ9IjMzLjAiIHJ4PSIzIiBmaWxsPSIjZmZmMWU1IiBzdHJva2U9IiNiYzRjMDAiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48dGV4dCB4PSItMTEuNyIgeT0iNzQzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOS4wIiBmaWxsPSIjNTc2MDZhIj5hbGdvcml0aG08L3RleHQ+PHRleHQgeD0iLTExLjciIHk9Ijc1Ni4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiNiYzRjMDAiPkNUVk1QKHRyYW5zaXRpb24pPC90ZXh0PjwvZz48L2c+PGcgZGF0YS1ub2RlPSI4Ij48dGl0bGU+el9zaG9ja1t0XSB+IFIgKiDOt1t0XTwvdGl0bGU+PHJlY3QgeD0iMTgyLjkiIHk9IjQ4Mi4wIiB3aWR0aD0iMTEzLjciIGhlaWdodD0iNDQuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMjM5LjgiIHk9IjUwMS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPio8L3RleHQ+PHRleHQgeD0iMjM5LjgiIHk9IjUxNS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPkEgPSA2w5c0IG1hdHJpeDwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI5Ij48dGl0bGU+elt0XSB+IHpfbWVhblt0XSArIHpfc2hvY2tbdF08L3RpdGxlPjxyZWN0IHg9IjIxOC40IiB5PSI3NjguMCIgd2lkdGg9IjU2LjQiIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMjQ2LjYiIHk9Ijc4Ny4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPis8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTAiPjx0aXRsZT7OvFt0XSB+IGRvdChILCB6W3RdKSArIGRvdChYW3RdLCDOsik8L3RpdGxlPjxyZWN0IHg9IjM1Ny4zIiB5PSI5MDUuMCIgd2lkdGg9IjExMy43IiBoZWlnaHQ9IjQ0LjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjQxNC4yIiB5PSI5MjQuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5kb3Q8L3RleHQ+PHRleHQgeD0iNDE0LjIiIHk9IjkzOC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPmluMSA9IDYgdmVjdG9yPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjExIj48dGl0bGU+zrxbdF0gfiBkb3QoSCwgelt0XSkgKyBkb3QoWFt0XSwgzrIpPC90aXRsZT48cmVjdCB4PSI0NDMuNSIgeT0iMjM0LjAiIHdpZHRoPSI2OC44IiBoZWlnaHQ9IjQ0LjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjQ3OC4wIiB5PSIyNTMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5kb3Q8L3RleHQ+PHRleHQgeD0iNDc4LjAiIHk9IjI2Ny4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPmluMSA9IOKApjwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxMiI+PHRpdGxlPs68W3RdIH4gZG90KEgsIHpbdF0pICsgZG90KFhbdF0sIM6yKTwvdGl0bGU+PHJlY3QgeD0iNDA5LjYiIHk9IjExMjMuMCIgd2lkdGg9IjU2LjQiIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNDM3LjgiIHk9IjExNDIuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij4rPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjEzIj48dGl0bGU+eVt0XSB+IE5vcm1hbChtZWFuID0gzrxbdF0sIHByZWNpc2lvbiA9IM+EeSk8L3RpdGxlPjxyZWN0IHg9IjMyMC44IiB5PSIxMzU3LjAiIHdpZHRoPSIxNjMuMSIgaGVpZ2h0PSIzMC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI0MDIuMyIgeT0iMTM3Ni4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk5vcm1hbE1lYW5QcmVjaXNpb248L3RleHQ+PGcgZGF0YS1jb25zdHJhaW50cz0iY2x1c3RlcnMiIGRpc3BsYXk9Im5vbmUiPjxyZWN0IHg9IjMxOC44IiB5PSIxMzU1LjAiIHdpZHRoPSIxNjcuMSIgaGVpZ2h0PSIzNC4wIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMzIwLjgiIHk9IjEzNTcuMCIgd2lkdGg9Ijc4LjUiIGhlaWdodD0iMzAuMCIgcng9IjQiIGZpbGw9IiNlNjI2MWYiIGZpbGwtb3BhY2l0eT0iMC4yNSIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSI0MDUuMyIgeT0iMTM1Ny4wIiB3aWR0aD0iNzguNSIgaGVpZ2h0PSIzMC4wIiByeD0iNCIgZmlsbD0iIzBhNWNmZiIgZmlsbC1vcGFjaXR5PSIwLjI1IiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjQwMi4zIiB5PSIxMzc2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPk5vcm1hbE1lYW5QcmVjaXNpb248L3RleHQ+PC9nPjwvZz48ZyBkYXRhLW5vZGU9IjE0Ij48dGl0bGU+z4R5PC90aXRsZT48cmVjdCB4PSIzODEuNiIgeT0iMTI0LjAiIHdpZHRoPSI0NC4wIiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjQwMy42IiB5PSIxNDMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij7PhHk8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTUiPjx0aXRsZT7OsjwvdGl0bGU+PHJlY3QgeD0iNDUxLjYiIHk9IjEyNC4wIiB3aWR0aD0iNDQuMCIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI0NzMuNiIgeT0iMTQzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+zrI8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTYiPjx0aXRsZT5RPC90aXRsZT48cmVjdCB4PSIyMDEuNyIgeT0iMTI0LjAiIHdpZHRoPSI0NC4wIiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwMDkxNWEiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjIyMy43IiB5PSIxNDMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5RPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjE3Ij48dGl0bGU+enByZXY8L3RpdGxlPjxyZWN0IHg9Ii0yMzUuMCIgeT0iMTI0LjAiIHdpZHRoPSI2MC42IiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9Ii0yMDQuNyIgeT0iMTQzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+enByZXY8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTgiPjx0aXRsZT5GPC90aXRsZT48cmVjdCB4PSItMTQ4LjQiIHk9IjEyNC4wIiB3aWR0aD0iNDQuMCIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjYzQ3ZjAwIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSItMTI2LjQiIHk9IjE0My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPkY8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTkiPjx0aXRsZT7Ot1t0XTwvdGl0bGU+PHJlY3QgeD0iMTk4LjQiIHk9IjM1OC4wIiB3aWR0aD0iODEuNiIgaGVpZ2h0PSI0NC4wIiByeD0iMjIuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIyMzkuMiIgeT0iMzc3LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+zrdbdF08L3RleHQ+PHRleHQgeD0iMjM5LjIiIHk9IjM5MS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPs63WzE6MTA5N108L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMjAiPjx0aXRsZT56X21lYW5bdF08L3RpdGxlPjxyZWN0IHg9IjY0LjciIHk9Ijc2MS4wIiB3aWR0aD0iMTEzLjciIGhlaWdodD0iNDQuMCIgcng9IjIyLjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMTIxLjUiIHk9Ijc4MC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnpfbWVhblt0XTwvdGV4dD48dGV4dCB4PSIxMjEuNSIgeT0iNzk0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+el9tZWFuWzE6MTA5N108L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMjEiPjx0aXRsZT56X3Nob2NrW3RdPC90aXRsZT48cmVjdCB4PSIxNzkuNyIgeT0iNjA2LjAiIHdpZHRoPSIxMjAuMSIgaGVpZ2h0PSI0NC4wIiByeD0iMjIuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIyMzkuOCIgeT0iNjI1LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+el9zaG9ja1t0XTwvdGV4dD48dGV4dCB4PSIyMzkuOCIgeT0iNjM5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+el9zaG9ja1sxOjEwOTddPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjIyIj48dGl0bGU+elt0XTwvdGl0bGU+PHJlY3QgeD0iMzE0LjgiIHk9Ijc2MS4wIiB3aWR0aD0iODEuNiIgaGVpZ2h0PSI0NC4wIiByeD0iMjIuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIzNTUuNiIgeT0iNzgwLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+elt0XTwvdGV4dD48dGV4dCB4PSIzNTUuNiIgeT0iNzk0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+elsxOjEwOTddPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjIzIj48dGl0bGU+zrxbdF08L3RpdGxlPjxyZWN0IHg9IjM5Ni45IiB5PSIxMjMzLjAiIHdpZHRoPSI4MS42IiBoZWlnaHQ9IjQ0LjAiIHJ4PSIyMi4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjQzNy44IiB5PSIxMjUyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+zrxbdF08L3RleHQ+PHRleHQgeD0iNDM3LjgiIHk9IjEyNjYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj7OvFsxOjEwOTddPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjI0Ij48dGl0bGU+PC90aXRsZT48cmVjdCB4PSI0MTguNCIgeT0iMTAyOS4wIiB3aWR0aD0iMTQuMCIgaGVpZ2h0PSIxNC4wIiByeD0iNy4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjwvZz48ZyBkYXRhLW5vZGU9IjI1Ij48dGl0bGU+PC90aXRsZT48cmVjdCB4PSI0NDkuMCIgeT0iMzczLjAiIHdpZHRoPSIxNC4wIiBoZWlnaHQ9IjE0LjAiIHJ4PSI3LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxIi8+PC9nPjxnIGRhdGEtbm9kZT0iMjYiPjx0aXRsZT55W3RdPC90aXRsZT48cmVjdCB4PSIzNjEuNSIgeT0iMTQ2Ny4wIiB3aWR0aD0iODEuNiIgaGVpZ2h0PSI0NC4wIiByeD0iMjIuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNDAyLjMiIHk9IjE0ODYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij55W3RdPC90ZXh0Pjx0ZXh0IHg9IjQwMi4zIiB5PSIxNTAwLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+eVsxOjEwOTddPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjI3Ij48dGl0bGU+elt0IC0gMV08L3RpdGxlPjxyZWN0IHg9Ii0zOTAuMCIgeT0iNzY4LjAiIHdpZHRoPSI4Mi42IiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+PHRleHQgeD0iLTM0OC44IiB5PSI3ODcuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij56W3QgLSAxXTwvdGV4dD48L2c+PC9zdmc+"><script>(function(){
+const root=document.getElementById("gppl-view-0-51f41edd0f80e442");if(!root||root.classList.contains("gppl-live"))return;
+const img=root.querySelector("img");const code=new TextDecoder().decode(Uint8Array.from(atob(img.src.split(",")[1]),c=>c.charCodeAt(0)));
+const parsed=new DOMParser().parseFromString(code,"image/svg+xml");if(parsed.querySelector("parsererror"))return;
+const svg=document.importNode(parsed.documentElement,true);
+svg.querySelectorAll("marker").forEach(m=>{const id=m.id,own=id+"-gppl-view-0-51f41edd0f80e442";m.id=own;svg.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(e=>e.setAttribute("marker-end",`url(#${own})`))});
+svg.setAttribute("role","group");svg.setAttribute("aria-label",img.alt+". Arrow keys move the picture, + and - zoom, 0 shows the complete model.");svg.setAttribute("tabindex","0");
+img.replaceWith(svg);
+const parts=[...svg.querySelectorAll("[data-constraints]")],splitTitle="Cut each factor into the clusters of the constraints";let cutted=false;
+const split=()=>{cutted=!cutted;parts.forEach(e=>{if((e.dataset.constraints==="clusters")===cutted)e.removeAttribute("display");else e.setAttribute("display","none")});
+const e=root.querySelector("[data-act=split]");e.textContent=cutted?"Areas":"Clusters";e.title=cutted?"Show the variables that stay joint as areas":splitTitle;e.setAttribute("aria-label",e.title);bar()};
+const tools=document.createElement("div");tools.className="gppl-tools";root.appendChild(tools);
+[["in","+","Zoom in (Ctrl or ⌘ and scroll)"],["out","−","Zoom out"],["fit","Fit","Show the complete model"],["save","↓ SVG","Download the complete picture as an SVG file"],...(parts.length?[["split","Clusters",splitTitle]]:[])].forEach(([act,text,title])=>{
+const e=document.createElement("button");e.dataset.act=act;e.textContent=text;e.title=title;e.setAttribute("aria-label",title);tools.appendChild(e)});
+const b=svg.viewBox.baseVal;const home={x:b.x,y:b.y,w:b.width,h:b.height};let v={...home};
+const height=Math.min(home.h,560);root.style.height=height+"px";root.classList.add("gppl-live");
+const draw=()=>svg.setAttribute("viewBox",[v.x,v.y,v.w,v.h].join(" "));
+const paint=document.createElement("canvas").getContext("2d",{willReadFrequently:true});const page=new AbortController(),watch=[];
+const theme=()=>{if(!root.isConnected){page.abort();watch.forEach(o=>o.disconnect());return}
+paint.fillStyle=getComputedStyle(root.parentElement).color;paint.fillRect(0,0,1,1);const [r,g,b]=paint.getImageData(0,0,1,1).data;root.classList.toggle("gppl-dark",.299*r+.587*g+.114*b>140)};
+const later=()=>{theme();setTimeout(theme,300)};
+theme();addEventListener("load",later,{signal:page.signal});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later,{signal:page.signal});
+[document.documentElement,document.body].forEach(e=>{const o=new MutationObserver(later);o.observe(e,{attributes:true});watch.push(o)});
+const bar=()=>{root.classList.remove("gppl-bar");const t=root.querySelector(".gppl-tools").getBoundingClientRect();if(!t.width)return;const hit=(l,o,r,b)=>r>t.left-6&&l<t.right+6&&b>t.top-6&&o<t.bottom+6;
+const covered=e=>{if(!e.dataset.from){const r=e.getBoundingClientRect();return hit(r.left,r.top,r.right,r.bottom)}const m=e.getScreenCTM(),n=e.getTotalLength();for(let i=0;i<=60;i++){const p=e.getPointAtLength(n*i/60).matrixTransform(m);if(hit(p.x,p.y,p.x,p.y))return true}return false};
+if([...svg.querySelectorAll("g[data-node],text,path[data-from]")].some(covered))root.classList.add("gppl-bar")};
+bar();addEventListener("load",bar,{signal:page.signal});
+const width=root.clientWidth,scale=0.7;if(width&&Math.min(width/home.w,height/home.h)<0.45){v={w:width/scale,h:height/scale,x:0,y:home.y};v.x=home.w<v.w?home.x+(home.w-v.w)/2:home.x;draw()}
+const point=(x,y)=>{const m=svg.getScreenCTM().inverse();return{x:x*m.a+m.e,y:y*m.d+m.f}};
+const zoom=(k,p)=>{const w=Math.min(home.w*4,Math.max(Math.min(home.w/20,(root.clientWidth||home.w)/3),v.w*k));k=w/v.w;v={x:p.x-(p.x-v.x)*k,y:p.y-(p.y-v.y)*k,w:w,h:v.h*k};draw()};
+const center=()=>({x:v.x+v.w/2,y:v.y+v.h/2});
+const save=()=>{const s=svg.cloneNode(true);s.setAttribute("viewBox",[home.x,home.y,home.w,home.h].join(" "));s.setAttribute("width",home.w);s.setAttribute("height",home.h);
+s.style.background="#fff";s.querySelectorAll(".gppl-on").forEach(e=>e.classList.remove("gppl-on"));
+const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"}));
+const a=document.createElement("a");a.href=url;a.download="model.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const act={in:()=>zoom(1/1.3,center()),out:()=>zoom(1.3,center()),fit:()=>{v={...home};draw()},save:save,split:split};
+root.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>act[e.dataset.act]()));
+svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.01),point(e.clientX,e.clientY))},{passive:false});
+svg.addEventListener("dblclick",e=>{e.preventDefault();zoom(e.shiftKey?1.6:1/1.6,point(e.clientX,e.clientY))});
+const fingers=new Map();let dragged=false;
+svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);dragged=true;root.classList.add("gppl-drag")});
+svg.addEventListener("pointermove",e=>{const last=fingers.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(fingers.size===1){const s=svg.getScreenCTM().a;v.x-=(now.x-last.x)/s;v.y-=(now.y-last.y)/s;draw()}
+else{const other=[...fingers].find(([id])=>id!==e.pointerId)[1],far=p=>Math.hypot(p.x-other.x,p.y-other.y);if(far(now)>0)zoom(far(last)/far(now),point((now.x+other.x)/2,(now.y+other.y)/2))}
+fingers.set(e.pointerId,now)});
+const stop=e=>{fingers.delete(e.pointerId);if(!fingers.size){dragged=false;root.classList.remove("gppl-drag")}};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+const move=(x,y)=>()=>{v.x+=x*v.w/10;v.y+=y*v.h/10;draw()};
+const keys={ArrowLeft:move(-1,0),ArrowRight:move(1,0),ArrowUp:move(0,-1),ArrowDown:move(0,1),"+":act.in,"=":act.in,"-":act.out,"0":act.fit};
+svg.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!keys[e.key])return;e.preventDefault();e.stopPropagation();keys[e.key]()});
+const note=document.createElement("div");note.className="gppl-note";note.setAttribute("role","status");root.appendChild(note);
+const tell=text=>{note.textContent=text;note.classList.toggle("gppl-on",!!text)};
+svg.querySelectorAll("[data-mark]").forEach(m=>{const text=m.querySelector("title").textContent;m.setAttribute("tabindex","0");m.setAttribute("role","note");m.setAttribute("aria-label",text);
+m.addEventListener("focus",()=>tell(text));m.addEventListener("blur",()=>tell(""));m.addEventListener("pointerup",()=>tell(text))});
+const nodes=svg.querySelectorAll("[data-node]"),edges=svg.querySelectorAll("[data-from]");
+nodes.forEach(n=>{const i=n.dataset.node;
+n.addEventListener("mouseenter",()=>{if(dragged)return;const on=new Set([i]);edges.forEach(e=>{const t=e.dataset.from===i||e.dataset.to===i;e.classList.toggle("gppl-on",t);if(t){on.add(e.dataset.from);on.add(e.dataset.to)}});nodes.forEach(m=>m.classList.toggle("gppl-on",on.has(m.dataset.node)));root.classList.add("gppl-focus")});
+n.addEventListener("mouseleave",()=>root.classList.remove("gppl-focus"))});
+})();
+</script></div><h3 id="Visualization-and-Decomposition"><a class="docs-heading-anchor" href="#Visualization-and-Decomposition">Visualization &amp; Decomposition</a><a id="Visualization-and-Decomposition-1"></a><a class="docs-heading-anchor-permalink" href="#Visualization-and-Decomposition" title="Permalink"></a></h3><p>Let&#39;s see what the model discovered:</p><pre><code class="language-julia hljs"><span class="hljs-comment"># Extract learned Beta</span>
+β_mean = mean(results.posteriors[:β])[<span class="hljs-number">1</span>]
+β_var  = var(results.posteriors[:β])[<span class="hljs-number">1</span>]
+println(<span class="hljs-string">&quot;Learned Temperature Coefficient β:  <span class="hljs-subst">$(round(β_mean, digits=<span class="hljs-number">3</span>)</span>) ± <span class="hljs-subst">$(round(sqrt(β_var)</span>, digits=3))&quot;</span>)
+</code></pre><pre><code class="nohighlight hljs">Learned Temperature Coefficient β:  2.006 ± 0.003</code></pre><p>Considering we had 2 as the ground truth parameter for β, we can be satisfied with this estimate. Now we compare the Transition Matrix. </p><pre><code class="language-julia hljs"><span class="hljs-comment"># 1. Reconstruct the &quot;True&quot; Transition Matrix F</span>
+<span class="hljs-comment"># Using the same parameters used in the data generation</span>
+damp_daily_true = <span class="hljs-number">0.99</span>
+freq_daily_true = <span class="hljs-number">2</span><span class="hljs-literal">π</span>/<span class="hljs-number">1</span>    <span class="hljs-comment"># Period of 1 day</span>
+damp_week_true  = <span class="hljs-number">0.98</span>
+freq_week_true  = <span class="hljs-number">2</span><span class="hljs-literal">π</span>/<span class="hljs-number">7</span>    <span class="hljs-comment"># Period of 7 days</span>
+rho_ar_true     = <span class="hljs-number">0.7</span>
+
+F_true = zeros(<span class="hljs-number">6</span>, <span class="hljs-number">6</span>)
+F_true[<span class="hljs-number">1</span>,<span class="hljs-number">1</span>] = <span class="hljs-number">1.0</span> <span class="hljs-comment"># Random Walk Trend</span>
+
+<span class="hljs-comment"># Daily Block</span>
+F_true[<span class="hljs-number">2</span>,<span class="hljs-number">2</span>] = damp_daily_true * cos(freq_daily_true); F_true[<span class="hljs-number">2</span>,<span class="hljs-number">3</span>] = damp_daily_true * sin(freq_daily_true)
+F_true[<span class="hljs-number">3</span>,<span class="hljs-number">2</span>] = -damp_daily_true * sin(freq_daily_true); F_true[<span class="hljs-number">3</span>,<span class="hljs-number">3</span>] = damp_daily_true * cos(freq_daily_true)
+
+<span class="hljs-comment"># Weekly Block</span>
+F_true[<span class="hljs-number">4</span>,<span class="hljs-number">4</span>] = damp_week_true * cos(freq_week_true); F_true[<span class="hljs-number">4</span>,<span class="hljs-number">5</span>] = damp_week_true * sin(freq_week_true)
+F_true[<span class="hljs-number">5</span>,<span class="hljs-number">4</span>] = -damp_week_true * sin(freq_week_true); F_true[<span class="hljs-number">5</span>,<span class="hljs-number">5</span>] = damp_week_true * cos(freq_week_true)
+
+<span class="hljs-comment"># AR Block</span>
+F_true[<span class="hljs-number">6</span>,<span class="hljs-number">6</span>] = rho_ar_true
+
+<span class="hljs-comment"># 2. Extract the Learned F (Mean of the Posterior)</span>
+<span class="hljs-comment"># Assuming &#x27;results&#x27; contains the output of the first infer() call</span>
+F_learned_mean = transition(mean(results.posteriors[:F]))
+
+<span class="hljs-comment"># 3. Compare and Visualize</span>
+println(<span class="hljs-string">&quot;--- Transition Matrix Comparison ---&quot;</span>)
+println(<span class="hljs-string">&quot;True Transition Matrix F:&quot;</span>)
+display(round.(F_true, digits=<span class="hljs-number">3</span>))
+
+println(<span class="hljs-string">&quot;\nLearned Transition Matrix F (Posterior Mean):&quot;</span>)
+display(round.(F_learned_mean, digits=<span class="hljs-number">3</span>))
+
+<span class="hljs-comment"># Calculate error metrics</span>
+mse_f = mean((F_learned_mean .- F_true).^<span class="hljs-number">2</span>)
+println(<span class="hljs-string">&quot;\nMean Squared Error of F elements: &quot;</span>, round(mse_f, digits=<span class="hljs-number">6</span>))
+
+<span class="hljs-comment"># Plot Comparison Heatmaps</span>
+p_true = heatmap(F_true, title=<span class="hljs-string">&quot;True F&quot;</span>, yflip=<span class="hljs-literal">true</span>, aspect_ratio=:equal, clim=(<span class="hljs-number">0</span>,<span class="hljs-number">1</span>))
+p_learned = heatmap(F_learned_mean, title=<span class="hljs-string">&quot;Learned F&quot;</span>, yflip=<span class="hljs-literal">true</span>, aspect_ratio=:equal, clim=(<span class="hljs-number">0</span>,<span class="hljs-number">1</span>))
+p_diff = heatmap(abs.(F_learned_mean - F_true), title=<span class="hljs-string">&quot;Abs. Difference&quot;</span>, yflip=<span class="hljs-literal">true</span>, aspect_ratio=:equal, color=:viridis)
+
+plot(p_true, p_learned, p_diff, layout=(<span class="hljs-number">1</span>,<span class="hljs-number">3</span>), size=(<span class="hljs-number">1200</span>, <span class="hljs-number">350</span>))
+</code></pre><pre><code class="nohighlight hljs">--- Transition Matrix Comparison ---
+True Transition Matrix F:
+6×6 Matrix{Float64}:
+ 1.0  0.0    0.0    0.0    0.0    0.0
+ 0.0  0.99  -0.0    0.0    0.0    0.0
+ 0.0  0.0    0.99   0.0    0.0    0.0
+ 0.0  0.0    0.0    0.611  0.766  0.0
+ 0.0  0.0    0.0   -0.766  0.611  0.0
+ 0.0  0.0    0.0    0.0    0.0    0.7
+
+Learned Transition Matrix F (Posterior Mean):
+6×6 Matrix{Float64}:
+ 1.0   0.0    0.0     0.0    0.0    0.0
+ 0.0   0.237  0.224   0.0    0.0    0.0
+ 0.0  -0.224  0.237   0.0    0.0    0.0
+ 0.0   0.0    0.0     0.257  0.069  0.0
+ 0.0   0.0    0.0    -0.069  0.257  0.0
+ 0.0   0.0    0.0     0.0    0.0    0.253
+
+Mean Squared Error of F elements: 0.073774</code></pre><p><img src="Bayesian Structured Time Series_9_1.png" alt/></p><p>We can see that the model is able to capture the structure of the data and the weekly cycle. It fails to capture the daily cycle, this makes sense as the model is only given data with the weekly cycle as input. </p><pre><code class="language-julia hljs">z_means = mean.(results.posteriors[:z])
+z_vars = var.(results.posteriors[:z]);
+
+level_means, level_vars = getindex.(z_means, <span class="hljs-number">1</span>), getindex.(z_vars, <span class="hljs-number">1</span>)
+daily_means, daily_vars = getindex.(z_means, <span class="hljs-number">2</span>), getindex.(z_vars, <span class="hljs-number">2</span>)
+weekly_means, weekly_vars = getindex.(z_means, <span class="hljs-number">4</span>), getindex.(z_vars, <span class="hljs-number">4</span>)
+ar_means, ar_vars = getindex.(z_means, <span class="hljs-number">6</span>), getindex.(z_vars, <span class="hljs-number">6</span>)
+temp_means = β_mean .* temperature
+
+pred_means = mean.(results.predictions[:y][<span class="hljs-keyword">end</span>])
+pred_vars = var.(results.predictions[:y][<span class="hljs-keyword">end</span>]);
+</code></pre><pre><code class="language-julia hljs">
+history_window = <span class="hljs-number">50</span> 
+
+start_idx = max(<span class="hljs-number">1</span>, n_train - history_window)
+
+p_forecast = plot(dates[start_idx:n_train], demand[start_idx:n_train], 
+    label=<span class="hljs-string">&quot;Training Data (last <span class="hljs-variable">$history_window</span> days)&quot;</span>, color=:gray, 
+    title=<span class="hljs-string">&quot;Forecast: <span class="hljs-subst">$(n_predict)</span> Steps Ahead&quot;</span>,
+    legend=:topleft
+)
+
+plot!(dates[n_train+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>], demand[n_train+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>], 
+    label=<span class="hljs-string">&quot;Simulated Demand&quot;</span>, color=:red, lw=<span class="hljs-number">2</span>
+)
+
+<span class="hljs-comment"># We assume pred_means aligns with the full dataset length</span>
+plot!(dates[n_train+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>], pred_means[n_train+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>], 
+    ribbon=sqrt.(pred_vars[n_train+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>]), 
+    label=<span class="hljs-string">&quot;Mean Forecast (±2σ)&quot;</span>, color=:green, fillalpha=<span class="hljs-number">0.2</span>, lw=<span class="hljs-number">2</span>
+)
+
+vline!([dates[n_train]], label=<span class="hljs-string">&quot;Cutoff&quot;</span>, color=:black, linestyle=:dash)
+
+display(p_forecast)
+</code></pre><p><img src="Bayesian Structured Time Series_11_1.png" alt/></p><pre><code class="language-julia hljs">l = <span class="hljs-meta">@layout</span> [a; b; c; d]
+p_trend = plot(dates[<span class="hljs-number">1</span>:n_train], level_means[<span class="hljs-number">1</span>:n_train], ribbon=sqrt.(level_vars[<span class="hljs-number">1</span>:n_train]), label=<span class="hljs-string">&quot;Trend (Base Demand)&quot;</span>, color=:blue)
+p_week  = plot(dates[<span class="hljs-number">1</span>:n_train], weekly_means[<span class="hljs-number">1</span>:n_train], ribbon=sqrt.(weekly_vars[<span class="hljs-number">1</span>:n_train]), label=<span class="hljs-string">&quot;Weekly Seasonality (Zoom)&quot;</span>, color=:purple, lw=<span class="hljs-number">2</span>)
+p_daily = plot(dates[<span class="hljs-number">1</span>:n_train], daily_means[<span class="hljs-number">1</span>:n_train], ribbon=sqrt.(daily_vars[<span class="hljs-number">1</span>:n_train]), label=<span class="hljs-string">&quot;Daily Seasonality (Zoom)&quot;</span>, color=:orange)
+p_ar    = plot(dates[<span class="hljs-number">1</span>:n_train], ar_means[<span class="hljs-number">1</span>:n_train], ribbon=sqrt.(ar_vars[<span class="hljs-number">1</span>:n_train]), label=<span class="hljs-string">&quot;AR Residuals&quot;</span>, color=:gray)
+
+plot(p_trend, p_week, p_daily, p_ar, layout=l, size=(<span class="hljs-number">800</span>, <span class="hljs-number">1000</span>))
+</code></pre><p><img src="Bayesian Structured Time Series_12_1.png" alt/></p><p>And now! Let&#39;s predict some future! For that we use a short pre-downloaded weather forecast (bundled with this example) covering the days right after our historical window [Note by the time you read this, it could be way beyond Neurips 2025, or even way beyond 2025 :D] but hope you could still use it for some tacos predictions in San Diego :D</p><pre><code class="language-julia hljs"><span class="hljs-comment"># Like the historical data, the forecast is a pre-downloaded snapshot (open-meteo Forecast API,</span>
+<span class="hljs-comment"># 14 days from the snapshot date) that ships with this example, keeping the notebook offline and</span>
+<span class="hljs-comment"># reproducible. Regenerate `weather_forecast.csv` the same way to refresh it.</span>
+<span class="hljs-keyword">function</span> get_forecast(days::<span class="hljs-built_in">Int</span>)
+    println(<span class="hljs-string">&quot;📂 Loading Forecast snapshot&quot;</span>)
+    df = CSV.read(joinpath(<span class="hljs-meta">@__DIR__</span>, <span class="hljs-string">&quot;weather_forecast.csv&quot;</span>), DataFrame; types = <span class="hljs-built_in">Dict</span>(:Date =&gt; Date))
+    <span class="hljs-keyword">return</span> first(df, days)
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">get_forecast (generic function with 1 method)</code></pre><h3 id="Showtime"><a class="docs-heading-anchor" href="#Showtime">Showtime</a><a id="Showtime-1"></a><a class="docs-heading-anchor-permalink" href="#Showtime" title="Permalink"></a></h3><p>Now, let&#39;s predict the future! We use the bundled 14-day weather forecast snapshot. (Note: By the time you read this, Neurips 2025 might be ancient history, but hopefully, the code still helps you find the best days for tacos in San Diego!)</p><pre><code class="language-julia hljs">days_ahead = <span class="hljs-number">14</span>
+
+df_weather_future  = get_forecast(days_ahead)
+
+df_weather_full = vcat(df_weather_history, df_weather_future)
+unique!(df_weather_full, :Date)
+sort!(df_weather_full, :Date)
+
+df_demand_history = calculate_taco_demand(deepcopy(df_weather_history))
+demand_history = df_demand_history.Taco_Demand_Index
+
+temperature_full = df_weather_full.Max_Temp_F
+dates_full = df_weather_full.Date;
+
+
+X_input_future = [[temp] <span class="hljs-keyword">for</span> temp <span class="hljs-keyword">in</span> temperature_full]
+<span class="hljs-comment"># We observe the historical demand and forecast every remaining day in the combined</span>
+<span class="hljs-comment"># timeline. Deriving the number of forecast steps from the data keeps `y` aligned with</span>
+<span class="hljs-comment"># `dates_full`/`X_input_future` regardless of how many forecast days overlap the history.</span>
+n_forecast_steps = length(dates_full) - length(demand_history)
+y_input_future = [demand_history; fill(<span class="hljs-literal">missing</span>, n_forecast_steps)]
+
+results_future = infer(
+    model = rxsts(H=H_vec, X=X_input_future, R=R, priors=priors),
+    data = (y = y_input_future,),
+    constraints = rxsts_constraints(),
+    algorithm = rxsts_algorithm(),
+    initialization = rxsts_init(priors),
+    options = (limit_stack_depth = <span class="hljs-number">100</span>,),
+    returnvars = KeepLast(),
+    iterations = <span class="hljs-number">15</span>, <span class="hljs-comment"># VMP Iterations</span>
+    showprogress = <span class="hljs-literal">true</span>
+)
+</code></pre><pre><code class="nohighlight hljs">📂 Loading Forecast snapshot
+Inference results:
+  Posteriors       | available for (z_shock, μ, F, τy, Q, z, β, η, zprev, z
+_mean)
+  Predictions      | available for (y)</code></pre><pre><code class="language-julia hljs">y_pred_mean = mean.(results_future.predictions[:y][<span class="hljs-keyword">end</span>])
+y_pred_var = var.(results_future.predictions[:y][<span class="hljs-keyword">end</span>]);
+</code></pre><pre><code class="language-julia hljs">n_view = <span class="hljs-number">30</span>
+n_total = length(dates_full)
+view_range = (n_total - n_view):n_total
+n_train = length(demand_history)
+
+<span class="hljs-comment"># Indices</span>
+hist_indices = intersect(view_range, <span class="hljs-number">1</span>:n_train)
+pred_indices = intersect(view_range, n_train:n_total)
+
+future_means = y_pred_mean[n_train+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>]
+min_val, min_idx_local = findmin(future_means)
+
+<span class="hljs-comment"># Map back to global index</span>
+best_idx_global = n_train + min_idx_local
+best_date = dates_full[best_idx_global]
+
+println(<span class="hljs-string">&quot;The optimal date for tacos is: <span class="hljs-variable">$best_date</span>&quot;</span>)
+
+<span class="hljs-comment"># PLOT</span>
+p = plot(dates_full[hist_indices], demand_history[hist_indices], 
+    label = <span class="hljs-string">&quot;Simulated Demand&quot;</span>, color = :red, lw = <span class="hljs-number">2</span>,
+    title = <span class="hljs-string">&quot;Forecast: Next <span class="hljs-subst">$(length(pred_indices)</span>-1) Days&quot;</span>, 
+    legend = :topleft, ylabel=<span class="hljs-string">&quot;Demand Index&quot;</span>)
+
+plot!(dates_full[pred_indices], y_pred_mean[pred_indices], 
+    ribbon = sqrt.(y_pred_var[pred_indices]),
+    label = <span class="hljs-string">&quot;Forecast&quot;</span>, color = :blue, lw = <span class="hljs-number">2</span>, fillalpha=<span class="hljs-number">0.2</span>)
+
+<span class="hljs-comment"># Mark the snapshot cutoff (the &quot;today&quot; of the pre-downloaded data)</span>
+vline!([REFERENCE_DATE], label=<span class="hljs-string">&quot;Snapshot Date&quot;</span>, color=:black, linestyle=:dash)
+
+<span class="hljs-comment"># Mark &quot;Best Date&quot; with a Vertical Line + EXACT DATE in Legend</span>
+vline!([best_date], 
+    linestyle = :dot, linewidth = <span class="hljs-number">2</span>, color = :green, 
+    label = <span class="hljs-string">&quot;Best Date: <span class="hljs-variable">$best_date</span>&quot;</span>)
+
+<span class="hljs-comment"># Highlight the specific minimum point</span>
+scatter!([best_date], [min_val], 
+    color = :gold, markersize = <span class="hljs-number">8</span>, markerstrokecolor = :green, label = <span class="hljs-string">&quot;&quot;</span>)
+
+<span class="hljs-comment"># Simplified Annotation pointing to the date</span>
+annotate!(best_date, min_val - <span class="hljs-number">10</span>, 
+    text(<span class="hljs-string">&quot;Use this entry point!&quot;</span>, :top, :center, <span class="hljs-number">8</span>, :green))
+
+display(p)
+</code></pre><pre><code class="nohighlight hljs">The optimal date for tacos is: 2026-07-10</code></pre><p><img src="Bayesian Structured Time Series_16_1.png" alt/></p><h2 id="3.-Bonus-Track:-Poisson-Likelihood-(Counting-Tacos)"><a class="docs-heading-anchor" href="#3.-Bonus-Track:-Poisson-Likelihood-(Counting-Tacos)">3. Bonus Track: Poisson Likelihood (Counting Tacos)</a><a id="3.-Bonus-Track:-Poisson-Likelihood-(Counting-Tacos)-1"></a><a class="docs-heading-anchor-permalink" href="#3.-Bonus-Track:-Poisson-Likelihood-(Counting-Tacos)" title="Permalink"></a></h2><p>The Gaussian model assumes demand is continuous. But tacos are discrete integers! To handle this, we swap the Likelihood to <strong>Poisson</strong>. Since Poisson is not conjugate to Gaussian states, we use the <strong>Augmented Poisson</strong> node to approximate the posterior.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">struct</span> AugmentedPoisson <span class="hljs-keyword">end</span>
+<span class="hljs-meta">@define_factor_node</span>(node = AugmentedPoisson, type = Stochastic, interfaces = [:out, :η])
+
+<span class="hljs-comment"># The rule samples from the random number generator the engine gives it, `ctx.rng`</span>
+<span class="hljs-meta">@define_message_update_rule</span>(
+    node = AugmentedPoisson, target = :η,
+    args = (q[:out]::PointMass,),
+    ctx = (:rng,),
+    body = (ctx, args) -&gt; <span class="hljs-keyword">begin</span>
+        m_λ = getresult(<span class="hljs-meta">@call_message_update_rule</span>(node = Poisson, target = :l, q = (out = args.q[:out],)))
+        samples = rand(ctx.rng, m_λ, <span class="hljs-number">500</span>)
+        map!(λ -&gt; log(λ + <span class="hljs-number">1e-6</span>), samples, samples)
+        <span class="hljs-keyword">return</span> NormalMeanVariance(mean(samples), var(samples))
+    <span class="hljs-keyword">end</span>,
+)
+
+<span class="hljs-comment">#Return the median of the log Normal distribution after exp because the mean is causing instability.</span>
+<span class="hljs-meta">@define_message_update_rule</span>(
+    node = AugmentedPoisson, target = :out,
+    args = (q[:η]::GaussianDistributionsFamily,),
+    body = (args) -&gt; Poisson(exp(mean(args.q[:η]))),
+)
+
+
+<span class="hljs-meta">@model</span> <span class="hljs-keyword">function</span> rxsts_poisson(H, X, y, R, priors)
+    β  ~ priors[:β]
+    Q  ~ priors[:Q]
+    η  ~ MvNormal(mean=mean(priors[:η]), precision=Q)
+    zprev ~ priors[:z0]
+    F     ~ priors[:F]
+    <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> eachindex(y)
+        z₁[t] ~ ContinuousTransition(zprev, F, <span class="hljs-number">1e-2</span>diageye(D))
+        z₂[t] ~ R * η
+        z[t]  ~ z₁[t] + z₂[t]
+        μ[t]  ~ dot(H, z[t]) + dot(X[t], β)
+        y[t]  ~ AugmentedPoisson(μ[t])
+        zprev = z[t]
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-meta">@constraints</span> <span class="hljs-keyword">function</span> rxsts_poisson_constraints()
+    q(z, z₁, z₂, zprev, F, Q, η, μ, β, y) = q(z, z₁, z₂, zprev, β, η, μ,y)q(F)q(Q)
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-meta">@algorithm</span> <span class="hljs-keyword">function</span> rxsts_poisson_algorithm()
+    ContinuousTransition() -&gt; CTVMP(transition)
+<span class="hljs-keyword">end</span>
+
+priors_poisson = <span class="hljs-built_in">Dict</span>(
+    :β  =&gt; MvNormalMeanPrecision(zeros(<span class="hljs-number">1</span>), diageye(<span class="hljs-number">1</span>)),
+    :z0 =&gt; MvNormalMeanPrecision(ones(D), diageye(D)),
+    :F  =&gt; MvNormalMeanPrecision(randn(rng, <span class="hljs-number">5</span>), diageye(<span class="hljs-number">5</span>)),
+    :Q  =&gt; Wishart(<span class="hljs-number">6</span>, diagm([<span class="hljs-number">1.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">1.0</span>])),
+    :η  =&gt; MvNormalMeanPrecision(randn(rng, <span class="hljs-number">4</span>), diageye(<span class="hljs-number">4</span>))
+)
+
+<span class="hljs-meta">@initialization</span> <span class="hljs-keyword">function</span> rxsts_poisson_init(priors)
+    q(F)  = priors[:F]
+    q(Q)  = priors[:Q]
+    μ(z)  = priors[:z0]
+    μ(z₁) = priors[:z0]
+ 
+<span class="hljs-keyword">end</span>
+
+X_input = [[temp] <span class="hljs-keyword">for</span> temp <span class="hljs-keyword">in</span> df_history.Max_Temp_F] 
+
+n_total_current = length(X_input)
+n_predict_current = <span class="hljs-built_in">Int</span>(round(n_total_current * <span class="hljs-number">0.05</span>))
+n_train_current   = n_total_current - n_predict_current
+
+y_poisson_in = [
+    round.(<span class="hljs-built_in">Int</span>, df_history.Taco_Demand_Index[<span class="hljs-number">1</span>:n_train_current] / <span class="hljs-number">5</span>) ; 
+    fill(<span class="hljs-literal">missing</span>, n_predict_current)
+]
+
+y_poisson_future = round.(<span class="hljs-built_in">Int</span>, df_history.Taco_Demand_Index[n_train_current+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>] / <span class="hljs-number">5</span>) 
+
+results_poi = infer(
+    model = rxsts_poisson(H=H_vec, X=X_input, R=R, priors=priors),
+    data = (y = y_poisson_in,),
+    constraints = rxsts_poisson_constraints(),
+    algorithm = rxsts_poisson_algorithm(),
+    initialization = rxsts_poisson_init(priors),
+    returnvars = KeepLast(),
+    options = (limit_stack_depth = <span class="hljs-number">100</span>, context = (rng = rng,)),
+    iterations = <span class="hljs-number">15</span>, showprogress = <span class="hljs-literal">true</span>
+)
+</code></pre><pre><code class="nohighlight hljs">Inference results:
+  Posteriors       | available for (μ, F, z₂, Q, z, β, η, zprev, z₁)
+  Predictions      | available for (y)</code></pre><p>This is the structure of <code>rxsts_poisson</code>:</p><pre><code class="language-julia hljs">results_poi.model.structure
+</code></pre><div class="gppl-view" id="gppl-view-1-36541ab263388359"><style>.gppl-view{position:relative;border:1px solid #d0d7de;border-radius:8px;background:#fff;overflow:hidden;max-width:100%}
+.gppl-view svg,.gppl-view img{display:block;max-width:100%;margin:0 auto}
+.gppl-view.gppl-live svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gppl-view.gppl-drag svg{cursor:grabbing}
+.gppl-view .gppl-tools{display:none;position:absolute;top:8px;right:8px;gap:4px}
+.gppl-view.gppl-live .gppl-tools{display:flex}
+.gppl-view.gppl-bar{padding-top:40px}
+.gppl-view svg:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+.gppl-view .gppl-note{display:none;position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px}
+.gppl-view .gppl-note.gppl-on{display:block}
+.gppl-view .gppl-tools button{all:unset;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;text-align:center;line-height:26px;font:14px/26px system-ui,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer}
+.gppl-view .gppl-tools button:hover{background:#eaeef2}
+.gppl-view .gppl-tools button:focus-visible{outline:2px solid #0969da}
+.gppl-view [data-node],.gppl-view [data-from]{transition:opacity .12s}
+.gppl-view.gppl-focus [data-node]:not(.gppl-on),.gppl-view.gppl-focus [data-from]:not(.gppl-on){opacity:.18}
+.gppl-view.gppl-dark{background:#0d1117;border-color:#30363d}
+.gppl-dark .gppl-note{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button:hover{background:#30363d}
+.gppl-dark svg [fill="#ffffff"]:not(text){fill:#0d1117}
+.gppl-dark svg [stroke="#ffffff"]{stroke:#0d1117}
+.gppl-dark svg [fill="#ddf4ff"]{fill:#0c2d4a}
+.gppl-dark svg [stroke="#0969da"]{stroke:#4493f8}
+.gppl-dark svg [fill="#d0d7de"]{fill:#3d444d}
+.gppl-dark svg [stroke="#1f2328"]{stroke:#c9d1d9}
+.gppl-dark svg [fill="#1f2328"]{fill:#e6edf3}
+.gppl-dark svg [fill="#57606a"]{fill:#9198a1}
+.gppl-dark svg [stroke="#8d96a0"]{stroke:#656c76}
+.gppl-dark svg [stroke="#6e7781"]{stroke:#8b949e}
+.gppl-dark svg [fill="#6e7781"]{fill:#8b949e}
+.gppl-dark svg [stroke="#8250df"]{stroke:#ab7df8}
+.gppl-dark svg [fill="#8250df"]{fill:#ab7df8}
+.gppl-dark svg [fill="#fff1e5"]{fill:#4a2a10}
+.gppl-dark svg [fill="#bc4c00"]{fill:#ffa657}
+.gppl-dark svg [stroke="#bc4c00"]{stroke:#ffa657}
+.gppl-dark svg [fill="#ffeff7"]{fill:#42182f}
+.gppl-dark svg [fill="#bf3989"]{fill:#ff8bc7}
+.gppl-dark svg [stroke="#bf3989"]{stroke:#ff8bc7}
+.gppl-dark svg [stroke="#1a7f37"]{stroke:#3fb950}
+.gppl-dark svg [fill="#1a7f37"]{fill:#3fb950}
+.gppl-dark svg [fill="#0a5cff"]{fill:#5b93ff}
+.gppl-dark svg [stroke="#0a5cff"]{stroke:#5b93ff}
+.gppl-dark svg [fill="#e6261f"]{fill:#ff6a61}
+.gppl-dark svg [stroke="#e6261f"]{stroke:#ff6a61}
+.gppl-dark svg [fill="#00915a"]{fill:#35c488}
+.gppl-dark svg [stroke="#00915a"]{stroke:#35c488}
+.gppl-dark svg [fill="#c47f00"]{fill:#ffb400}
+.gppl-dark svg [stroke="#c47f00"]{stroke:#ffb400}
+.gppl-dark svg [fill="#8a3ffc"]{fill:#b58cff}
+.gppl-dark svg [stroke="#8a3ffc"]{stroke:#b58cff}
+.gppl-dark svg [fill="#00889e"]{fill:#3cc7dd}
+.gppl-dark svg [stroke="#00889e"]{stroke:#3cc7dd}
+</style><img alt="The structure of the model" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTM0LjgiIGhlaWdodD0iMTU1NS4wIiB2aWV3Qm94PSItNTg0LjggLTIyLjAgMTEzNC44IDE1NTUuMCIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxTRk1vbm8tUmVndWxhcixNZW5sbyxtb25vc3BhY2UiPjxyZWN0IHg9Ii01ODQuOCIgeT0iLTIyLjAiIHdpZHRoPSIxMTM0LjgiIGhlaWdodD0iMTU1NS4wIiBmaWxsPSIjZmZmZmZmIi8+PGRlZnM+PG1hcmtlciBpZD0iZ3BwbC1hcnJvdyIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjNmU3NzgxIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1lYXJsaWVyIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiM4MjUwZGYiLz48L21hcmtlcj48bWFya2VyIGlkPSJncHBsLWxpbmsiIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzFhN2YzNyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImdwcGwtYXJlYS0wYTVjZmYiIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSIzLjQiIG1hcmtlckhlaWdodD0iMy40IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiMwYTVjZmYiLz48L21hcmtlcj48bWFya2VyIGlkPSJncHBsLWFyZWEtZTYyNjFmIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iMy40IiBtYXJrZXJIZWlnaHQ9IjMuNCIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjZTYyNjFmIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1hcmVhLTAwOTE1YSIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjMuNCIgbWFya2VySGVpZ2h0PSIzLjQiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzAwOTE1YSIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB4PSItNTI0LjgiIHk9IjE3OC4wIiB3aWR0aD0iODYxLjEiIGhlaWdodD0iMTMzMy4wIiByeD0iOCIgZmlsbD0iIzgyNTBkZiIgZmlsbC1vcGFjaXR5PSIwLjA1IiBzdHJva2U9IiM4MjUwZGYiIHN0cm9rZS1vcGFjaXR5PSIwLjUiLz48ZyBkYXRhLWNvbnN0cmFpbnRzPSJhcmVhcyIgb3BhY2l0eT0iMC4yIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMjQzLjYiIHk9IjEwMC4wIiB3aWR0aD0iNjQuMCIgaGVpZ2h0PSI1MC4wIiByeD0iMjQuMCIgZmlsbD0iIzBhNWNmZiIgc3Ryb2tlPSJub25lIi8+PHJlY3QgeD0iMzM4LjMiIHk9IjMzNC4wIiB3aWR0aD0iNjQuMCIgaGVpZ2h0PSI1MC4wIiByeD0iMjQuMCIgZmlsbD0iIzBhNWNmZiIgc3Ryb2tlPSJub25lIi8+PHJlY3QgeD0iLTM2Mi45IiB5PSIxMDAuMCIgd2lkdGg9IjgwLjYiIGhlaWdodD0iNTAuMCIgcng9IjI0LjAiIGZpbGw9IiMwYTVjZmYiIHN0cm9rZT0ibm9uZSIvPjxyZWN0IHg9Ii02Ni45IiB5PSI3MjMuMCIgd2lkdGg9IjEwOC4wIiBoZWlnaHQ9IjY0LjAiIHJ4PSIyNC4wIiBmaWxsPSIjMGE1Y2ZmIiBzdHJva2U9Im5vbmUiLz48cmVjdCB4PSIzNi44IiB5PSI1NjguMCIgd2lkdGg9IjEwOC4wIiBoZWlnaHQ9IjY0LjAiIHJ4PSIyNC4wIiBmaWxsPSIjMGE1Y2ZmIiBzdHJva2U9Im5vbmUiLz48cmVjdCB4PSIxNTcuNSIgeT0iNzIzLjAiIHdpZHRoPSIxMDEuNiIgaGVpZ2h0PSI2NC4wIiByeD0iMjQuMCIgZmlsbD0iIzBhNWNmZiIgc3Ryb2tlPSJub25lIi8+PHJlY3QgeD0iMjAwLjkiIHk9IjExOTUuMCIgd2lkdGg9IjEwMS42IiBoZWlnaHQ9IjY0LjAiIHJ4PSIyNC4wIiBmaWxsPSIjMGE1Y2ZmIiBzdHJva2U9Im5vbmUiLz48cmVjdCB4PSIyMTYuMyIgeT0iOTkxLjAiIHdpZHRoPSIzNC4wIiBoZWlnaHQ9IjM0LjAiIHJ4PSIxNy4wIiBmaWxsPSIjMGE1Y2ZmIiBzdHJva2U9Im5vbmUiLz48cmVjdCB4PSIyNjkuNyIgeT0iMzQyLjAiIHdpZHRoPSIzNC4wIiBoZWlnaHQ9IjM0LjAiIHJ4PSIxNy4wIiBmaWxsPSIjMGE1Y2ZmIiBzdHJva2U9Im5vbmUiLz48cmVjdCB4PSItNTIwLjgiIHk9IjczMC4wIiB3aWR0aD0iMTAyLjYiIGhlaWdodD0iNTAuMCIgcng9IjI0LjAiIGZpbGw9IiMwYTVjZmYiIHN0cm9rZT0ibm9uZSIvPjxyZWN0IHg9Ii0zOTEuMiIgeT0iNzMwLjAiIHdpZHRoPSIxNzYuNCIgaGVpZ2h0PSI1MC4wIiByeD0iOC4wIiBmaWxsPSIjMGE1Y2ZmIiBzdHJva2U9Im5vbmUiLz48cGF0aCBkPSJNLTIxNy44LDc1NS4wTC01Ni45LDc1NS4wIi8+PHBhdGggZD0iTS0zMjIuNiwxNDAuMEMtMzIyLjYsMTkxLjAgLTU2Mi44LDE5MS4wIC01NjIuOCwyNDIuMEMtNTYyLjgsMzAwLjUgLTU2Mi44LDMwMC41IC01NjIuOCwzNTkuMEMtNTYyLjgsNDE3LjUgLTU2Mi44LDQxNy41IC01NjIuOCw0NzYuMEMtNTYyLjgsNTM4LjAgLTU2Mi44LDUzOC4wIC01NjIuOCw2MDAuMEMtNTYyLjgsNjUxLjAgLTMxNy4wLDY1MS4wIC0zMTcuMCw3MDIuMEMtMzE3LjAsNzE3LjUgLTMxNy4wLDcxNy41IC0zMTcuMCw3MzMuMCIvPjxwYXRoIGQ9Ik0tNDI4LjIsNzU1LjBMLTM4OC4yLDc1NS4wIi8+PHJlY3QgeD0iNjguMSIgeT0iNzM3LjAiIHdpZHRoPSI2Mi40IiBoZWlnaHQ9IjM2LjAiIHJ4PSI4LjAiIGZpbGw9IiMwYTVjZmYiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik0xMjcuNSw3NTUuMEwxNjcuNSw3NTUuMCIvPjxwYXRoIGQ9Ik0zMS4xLDc1NS4wTDcxLjEsNzU1LjAiLz48cGF0aCBkPSJNOTAuOCw2MjIuMEM5MC44LDY2Mi4wIDk5LjMsNjYyLjAgOTkuMyw3MDIuMEM5OS4zLDcyMS4wIDk5LjMsNzIxLjAgOTkuMyw3NDAuMCIvPjxyZWN0IHg9IjMxLjAiIHk9IjQ1MS4wIiB3aWR0aD0iMTE5LjciIGhlaWdodD0iNTAuMCIgcng9IjguMCIgZmlsbD0iIzBhNWNmZiIgc3Ryb2tlPSJub25lIi8+PHBhdGggZD0iTTkwLjgsNDk4LjBDOTAuOCw1MzguMCA5MC44LDUzOC4wIDkwLjgsNTc4LjAiLz48cGF0aCBkPSJNMzcwLjMsMzc0LjBDMzcwLjMsNDE0LjAgOTAuOCw0MTQuMCA5MC44LDQ1NC4wIi8+PHJlY3QgeD0iMjQ5LjMiIHk9IjIxNy4wIiB3aWR0aD0iNzQuOCIgaGVpZ2h0PSI1MC4wIiByeD0iOC4wIiBmaWxsPSIjMGE1Y2ZmIiBzdHJva2U9Im5vbmUiLz48cGF0aCBkPSJNMjg2LjcsMjY0LjBDMjg2LjcsMzA4LjAgMjg2LjcsMzA4LjAgMjg2LjcsMzUyLjAiLz48cGF0aCBkPSJNMjc1LjYsMTQwLjBDMjc1LjYsMTgwLjAgMjg2LjcsMTgwLjAgMjg2LjcsMjIwLjAiLz48cmVjdCB4PSIyMjAuNiIgeT0iMTA5Mi4wIiB3aWR0aD0iNjIuNCIgaGVpZ2h0PSIzNi4wIiByeD0iOC4wIiBmaWxsPSIjMGE1Y2ZmIiBzdHJva2U9Im5vbmUiLz48cGF0aCBkPSJNMjUxLjgsMTEyNS4wQzI1MS44LDExNjUuMCAyNTEuOCwxMTY1LjAgMjUxLjgsMTIwNS4wIi8+PHBhdGggZD0iTTIzMy4zLDEwMTUuMEMyMzMuMywxMDU1LjAgMjQxLjcsMTA1NS4wIDI0MS43LDEwOTUuMCIvPjxwYXRoIGQ9Ik0yODYuNywzNjYuMEMyODYuNyw0MjEuMCAyODYuNyw0MjEuMCAyODYuNyw0NzYuMEMyODYuNyw1MzguMCAyODYuNyw1MzguMCAyODYuNyw2MDAuMEMyODYuNyw2NTEuMCAyOTUuMiw2NTEuMCAyOTUuMiw3MDIuMEMyOTUuMiw3MzkuNSAyOTUuMiw3MzkuNSAyOTUuMiw3NzcuMEMyOTUuMiw4MzguMCAyOTUuMiw4MzguMCAyOTUuMiw4OTkuMEMyOTUuMiw5NTMuNSAyNzAuMyw5NTMuNSAyNzAuMywxMDA4LjBDMjcwLjMsMTA1MS41IDI2MS45LDEwNTEuNSAyNjEuOSwxMDk1LjAiLz48cmVjdCB4PSIxNDguNSIgeT0iODc0LjAiIHdpZHRoPSIxMTkuNyIgaGVpZ2h0PSI1MC4wIiByeD0iOC4wIiBmaWxsPSIjMGE1Y2ZmIiBzdHJva2U9Im5vbmUiLz48cGF0aCBkPSJNMjA4LjMsOTIxLjBDMjA4LjMsOTYxLjAgMjMzLjMsOTYxLjAgMjMzLjMsMTAwMS4wIi8+PHBhdGggZD0iTTIyMi4zLDc3Ny4wQzIyMi4zLDgyNy4wIDIwOC4zLDgyNy4wIDIwOC4zLDg3Ny4wIi8+PHBhdGggZD0iTTE5NC4zLDc3Ny4wQzE5NC4zLDgxMS4wIC00NjkuNSw4MTEuMCAtNDY5LjUsNzcwLjAiLz48L2c+PGcgZGF0YS1jb25zdHJhaW50cz0iYXJlYXMiIG9wYWNpdHk9IjAuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjQ3LjciIHk9IjEwMC4wIiB3aWR0aD0iNjQuMCIgaGVpZ2h0PSI1MC4wIiByeD0iMjQuMCIgZmlsbD0iI2U2MjYxZiIgc3Ryb2tlPSJub25lIi8+PC9nPjxnIGRhdGEtY29uc3RyYWludHM9ImFyZWFzIiBvcGFjaXR5PSIwLjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwOTE1YSIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSItMjc2LjMiIHk9IjEwMC4wIiB3aWR0aD0iNjQuMCIgaGVpZ2h0PSI1MC4wIiByeD0iMjQuMCIgZmlsbD0iIzAwOTE1YSIgc3Ryb2tlPSJub25lIi8+PC9nPjxwYXRoIGRhdGEtZnJvbT0iMSIgZGF0YS10bz0iMTMiIGQ9Ik0yNDQuMiwzMC4wQzI0NC4yLDcwLjAgMjc1LjYsNzAuMCAyNzUuNiwxMTAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGE1Y2ZmIiBzdHJva2Utd2lkdGg9IjIuNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtMGE1Y2ZmKSIvPjxwYXRoIGRhdGEtZnJvbT0iMiIgZGF0YS10bz0iMTQiIGQ9Ik00OC40LDMwLjBDNDguNCw3MC4wIDc5LjcsNzAuMCA3OS43LDExMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMi40IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS1lNjI2MWYpIi8+PHBhdGggZGF0YS1mcm9tPSIzIiBkYXRhLXRvPSIxNSIgZD0iTTQzNy4yLDI2NC4wQzQzNy4yLDMwNC4wIDM3MC4zLDMwNC4wIDM3MC4zLDM0NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtZGFzaGFycmF5PSI3IDUiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLTBhNWNmZikiLz48cGF0aCBkYXRhLWZyb209IjQiIGRhdGEtdG89IjE2IiBkPSJNLTM1My45LDMwLjBDLTM1My45LDcwLjAgLTMyMi42LDcwLjAgLTMyMi42LDExMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMi40IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS0wYTVjZmYpIi8+PHBhdGggZGF0YS1mcm9tPSI1IiBkYXRhLXRvPSIxNyIgZD0iTS0xNTAuMiwzMC4wQy0xNTAuMiw3MC4wIC0yNDQuMyw3MC4wIC0yNDQuMywxMTAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA5MTVhIiBzdHJva2Utd2lkdGg9IjIuNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtMDA5MTVhKSIvPjxwYXRoIGRhdGEtZnJvbT0iNiIgZGF0YS10bz0iMTgiIGQ9Ik0tMjE3LjgsNzU1LjBMLTU2LjksNzU1LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLTBhNWNmZikiLz48cGF0aCBkYXRhLWZyb209IjciIGRhdGEtdG89IjE5IiBkPSJNOTAuOCw0OTguMEM5MC44LDUzOC4wIDkwLjgsNTM4LjAgOTAuOCw1NzguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGE1Y2ZmIiBzdHJva2Utd2lkdGg9IjIuNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtMGE1Y2ZmKSIvPjxwYXRoIGRhdGEtZnJvbT0iOCIgZGF0YS10bz0iMjAiIGQ9Ik0xMjcuNSw3NTUuMEwxNjcuNSw3NTUuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGE1Y2ZmIiBzdHJva2Utd2lkdGg9IjIuNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtMGE1Y2ZmKSIvPjxwYXRoIGRhdGEtZnJvbT0iOSIgZGF0YS10bz0iMjIiIGQ9Ik0yMDguMyw5MjEuMEMyMDguMyw5NjEuMCAyMzMuMyw5NjEuMCAyMzMuMywxMDAxLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLTBhNWNmZikiLz48cGF0aCBkYXRhLWZyb209IjEwIiBkYXRhLXRvPSIyMyIgZD0iTTI4Ni43LDI2NC4wQzI4Ni43LDMwOC4wIDI4Ni43LDMwOC4wIDI4Ni43LDM1Mi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMi40IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS0wYTVjZmYpIi8+PHBhdGggZGF0YS1mcm9tPSIxMSIgZGF0YS10bz0iMjEiIGQ9Ik0yNTEuOCwxMTI1LjBDMjUxLjgsMTE2NS4wIDI1MS44LDExNjUuMCAyNTEuOCwxMjA1LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLTBhNWNmZikiLz48cGF0aCBkYXRhLWZyb209IjEyIiBkYXRhLXRvPSIyNCIgZD0iTTI1MS44LDEzNTkuMEMyNTEuOCwxMzk5LjAgMjUxLjgsMTM5OS4wIDI1MS44LDE0MzkuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIxNCIgZGF0YS10bz0iMyIgZD0iTTc5LjcsMTQwLjBDNzkuNywxODAuMCA0MzcuMiwxODAuMCA0MzcuMiwyMjAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTYyNjFmIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNyA1IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS1lNjI2MWYpIi8+PHBhdGggZGF0YS1mcm9tPSIxNiIgZGF0YS10bz0iNiIgZD0iTS0zMjIuNiwxNDAuMEMtMzIyLjYsMTkxLjAgLTU2Mi44LDE5MS4wIC01NjIuOCwyNDIuMEMtNTYyLjgsMzAwLjUgLTU2Mi44LDMwMC41IC01NjIuOCwzNTkuMEMtNTYyLjgsNDE3LjUgLTU2Mi44LDQxNy41IC01NjIuOCw0NzYuMEMtNTYyLjgsNTM4LjAgLTU2Mi44LDUzOC4wIC01NjIuOCw2MDAuMEMtNTYyLjgsNjUxLjAgLTMxNy4wLDY1MS4wIC0zMTcuMCw3MDIuMEMtMzE3LjAsNzE3LjUgLTMxNy4wLDcxNy41IC0zMTcuMCw3MzMuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGE1Y2ZmIiBzdHJva2Utd2lkdGg9IjIuNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtMGE1Y2ZmKSIvPjxwYXRoIGRhdGEtZnJvbT0iMTciIGRhdGEtdG89IjYiIGQ9Ik0tMjQ0LjMsMTQwLjBDLTI0NC4zLDE5MS4wIC01NDAuOCwxOTEuMCAtNTQwLjgsMjQyLjBDLTU0MC44LDMwMC41IC01NDAuOCwzMDAuNSAtNTQwLjgsMzU5LjBDLTU0MC44LDQxNy41IC01NDAuOCw0MTcuNSAtNTQwLjgsNDc2LjBDLTU0MC44LDUzOC4wIC01NDAuOCw1MzguMCAtNTQwLjgsNjAwLjBDLTU0MC44LDY1MS4wIC0yODkuMCw2NTEuMCAtMjg5LjAsNzAyLjBDLTI4OS4wLDcxNy41IC0yODkuMCw3MTcuNSAtMjg5LjAsNzMzLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwOTE1YSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtMDA5MTVhKSIvPjxwYXRoIGRhdGEtZnJvbT0iMTUiIGRhdGEtdG89IjciIGQ9Ik0zNzAuMywzNzQuMEMzNzAuMyw0MTQuMCA5MC44LDQxNC4wIDkwLjgsNDU0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLTBhNWNmZikiLz48cGF0aCBkYXRhLWZyb209IjE4IiBkYXRhLXRvPSI4IiBkPSJNMzEuMSw3NTUuMEw3MS4xLDc1NS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMi40IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS0wYTVjZmYpIi8+PHBhdGggZGF0YS1mcm9tPSIxOSIgZGF0YS10bz0iOCIgZD0iTTkwLjgsNjIyLjBDOTAuOCw2NjIuMCA5OS4zLDY2Mi4wIDk5LjMsNzAyLjBDOTkuMyw3MjEuMCA5OS4zLDcyMS4wIDk5LjMsNzQwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLTBhNWNmZikiLz48cGF0aCBkYXRhLWZyb209IjIwIiBkYXRhLXRvPSI5IiBkPSJNMjIyLjMsNzc3LjBDMjIyLjMsODI3LjAgMjA4LjMsODI3LjAgMjA4LjMsODc3LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLTBhNWNmZikiLz48cGF0aCBkYXRhLWZyb209IjEzIiBkYXRhLXRvPSIxMCIgZD0iTTI3NS42LDE0MC4wQzI3NS42LDE4MC4wIDI4Ni43LDE4MC4wIDI4Ni43LDIyMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMi40IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS0wYTVjZmYpIi8+PHBhdGggZGF0YS1mcm9tPSIyMiIgZGF0YS10bz0iMTEiIGQ9Ik0yMzMuMywxMDE1LjBDMjMzLjMsMTA1NS4wIDI0MS43LDEwNTUuMCAyNDEuNywxMDk1LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLTBhNWNmZikiLz48cGF0aCBkYXRhLWZyb209IjIzIiBkYXRhLXRvPSIxMSIgZD0iTTI4Ni43LDM2Ni4wQzI4Ni43LDQyMS4wIDI4Ni43LDQyMS4wIDI4Ni43LDQ3Ni4wQzI4Ni43LDUzOC4wIDI4Ni43LDUzOC4wIDI4Ni43LDYwMC4wQzI4Ni43LDY1MS4wIDI5NS4yLDY1MS4wIDI5NS4yLDcwMi4wQzI5NS4yLDczOS41IDI5NS4yLDczOS41IDI5NS4yLDc3Ny4wQzI5NS4yLDgzOC4wIDI5NS4yLDgzOC4wIDI5NS4yLDg5OS4wQzI5NS4yLDk1My41IDI3MC4zLDk1My41IDI3MC4zLDEwMDguMEMyNzAuMywxMDUxLjUgMjYxLjksMTA1MS41IDI2MS45LDEwOTUuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGE1Y2ZmIiBzdHJva2Utd2lkdGg9IjIuNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFyZWEtMGE1Y2ZmKSIvPjxwYXRoIGRhdGEtZnJvbT0iMjEiIGRhdGEtdG89IjEyIiBkPSJNMjUxLjgsMTI0OS4wQzI1MS44LDEyODkuMCAyNTEuOCwxMjg5LjAgMjUxLjgsMTMyOS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMi40IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJlYS0wYTVjZmYpIi8+PHBhdGggZGF0YS1mcm9tPSIyNSIgZGF0YS10bz0iNiIgZD0iTS00MjguMiw3NTUuMEwtMzg4LjIsNzU1LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcmVhLTBhNWNmZikiLz48cGF0aCBkYXRhLWZyb209IjIwIiBkYXRhLXRvPSIyNSIgZD0iTTE5NC4zLDc3Ny4wQzE5NC4zLDgxMS4wIC00NjkuNSw4MTEuMCAtNDY5LjUsNzcwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzgyNTBkZiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0IiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtZWFybGllcikiLz48cGF0aCBkYXRhLWZyb209IjMiIGRhdGEtdG89IjE1IiBkPSJNNDMwLjksMjk0LjhMNDE2LjAsMjg2LjgiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PHBhdGggZGF0YS1mcm9tPSIzIiBkYXRhLXRvPSIxNSIgZD0iTTQzMC45LDI5NC44TDQxNi4wLDI4Ni44IiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkYXRhLWZyb209IjE0IiBkYXRhLXRvPSIzIiBkPSJNNDEwLjgsMjExLjRMNDEwLjYsMTk0LjUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PHBhdGggZGF0YS1mcm9tPSIxNCIgZGF0YS10bz0iMyIgZD0iTTQxMC44LDIxMS40TDQxMC42LDE5NC41IiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkYXRhLWZyb209IjE3IiBkYXRhLXRvPSI2IiBkPSJNLTI5Ny4wLDcwOC40TC0yODEuMCw3MDIuOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjgiLz48cGF0aCBkYXRhLWZyb209IjE3IiBkYXRhLXRvPSI2IiBkPSJNLTI5Ny4wLDcwOC40TC0yODEuMCw3MDIuOCIgc3Ryb2tlPSIjMDA5MTVhIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHRleHQgeD0iNDM3LjIiIHk9IjIwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj7OmzwvdGV4dD48dGV4dCB4PSItMzE3LjAiIHk9IjcyMi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj54PC90ZXh0Pjx0ZXh0IHg9Ii0yODkuMCIgeT0iNzIyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmE8L3RleHQ+PHRleHQgeD0iOTAuOCIgeT0iNDQzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmluPC90ZXh0Pjx0ZXh0IHg9IjQ5LjEiIHk9Ijc1MC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjwvdGV4dD48dGV4dCB4PSI5OS4zIiB5PSI3MjkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW48L3RleHQ+PHRleHQgeD0iMjA4LjMiIHk9Ijg2Ni4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjI8L3RleHQ+PHRleHQgeD0iMjg2LjciIHk9IjIwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjI8L3RleHQ+PHRleHQgeD0iMjQxLjciIHk9IjEwODQuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW48L3RleHQ+PHRleHQgeD0iMjYxLjkiIHk9IjEwODQuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW48L3RleHQ+PHRleHQgeD0iMjUxLjgiIHk9IjEzMTguMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+zrc8L3RleHQ+PHRleHQgeD0iLTQxMC4yIiB5PSI3NTAuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+eDwvdGV4dD48dGV4dCB4PSItNTE2LjgiIHk9IjE1MDUuMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM4MjUwZGYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5mb3IgdCBpbiBlYWNoaW5kZXgoeSkgIMOXIDEwOTc8L3RleHQ+PGcgZGF0YS1ub2RlPSIxIj48dGl0bGU+zrIgfiBwcmlvcnNbOs6yXTwvdGl0bGU+PHJlY3QgeD0iMTU1LjQiIHk9IjAuMCIgd2lkdGg9IjE3Ny43IiBoZWlnaHQ9IjMwLjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjI0NC4yIiB5PSIxOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk12Tm9ybWFsTWVhblByZWNpc2lvbjwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIyIj48dGl0bGU+USB+IHByaW9yc1s6UV08L3RpdGxlPjxyZWN0IHg9IjEwLjgiIHk9IjAuMCIgd2lkdGg9Ijc1LjIiIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNDguNCIgeT0iMTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5XaXNoYXJ0PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjMiPjx0aXRsZT7OtyB+IE12Tm9ybWFsKG1lYW4gPSBtZWFuKHByaW9yc1s6zrddKSwgcHJlY2lzaW9uID0gUSk8L3RpdGxlPjxyZWN0IHg9IjM0OC4zIiB5PSIyMjAuMCIgd2lkdGg9IjE3Ny43IiBoZWlnaHQ9IjQ0LjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjQzNy4yIiB5PSIyMzkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5Ndk5vcm1hbE1lYW5QcmVjaXNpb248L3RleHQ+PHRleHQgeD0iNDM3LjIiIHk9IjI1My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPs68ID0gemVyb3MoNCk8L3RleHQ+PGcgZGF0YS1jb25zdHJhaW50cz0iY2x1c3RlcnMiIGRpc3BsYXk9Im5vbmUiPjxyZWN0IHg9IjM0Ni4zIiB5PSIyMTguMCIgd2lkdGg9IjE4MS43IiBoZWlnaHQ9IjQ4LjAiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIzNDguMyIgeT0iMjIwLjAiIHdpZHRoPSI4NS45IiBoZWlnaHQ9IjQ0LjAiIHJ4PSI0IiBmaWxsPSIjMGE1Y2ZmIiBmaWxsLW9wYWNpdHk9IjAuMjUiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iNDQwLjIiIHk9IjIyMC4wIiB3aWR0aD0iODUuOSIgaGVpZ2h0PSI0NC4wIiByeD0iNCIgZmlsbD0iI2U2MjYxZiIgZmlsbC1vcGFjaXR5PSIwLjI1IiBzdHJva2U9IiNlNjI2MWYiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjQzNy4yIiB5PSIyMzkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+TXZOb3JtYWxNZWFuUHJlY2lzaW9uPC90ZXh0Pjx0ZXh0IHg9IjQzNy4yIiB5PSIyNTMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+zrwgPSB6ZXJvcyg0KTwvdGV4dD48L2c+PC9nPjxnIGRhdGEtbm9kZT0iNCI+PHRpdGxlPnpwcmV2IH4gcHJpb3JzWzp6MF08L3RpdGxlPjxyZWN0IHg9Ii00NDIuOCIgeT0iMC4wIiB3aWR0aD0iMTc3LjciIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iLTM1My45IiB5PSIxOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk12Tm9ybWFsTWVhblByZWNpc2lvbjwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI1Ij48dGl0bGU+RiB+IHByaW9yc1s6Rl08L3RpdGxlPjxyZWN0IHg9Ii0yMzkuMSIgeT0iMC4wIiB3aWR0aD0iMTc3LjciIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iLTE1MC4yIiB5PSIxOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk12Tm9ybWFsTWVhblByZWNpc2lvbjwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI2Ij48dGl0bGU+euKCgVt0XSB+IENvbnRpbnVvdXNUcmFuc2l0aW9uKHpwcmV2LCBGLCAwLjAxICogZGlhZ2V5ZShEKSk8L3RpdGxlPjxyZWN0IHg9Ii0zODguMiIgeT0iNzMzLjAiIHdpZHRoPSIxNzAuNCIgaGVpZ2h0PSI0NC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSItMzAzLjAiIHk9Ijc1Mi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPkNvbnRpbnVvdXNUcmFuc2l0aW9uPC90ZXh0Pjx0ZXh0IHg9Ii0zMDMuMCIgeT0iNzY2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+VyA9IDbDlzYgbWF0cml4PC90ZXh0PjxnIGRhdGEtY29uc3RyYWludHM9ImNsdXN0ZXJzIiBkaXNwbGF5PSJub25lIj48cmVjdCB4PSItMzkwLjIiIHk9IjczMS4wIiB3aWR0aD0iMTc0LjQiIGhlaWdodD0iNDguMCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9Ii0zODguMiIgeT0iNzMzLjAiIHdpZHRoPSIxNzAuNCIgaGVpZ2h0PSI0NC4wIiByeD0iNCIgZmlsbD0iIzBhNWNmZiIgZmlsbC1vcGFjaXR5PSIwLjI1IiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9Ii0zMDEuMCIgeT0iNzI4LjAiIHdpZHRoPSIyNi4wIiBoZWlnaHQ9IjE0LjAiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSItMjk5LjAiIHk9IjczMC4wIiB3aWR0aD0iMjIuMCIgaGVpZ2h0PSIxMC4wIiByeD0iNCIgZmlsbD0iIzAwOTE1YSIgZmlsbC1vcGFjaXR5PSIwLjI1IiBzdHJva2U9IiMwMDkxNWEiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9Ii0zMDMuMCIgeT0iNzUyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPkNvbnRpbnVvdXNUcmFuc2l0aW9uPC90ZXh0Pjx0ZXh0IHg9Ii0zMDMuMCIgeT0iNzY2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPlcgPSA2w5c2IG1hdHJpeDwvdGV4dD48L2c+PGcgZGF0YS10YWc9IiI+PHRpdGxlPmFsZ29yaXRobTogQ1RWTVAodHJhbnNpdGlvbik8L3RpdGxlPjxwYXRoIGQ9Ik0tMjIzLjgsNzMzLjBRLTIyMy44LDcxOC41IC0xOTcuOCw3MTguNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmM0YzAwIiBzdHJva2UtZGFzaGFycmF5PSIyIDMiLz48cmVjdCB4PSItMTk3LjgiIHk9IjcwMi4wIiB3aWR0aD0iMTI4LjkiIGhlaWdodD0iMzMuMCIgcng9IjMiIGZpbGw9IiNmZmYxZTUiIHN0cm9rZT0iI2JjNGMwMCIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjx0ZXh0IHg9Ii0xMzMuNCIgeT0iNzE1LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOS4wIiBmaWxsPSIjNTc2MDZhIj5hbGdvcml0aG08L3RleHQ+PHRleHQgeD0iLTEzMy40IiB5PSI3MjguMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjYmM0YzAwIj5DVFZNUCh0cmFuc2l0aW9uKTwvdGV4dD48L2c+PC9nPjxnIGRhdGEtbm9kZT0iNyI+PHRpdGxlPnrigoJbdF0gfiBSICogzrc8L3RpdGxlPjxyZWN0IHg9IjM0LjAiIHk9IjQ1NC4wIiB3aWR0aD0iMTEzLjciIGhlaWdodD0iNDQuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iOTAuOCIgeT0iNDczLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+KjwvdGV4dD48dGV4dCB4PSI5MC44IiB5PSI0ODcuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj5BID0gNsOXNCBtYXRyaXg8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iOCI+PHRpdGxlPnpbdF0gfiB64oKBW3RdICsgeuKCglt0XTwvdGl0bGU+PHJlY3QgeD0iNzEuMSIgeT0iNzQwLjAiIHdpZHRoPSI1Ni40IiBoZWlnaHQ9IjMwLjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9Ijk5LjMiIHk9Ijc1OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPis8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iOSI+PHRpdGxlPs68W3RdIH4gZG90KEgsIHpbdF0pICsgZG90KFhbdF0sIM6yKTwvdGl0bGU+PHJlY3QgeD0iMTUxLjUiIHk9Ijg3Ny4wIiB3aWR0aD0iMTEzLjciIGhlaWdodD0iNDQuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMjA4LjMiIHk9Ijg5Ni4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPmRvdDwvdGV4dD48dGV4dCB4PSIyMDguMyIgeT0iOTEwLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+aW4xID0gNiB2ZWN0b3I8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTAiPjx0aXRsZT7OvFt0XSB+IGRvdChILCB6W3RdKSArIGRvdChYW3RdLCDOsik8L3RpdGxlPjxyZWN0IHg9IjI1Mi4zIiB5PSIyMjAuMCIgd2lkdGg9IjY4LjgiIGhlaWdodD0iNDQuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMjg2LjciIHk9IjIzOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPmRvdDwvdGV4dD48dGV4dCB4PSIyODYuNyIgeT0iMjUzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+aW4xID0g4oCmPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjExIj48dGl0bGU+zrxbdF0gfiBkb3QoSCwgelt0XSkgKyBkb3QoWFt0XSwgzrIpPC90aXRsZT48cmVjdCB4PSIyMjMuNiIgeT0iMTA5NS4wIiB3aWR0aD0iNTYuNCIgaGVpZ2h0PSIzMC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIyNTEuOCIgeT0iMTExNC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPis8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTIiPjx0aXRsZT55W3RdIH4gQXVnbWVudGVkUG9pc3NvbijOvFt0XSk8L3RpdGxlPjxyZWN0IHg9IjE4MS4yIiB5PSIxMzI5LjAiIHdpZHRoPSIxNDEuMSIgaGVpZ2h0PSIzMC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIyNTEuOCIgeT0iMTM0OC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPkF1Z21lbnRlZFBvaXNzb248L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTMiPjx0aXRsZT7OsjwvdGl0bGU+PHJlY3QgeD0iMjUzLjYiIHk9IjExMC4wIiB3aWR0aD0iNDQuMCIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMGE1Y2ZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIyNzUuNiIgeT0iMTI5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+zrI8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTQiPjx0aXRsZT5RPC90aXRsZT48cmVjdCB4PSI1Ny43IiB5PSIxMTAuMCIgd2lkdGg9IjQ0LjAiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2U2MjYxZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNzkuNyIgeT0iMTI5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+UTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxNSI+PHRpdGxlPs63PC90aXRsZT48cmVjdCB4PSIzNDguMyIgeT0iMzQ0LjAiIHdpZHRoPSI0NC4wIiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjM3MC4zIiB5PSIzNjMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij7OtzwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxNiI+PHRpdGxlPnpwcmV2PC90aXRsZT48cmVjdCB4PSItMzUyLjkiIHk9IjExMC4wIiB3aWR0aD0iNjAuNiIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMGE1Y2ZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSItMzIyLjYiIHk9IjEyOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnpwcmV2PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjE3Ij48dGl0bGU+RjwvdGl0bGU+PHJlY3QgeD0iLTI2Ni4zIiB5PSIxMTAuMCIgd2lkdGg9IjQ0LjAiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzAwOTE1YSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iLTI0NC4zIiB5PSIxMjkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5GPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjE4Ij48dGl0bGU+euKCgVt0XTwvdGl0bGU+PHJlY3QgeD0iLTU2LjkiIHk9IjczMy4wIiB3aWR0aD0iODguMCIgaGVpZ2h0PSI0NC4wIiByeD0iMjIuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMGE1Y2ZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSItMTIuOSIgeT0iNzUyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+euKCgVt0XTwvdGV4dD48dGV4dCB4PSItMTIuOSIgeT0iNzY2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+euKCgVsxOjEwOTddPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjE5Ij48dGl0bGU+euKCglt0XTwvdGl0bGU+PHJlY3QgeD0iNDYuOCIgeT0iNTc4LjAiIHdpZHRoPSI4OC4wIiBoZWlnaHQ9IjQ0LjAiIHJ4PSIyMi4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjkwLjgiIHk9IjU5Ny4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnrigoJbdF08L3RleHQ+PHRleHQgeD0iOTAuOCIgeT0iNjExLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+euKCglsxOjEwOTddPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjIwIj48dGl0bGU+elt0XTwvdGl0bGU+PHJlY3QgeD0iMTY3LjUiIHk9IjczMy4wIiB3aWR0aD0iODEuNiIgaGVpZ2h0PSI0NC4wIiByeD0iMjIuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMGE1Y2ZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIyMDguMyIgeT0iNzUyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+elt0XTwvdGV4dD48dGV4dCB4PSIyMDguMyIgeT0iNzY2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+elsxOjEwOTddPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjIxIj48dGl0bGU+zrxbdF08L3RpdGxlPjxyZWN0IHg9IjIxMC45IiB5PSIxMjA1LjAiIHdpZHRoPSI4MS42IiBoZWlnaHQ9IjQ0LjAiIHJ4PSIyMi4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjI1MS44IiB5PSIxMjI0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+zrxbdF08L3RleHQ+PHRleHQgeD0iMjUxLjgiIHk9IjEyMzguMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj7OvFsxOjEwOTddPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjIyIj48dGl0bGU+PC90aXRsZT48cmVjdCB4PSIyMjYuMyIgeT0iMTAwMS4wIiB3aWR0aD0iMTQuMCIgaGVpZ2h0PSIxNC4wIiByeD0iNy4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIvPjwvZz48ZyBkYXRhLW5vZGU9IjIzIj48dGl0bGU+PC90aXRsZT48cmVjdCB4PSIyNzkuNyIgeT0iMzUyLjAiIHdpZHRoPSIxNC4wIiBoZWlnaHQ9IjE0LjAiIHJ4PSI3LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzBhNWNmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxIi8+PC9nPjxnIGRhdGEtbm9kZT0iMjQiPjx0aXRsZT55W3RdPC90aXRsZT48cmVjdCB4PSIyMTAuOSIgeT0iMTQzOS4wIiB3aWR0aD0iODEuNiIgaGVpZ2h0PSI0NC4wIiByeD0iMjIuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMjUxLjgiIHk9IjE0NTguMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij55W3RdPC90ZXh0Pjx0ZXh0IHg9IjI1MS44IiB5PSIxNDcyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+eVsxOjEwOTddPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjI1Ij48dGl0bGU+elt0IC0gMV08L3RpdGxlPjxyZWN0IHg9Ii01MTAuOCIgeT0iNzQwLjAiIHdpZHRoPSI4Mi42IiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwYTVjZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+PHRleHQgeD0iLTQ2OS41IiB5PSI3NTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij56W3QgLSAxXTwvdGV4dD48L2c+PC9zdmc+"><script>(function(){
+const root=document.getElementById("gppl-view-1-36541ab263388359");if(!root||root.classList.contains("gppl-live"))return;
+const img=root.querySelector("img");const code=new TextDecoder().decode(Uint8Array.from(atob(img.src.split(",")[1]),c=>c.charCodeAt(0)));
+const parsed=new DOMParser().parseFromString(code,"image/svg+xml");if(parsed.querySelector("parsererror"))return;
+const svg=document.importNode(parsed.documentElement,true);
+svg.querySelectorAll("marker").forEach(m=>{const id=m.id,own=id+"-gppl-view-1-36541ab263388359";m.id=own;svg.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(e=>e.setAttribute("marker-end",`url(#${own})`))});
+svg.setAttribute("role","group");svg.setAttribute("aria-label",img.alt+". Arrow keys move the picture, + and - zoom, 0 shows the complete model.");svg.setAttribute("tabindex","0");
+img.replaceWith(svg);
+const parts=[...svg.querySelectorAll("[data-constraints]")],splitTitle="Cut each factor into the clusters of the constraints";let cutted=false;
+const split=()=>{cutted=!cutted;parts.forEach(e=>{if((e.dataset.constraints==="clusters")===cutted)e.removeAttribute("display");else e.setAttribute("display","none")});
+const e=root.querySelector("[data-act=split]");e.textContent=cutted?"Areas":"Clusters";e.title=cutted?"Show the variables that stay joint as areas":splitTitle;e.setAttribute("aria-label",e.title);bar()};
+const tools=document.createElement("div");tools.className="gppl-tools";root.appendChild(tools);
+[["in","+","Zoom in (Ctrl or ⌘ and scroll)"],["out","−","Zoom out"],["fit","Fit","Show the complete model"],["save","↓ SVG","Download the complete picture as an SVG file"],...(parts.length?[["split","Clusters",splitTitle]]:[])].forEach(([act,text,title])=>{
+const e=document.createElement("button");e.dataset.act=act;e.textContent=text;e.title=title;e.setAttribute("aria-label",title);tools.appendChild(e)});
+const b=svg.viewBox.baseVal;const home={x:b.x,y:b.y,w:b.width,h:b.height};let v={...home};
+const height=Math.min(home.h,560);root.style.height=height+"px";root.classList.add("gppl-live");
+const draw=()=>svg.setAttribute("viewBox",[v.x,v.y,v.w,v.h].join(" "));
+const paint=document.createElement("canvas").getContext("2d",{willReadFrequently:true});const page=new AbortController(),watch=[];
+const theme=()=>{if(!root.isConnected){page.abort();watch.forEach(o=>o.disconnect());return}
+paint.fillStyle=getComputedStyle(root.parentElement).color;paint.fillRect(0,0,1,1);const [r,g,b]=paint.getImageData(0,0,1,1).data;root.classList.toggle("gppl-dark",.299*r+.587*g+.114*b>140)};
+const later=()=>{theme();setTimeout(theme,300)};
+theme();addEventListener("load",later,{signal:page.signal});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later,{signal:page.signal});
+[document.documentElement,document.body].forEach(e=>{const o=new MutationObserver(later);o.observe(e,{attributes:true});watch.push(o)});
+const bar=()=>{root.classList.remove("gppl-bar");const t=root.querySelector(".gppl-tools").getBoundingClientRect();if(!t.width)return;const hit=(l,o,r,b)=>r>t.left-6&&l<t.right+6&&b>t.top-6&&o<t.bottom+6;
+const covered=e=>{if(!e.dataset.from){const r=e.getBoundingClientRect();return hit(r.left,r.top,r.right,r.bottom)}const m=e.getScreenCTM(),n=e.getTotalLength();for(let i=0;i<=60;i++){const p=e.getPointAtLength(n*i/60).matrixTransform(m);if(hit(p.x,p.y,p.x,p.y))return true}return false};
+if([...svg.querySelectorAll("g[data-node],text,path[data-from]")].some(covered))root.classList.add("gppl-bar")};
+bar();addEventListener("load",bar,{signal:page.signal});
+const width=root.clientWidth,scale=0.7;if(width&&Math.min(width/home.w,height/home.h)<0.45){v={w:width/scale,h:height/scale,x:0,y:home.y};v.x=home.w<v.w?home.x+(home.w-v.w)/2:home.x;draw()}
+const point=(x,y)=>{const m=svg.getScreenCTM().inverse();return{x:x*m.a+m.e,y:y*m.d+m.f}};
+const zoom=(k,p)=>{const w=Math.min(home.w*4,Math.max(Math.min(home.w/20,(root.clientWidth||home.w)/3),v.w*k));k=w/v.w;v={x:p.x-(p.x-v.x)*k,y:p.y-(p.y-v.y)*k,w:w,h:v.h*k};draw()};
+const center=()=>({x:v.x+v.w/2,y:v.y+v.h/2});
+const save=()=>{const s=svg.cloneNode(true);s.setAttribute("viewBox",[home.x,home.y,home.w,home.h].join(" "));s.setAttribute("width",home.w);s.setAttribute("height",home.h);
+s.style.background="#fff";s.querySelectorAll(".gppl-on").forEach(e=>e.classList.remove("gppl-on"));
+const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"}));
+const a=document.createElement("a");a.href=url;a.download="model.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const act={in:()=>zoom(1/1.3,center()),out:()=>zoom(1.3,center()),fit:()=>{v={...home};draw()},save:save,split:split};
+root.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>act[e.dataset.act]()));
+svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.01),point(e.clientX,e.clientY))},{passive:false});
+svg.addEventListener("dblclick",e=>{e.preventDefault();zoom(e.shiftKey?1.6:1/1.6,point(e.clientX,e.clientY))});
+const fingers=new Map();let dragged=false;
+svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);dragged=true;root.classList.add("gppl-drag")});
+svg.addEventListener("pointermove",e=>{const last=fingers.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(fingers.size===1){const s=svg.getScreenCTM().a;v.x-=(now.x-last.x)/s;v.y-=(now.y-last.y)/s;draw()}
+else{const other=[...fingers].find(([id])=>id!==e.pointerId)[1],far=p=>Math.hypot(p.x-other.x,p.y-other.y);if(far(now)>0)zoom(far(last)/far(now),point((now.x+other.x)/2,(now.y+other.y)/2))}
+fingers.set(e.pointerId,now)});
+const stop=e=>{fingers.delete(e.pointerId);if(!fingers.size){dragged=false;root.classList.remove("gppl-drag")}};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+const move=(x,y)=>()=>{v.x+=x*v.w/10;v.y+=y*v.h/10;draw()};
+const keys={ArrowLeft:move(-1,0),ArrowRight:move(1,0),ArrowUp:move(0,-1),ArrowDown:move(0,1),"+":act.in,"=":act.in,"-":act.out,"0":act.fit};
+svg.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!keys[e.key])return;e.preventDefault();e.stopPropagation();keys[e.key]()});
+const note=document.createElement("div");note.className="gppl-note";note.setAttribute("role","status");root.appendChild(note);
+const tell=text=>{note.textContent=text;note.classList.toggle("gppl-on",!!text)};
+svg.querySelectorAll("[data-mark]").forEach(m=>{const text=m.querySelector("title").textContent;m.setAttribute("tabindex","0");m.setAttribute("role","note");m.setAttribute("aria-label",text);
+m.addEventListener("focus",()=>tell(text));m.addEventListener("blur",()=>tell(""));m.addEventListener("pointerup",()=>tell(text))});
+const nodes=svg.querySelectorAll("[data-node]"),edges=svg.querySelectorAll("[data-from]");
+nodes.forEach(n=>{const i=n.dataset.node;
+n.addEventListener("mouseenter",()=>{if(dragged)return;const on=new Set([i]);edges.forEach(e=>{const t=e.dataset.from===i||e.dataset.to===i;e.classList.toggle("gppl-on",t);if(t){on.add(e.dataset.from);on.add(e.dataset.to)}});nodes.forEach(m=>m.classList.toggle("gppl-on",on.has(m.dataset.node)));root.classList.add("gppl-focus")});
+n.addEventListener("mouseleave",()=>root.classList.remove("gppl-focus"))});
+})();
+</script></div><pre><code class="language-julia hljs">y_dists = results_poi.predictions[:y][<span class="hljs-keyword">end</span>]
+max_count = maximum(filter(!ismissing, y_poisson_in)) + <span class="hljs-number">20</span>  
+
+n_show_history = <span class="hljs-number">50</span> 
+time_range = max(<span class="hljs-number">1</span>, n_train_current - n_show_history):n_total_current
+
+pmf_matrix = zeros(max_count+<span class="hljs-number">1</span>, length(time_range))
+<span class="hljs-keyword">for</span> (i, t) <span class="hljs-keyword">in</span> enumerate(time_range)
+    dist = y_dists[t]  
+    <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-number">0</span>:max_count
+        pmf_matrix[k+<span class="hljs-number">1</span>, i] = pdf(dist, k)
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+y_actual = filter(!ismissing, y_poisson_in)
+
+p_pmf = heatmap(time_range, <span class="hljs-number">0</span>:max_count, pmf_matrix,
+    xlabel=<span class="hljs-string">&quot;Time Index&quot;</span>, ylabel=<span class="hljs-string">&quot;Demand Count&quot;</span>, 
+    title=<span class="hljs-string">&quot;Prediction PMF at Each Time Point&quot;</span>,
+    color=:viridis, colorbar_title=<span class="hljs-string">&quot;Probability&quot;</span>)
+
+scatter!(collect(<span class="hljs-number">1</span>:n_train_current)[<span class="hljs-keyword">end</span>-n_show_history:<span class="hljs-keyword">end</span>], y_actual[<span class="hljs-keyword">end</span>-n_show_history:<span class="hljs-keyword">end</span>], label=<span class="hljs-string">&quot;Training Data&quot;</span>, color=:orange, markersize=<span class="hljs-number">3</span>, alpha=<span class="hljs-number">0.8</span>)
+scatter!(collect(n_train_current+<span class="hljs-number">1</span>:n_total_current), y_poisson_future, label=<span class="hljs-string">&quot;Simulated future&quot;</span>, color=:red, markersize=<span class="hljs-number">3</span>, alpha=<span class="hljs-number">0.8</span>)
+vline!([n_train_current], label=<span class="hljs-string">&quot;Forecast Start&quot;</span>, linestyle=:dash, color=:white, lw=<span class="hljs-number">2</span>)
+display(p_pmf)
+</code></pre><p><img src="Bayesian Structured Time Series_19_1.png" alt/></p><pre><code class="language-julia hljs">time_stretch = <span class="hljs-number">10.0</span>
+prob_scale = <span class="hljs-number">10.0</span>
+y_pred_means = mean.(y_dists)
+
+n_train_show = <span class="hljs-number">30</span>
+train_start = max(<span class="hljs-number">1</span>, n_train_current - n_train_show)
+
+p_pred = plot(xlabel=<span class="hljs-string">&quot;Time Index&quot;</span>, ylabel=<span class="hljs-string">&quot;Demand&quot;</span>, 
+    title=<span class="hljs-string">&quot;Forecast: <span class="hljs-subst">$(n_predict_current)</span> Steps Ahead&quot;</span>,
+    size=(<span class="hljs-number">1400</span>, <span class="hljs-number">600</span>), legend=:topleft)
+
+
+scatter!(collect(<span class="hljs-number">1</span>:n_train_current)[<span class="hljs-keyword">end</span>-n_show_history:<span class="hljs-keyword">end</span>], y_actual[<span class="hljs-keyword">end</span>-n_show_history:<span class="hljs-keyword">end</span>], label=<span class="hljs-string">&quot;Training Data&quot;</span>, color=:blue, markersize=<span class="hljs-number">3</span>, alpha=<span class="hljs-number">1.0</span>)
+
+<span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> n_train_current:n_total_current
+    dist = y_dists[t]
+    λ = mean(dist)
+    support = max(<span class="hljs-number">0</span>, floor(<span class="hljs-built_in">Int</span>, λ-<span class="hljs-number">3</span>*sqrt(λ))):ceil(<span class="hljs-built_in">Int</span>, λ+<span class="hljs-number">3</span>*sqrt(λ))
+    probs = pdf.(dist, support)
+    
+    <span class="hljs-keyword">for</span> (k, prob) <span class="hljs-keyword">in</span> zip(support, probs)
+        plot!([t - prob*prob_scale, t + prob*prob_scale], [k, k], 
+            lw=<span class="hljs-number">5</span>, alpha=<span class="hljs-number">0.4</span>, color=:green, label=<span class="hljs-string">&quot;&quot;</span>)
+    <span class="hljs-keyword">end</span>
+    
+ 
+<span class="hljs-keyword">end</span>
+scatter!(collect(n_train_current+<span class="hljs-number">1</span>:n_total_current), y_pred_means[n_train_current+<span class="hljs-number">1</span>:n_total_current], 
+color=:darkgreen, markersize=<span class="hljs-number">5</span>, label=<span class="hljs-string">&quot;Predictions&quot;</span>, alpha=<span class="hljs-number">0.8</span>)
+scatter!(collect(n_train_current+<span class="hljs-number">1</span>:n_total_current), y_poisson_future, color=:red, markersize=<span class="hljs-number">8</span>, 
+label=<span class="hljs-string">&quot;Simulated Future&quot;</span>, alpha=<span class="hljs-number">0.8</span>, markershape=:star5)
+
+
+vline!([n_train_current], label=<span class="hljs-string">&quot;Forecast Start&quot;</span>, linestyle=:dash, color=:black, lw=<span class="hljs-number">2</span>)
+display(p_pred)
+</code></pre><p><img src="Bayesian Structured Time Series_20_1.png" alt/></p><pre><code class="language-julia hljs">
+</code></pre><hr/><div class="admonition is-info" id="Contributing-ed99edef2eb71018"><header class="admonition-header">Contributing<a class="admonition-anchor" href="#Contributing-ed99edef2eb71018" title="Permalink"></a></header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><div class="admonition is-compat" id="Environment-ff396b893972ebd3"><header class="admonition-header">Environment<a class="admonition-anchor" href="#Environment-ff396b893972ebd3" title="Permalink"></a></header><div class="admonition-body"><p>This example was executed in a clean, isolated environment. Below are the exact package versions used:</p><p>For reproducibility:</p><ul><li>Use the same package versions when running locally</li><li>Report any issues with package compatibility</li></ul></div></div><pre><code class="nohighlight hljs">Status `/tmp/jl_0pngd6/Project.toml`
+⌅ [336ed68f] CSV v0.10.17
+  [be169b08] ContinuousTransitionMessagePassingRules v1.3.1
+  [a93c6f00] DataFrames v1.8.3
+⌃ [31c24e10] Distributions v0.25.134
+  [91a5bcdd] Plots v1.41.11
+  [86711068] RxInfer v6.4.0
+  [860ef19b] StableRNGs v1.1.0
+  [10745b16] Statistics v1.11.5
+  [ade2ca70] Dates v1.11.0
+  [37e2e46d] LinearAlgebra v1.13.0
+  [9a3f8284] Random v1.11.0
+Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated`
+</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../autoregressive_active_inference/">« Autoregressive Active Inference</a><a class="docs-footer-nextpage" href="../chance_constraints/">Chance Constraints »</a><div class="flexbox-break"></div><p class="footer-message">Created in <a href="https://biaslab.github.io/">BIASlab</a>, maintained by <a href="https://github.com/ReactiveBayes">ReactiveBayes</a>, powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 25 December 2026 15:33">Friday 25 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

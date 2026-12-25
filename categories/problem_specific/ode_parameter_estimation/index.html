@@ -1,105 +1,239 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Ode Parameter Estimation · RxInfer.jl Examples</title><meta name="title" content="Ode Parameter Estimation · RxInfer.jl Examples"/><meta property="og:title" content="Ode Parameter Estimation · RxInfer.jl Examples"/><meta property="twitter:title" content="Ode Parameter Estimation · RxInfer.jl Examples"/><meta name="description" content="A repository of examples and tutorials for RxInfer.jl, a Julia package for reactive message passing inference in probabilistic models."/><meta property="og:description" content="A repository of examples and tutorials for RxInfer.jl, a Julia package for reactive message passing inference in probabilistic models."/><meta property="twitter:description" content="A repository of examples and tutorials for RxInfer.jl, a Julia package for reactive message passing inference in probabilistic models."/><meta property="og:url" content="https://examples.rxinfer.ml/categories/problem_specific/ode_parameter_estimation/"/><meta property="twitter:url" content="https://examples.rxinfer.ml/categories/problem_specific/ode_parameter_estimation/"/><link rel="canonical" href="https://examples.rxinfer.ml/categories/problem_specific/ode_parameter_estimation/"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-GMFX620VEP"></script><script>  window.dataLayer = window.dataLayer || [];
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Ode Parameter Estimation · RxInfer.jl Examples</title><meta name="title" content="Ode Parameter Estimation · RxInfer.jl Examples"/><meta property="og:title" content="Ode Parameter Estimation · RxInfer.jl Examples"/><meta property="twitter:title" content="Ode Parameter Estimation · RxInfer.jl Examples"/><meta name="description" content="ODE Parameter Estimation with RxInfer.jl\nAn example of solving Lotka Volterra ODE with RxInfer.jl. Reference: [Lotka Volterra ODE](https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations).\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="og:description" content="ODE Parameter Estimation with RxInfer.jl\nAn example of solving Lotka Volterra ODE with RxInfer.jl. Reference: [Lotka Volterra ODE](https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations).\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="twitter:description" content="ODE Parameter Estimation with RxInfer.jl\nAn example of solving Lotka Volterra ODE with RxInfer.jl. Reference: [Lotka Volterra ODE](https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations).\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="og:url" content="https://examples.rxinfer.com/categories/problem_specific/ode_parameter_estimation/"/><meta property="twitter:url" content="https://examples.rxinfer.com/categories/problem_specific/ode_parameter_estimation/"/><link rel="canonical" href="https://examples.rxinfer.com/categories/problem_specific/ode_parameter_estimation/"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-GMFX620VEP"></script><script>  window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-GMFX620VEP', {'page_path': location.pathname + location.search + location.hash});
-</script><script data-outdated-warner src="../../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.050/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../../assets/documenter.js"></script><script src="../../../search_index.js"></script><script src="../../../siteinfo.js"></script><script src="../../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../../assets/themeswap.js"></script><link href="../../../assets/theme.css" rel="stylesheet" type="text/css"/><link href="../../../assets/header.css" rel="stylesheet" type="text/css"/><script src="../../../assets/header.js"></script><script src="../../../assets/chat.js"></script><link href="../../../assets/favicon.ico" rel="icon" type="image/x-icon"/>
+</script><script data-outdated-warner src="../../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../../assets/documenter.js"></script><script src="../../../search_index.js"></script><script src="../../../siteinfo.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../../assets/themeswap.js"></script><link href="../../../assets/theme.css" rel="stylesheet" type="text/css"/><link href="../../../assets/header.css" rel="stylesheet" type="text/css"/><script src="../../../assets/header.js"></script><script src="../../../assets/chat.js"></script><link href="../../../assets/favicon.ico" rel="icon" type="image/x-icon"/>
     <meta property="og:title" content="ODE Parameter Estimation - RxInfer Examples">
     <meta name="description" content="An example of solving Lotka Volterra ODE with RxInfer.jl. Reference: [Lotka Volterra ODE](https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations).
 ">
     <meta property="og:description" content="An example of solving Lotka Volterra ODE with RxInfer.jl. Reference: [Lotka Volterra ODE](https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations).
 ">
     <meta name="keywords" content="rxinfer, julia, bayesian inference, examples, probabilistic programming, message passing, probabilistic numerics, variational inference, belief propagation, problem specific, ode, differential equations">
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://examples.rxinfer.ml/sitemap.xml">
-    </head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../../"><img class="docs-light-only" src="../../../assets/logo.svg" alt="RxInfer.jl Examples logo"/><img class="docs-dark-only" src="../../../assets/logo-dark.svg" alt="RxInfer.jl Examples logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../../../">RxInfer.jl Examples</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../../">Home</a></li><li><a class="tocitem" href="../../../how_to_contribute/">How to contribute</a></li><li><a class="tocitem" href="../../../autogenerated/list_of_examples/">List of Examples</a></li><li><span class="tocitem">Basic Examples</span><ul><li><a class="tocitem" href="../../basic_examples/bayesian_binomial_regression/">Bayesian Binomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_linear_regression/">Bayesian Linear Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_multinomial_regression/">Bayesian Multinomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/coin_toss_model/">Coin Toss Model</a></li><li><a class="tocitem" href="../../basic_examples/feature_functions_in_bayesian_regression/">Feature Functions In Bayesian Regression</a></li><li><a class="tocitem" href="../../basic_examples/hidden_markov_model/">Hidden Markov Model</a></li><li><a class="tocitem" href="../../basic_examples/kalman_filtering_and_smoothing/">Kalman Filtering And Smoothing</a></li><li><a class="tocitem" href="../../basic_examples/pomdp_control/">Pomdp Control</a></li><li><a class="tocitem" href="../../basic_examples/predicting_bike_rental_demand/">Predicting Bike Rental Demand</a></li></ul></li><li><span class="tocitem">Advanced Examples</span><ul><li><a class="tocitem" href="../../advanced_examples/active_inference_mountain_car/">Active Inference Mountain Car</a></li><li><a class="tocitem" href="../../advanced_examples/advanced_tutorial/">Advanced Tutorial</a></li><li><a class="tocitem" href="../../advanced_examples/assessing_people_skills/">Assessing People Skills</a></li><li><a class="tocitem" href="../../advanced_examples/chance_constraints/">Chance Constraints</a></li><li><a class="tocitem" href="../../advanced_examples/conjugate-computational_variational_message_passing/">Conjugate-Computational Variational Message Passing</a></li><li><a class="tocitem" href="../../advanced_examples/drone_dynamics/">Drone Dynamics</a></li><li><a class="tocitem" href="../../advanced_examples/global_parameter_optimisation/">Global Parameter Optimisation</a></li><li><a class="tocitem" href="../../advanced_examples/gp_regression_by_ssm/">Gp Regression By Ssm</a></li><li><a class="tocitem" href="../../advanced_examples/infinite_data_stream/">Infinite Data Stream</a></li><li><a class="tocitem" href="../../advanced_examples/multi-agent_trajectory_planning/">Multi-Agent Trajectory Planning</a></li><li><a class="tocitem" href="../../advanced_examples/nonlinear_sensor_fusion/">Nonlinear Sensor Fusion</a></li><li><a class="tocitem" href="../../advanced_examples/robotic_arm/">Robotic Arm</a></li></ul></li><li><span class="tocitem">Problem Specific</span><ul><li><a class="tocitem" href="../autoregressive_models/">Autoregressive Models</a></li><li><a class="tocitem" href="../gamma_mixture/">Gamma Mixture</a></li><li><a class="tocitem" href="../gaussian_mixture/">Gaussian Mixture</a></li><li><a class="tocitem" href="../hierarchical_gaussian_filter/">Hierarchical Gaussian Filter</a></li><li><a class="tocitem" href="../invertible_neural_network_tutorial/">Invertible Neural Network Tutorial</a></li><li><a class="tocitem" href="../litter_model/">Litter Model</a></li><li class="is-active"><a class="tocitem" href>Ode Parameter Estimation</a><ul class="internal"><li><a class="tocitem" href="#Introduction-to-Lotka-Volterra-Equations"><span>Introduction to Lotka-Volterra Equations</span></a></li><li><a class="tocitem" href="#The-Runge-Kutta-4th-Order-(RK4)-Method"><span>The Runge-Kutta 4th Order (RK4) Method</span></a></li><li class="toplevel"><a class="tocitem" href="#Data-Generation"><span>Data Generation</span></a></li><li class="toplevel"><a class="tocitem" href="#Data-Visualization"><span>Data Visualization</span></a></li><li class="toplevel"><a class="tocitem" href="#First-Alternative:-Global-Parameter-Optimization"><span>First Alternative: Global Parameter Optimization</span></a></li><li class="toplevel"><a class="tocitem" href="#Free-Energy-Computation"><span>Free Energy Computation</span></a></li><li class="toplevel"><a class="tocitem" href="#Second-Alternative:-RxInfer-Model-with-Prior-on-the-Parameters"><span>Second Alternative: RxInfer Model with Prior on the Parameters</span></a></li><li class="toplevel"><a class="tocitem" href="#Prior-Initialization-by-means-of-Free-Energy-Minimization"><span>Prior Initialization by means of Free Energy Minimization</span></a></li><li class="toplevel"><a class="tocitem" href="#Parameter-Inference"><span>Parameter Inference</span></a></li><li><a class="tocitem" href="#Third-Alternative:-RxInfer-Model-with-Exponential-Transformation-on-the-Parameters"><span>Third Alternative: RxInfer Model with Exponential Transformation on the Parameters</span></a></li></ul></li><li><a class="tocitem" href="../probit_model/">Probit Model</a></li><li><a class="tocitem" href="../rts_vs_bifm_smoothing/">Rts Vs Bifm Smoothing</a></li><li><a class="tocitem" href="../simple_nonlinear_node/">Simple Nonlinear Node</a></li><li><a class="tocitem" href="../structural_dynamics_with_augmented_kalman_filter/">Structural Dynamics With Augmented Kalman Filter</a></li><li><a class="tocitem" href="../universal_mixtures/">Universal Mixtures</a></li></ul></li><li><a class="tocitem" href="../../../how_build_works/">How we build the examples</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Problem Specific</a></li><li class="is-active"><a href>Ode Parameter Estimation</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Ode Parameter Estimation</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl/blob/main/docs/src/categories/problem_specific/ode_parameter_estimation/index.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><div class="admonition is-info"><header class="admonition-header">Contributing</header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><h1 id="ODE-Parameter-Estimation"><a class="docs-heading-anchor" href="#ODE-Parameter-Estimation">ODE Parameter Estimation</a><a id="ODE-Parameter-Estimation-1"></a><a class="docs-heading-anchor-permalink" href="#ODE-Parameter-Estimation" title="Permalink"></a></h1><p>In this notebook we will explore how we can solve and learn the parameters of an ODE simultaneously using RxInfer. To illustrate how we can can utilize RxInfer, we will take Lotka-Volterra differential equation as an example. We will explore three different alternatives to parameter estimation. The first alternative will demonstrate how we can use free energy to obtain point estimates. The second alternative will demonstrate how we can use a prior distribution on the parameters to obtain a posterior estimate for the unknown parameters of the ODE. The second alternative will do parameter learning in two stages. The first stage will obtain the initialization for the prior hyper-parameters and then use these initial values of the prior to obtain the posterior by message passing. The third alternative will use purely message passing. </p><pre><code class="language-julia hljs">using RxInfer, Optim, LinearAlgebra, Plots, SeeToDee, StaticArrays, StableRNGs</code></pre><h2 id="Introduction-to-Lotka-Volterra-Equations"><a class="docs-heading-anchor" href="#Introduction-to-Lotka-Volterra-Equations">Introduction to Lotka-Volterra Equations</a><a id="Introduction-to-Lotka-Volterra-Equations-1"></a><a class="docs-heading-anchor-permalink" href="#Introduction-to-Lotka-Volterra-Equations" title="Permalink"></a></h2><p>The Lotka-Volterra equations, are a pair of first-order nonlinear differential equations frequently used to describe the dynamics of biological systems in which two species interact: one as a predator and the other as prey. The equations are defined as follows:</p><p>Prey Population Dynamics:   <span>$\frac{dx}{dt} = \alpha x - \beta xy$</span></p><p>Predator Population Dynamics:   <span>$\frac{dy}{dt} = -\gamma y + \delta xy$</span></p><p>In this ODE, <span>$x$</span> is the population of the prey (e.g., rabbits), <span>$y$</span> is the population of the predator (e.g., foxes), <span>$\alpha$</span> represents the maximum growth rate of the prey, <span>$\beta$</span> is the rate of predation, <span>$\gamma$</span> is the predator&#39;s per capita death rate and <span>$\delta$</span> is the growth rate of the predator population based on the availability of prey.</p><pre><code class="language-julia hljs">function lotka_volterra(u, z, p, t)
-    α, β, δ, γ = p[SA[1,2,3,4]]
-    x, y = u[SA[1, 2]]
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://examples.rxinfer.com/sitemap.xml">
+    </head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../../"><img class="docs-light-only" src="../../../assets/logo.svg" alt="RxInfer.jl Examples logo"/><img class="docs-dark-only" src="../../../assets/logo-dark.svg" alt="RxInfer.jl Examples logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../../../">RxInfer.jl Examples</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../../">Home</a></li><li><a class="tocitem" href="../../../how_to_contribute/">How to contribute</a></li><li><a class="tocitem" href="../../../autogenerated/list_of_examples/">List of Examples</a></li><li><span class="tocitem">Basic Examples</span><ul><li><a class="tocitem" href="../../basic_examples/bayesian_binomial_regression/">Bayesian Binomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_linear_regression/">Bayesian Linear Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_multinomial_regression/">Bayesian Multinomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_networks/">Bayesian Networks</a></li><li><a class="tocitem" href="../../basic_examples/coin_toss_model/">Coin Toss Model</a></li><li><a class="tocitem" href="../../basic_examples/contextual_bandits/">Contextual Bandits</a></li><li><a class="tocitem" href="../../basic_examples/feature_functions_in_bayesian_regression/">Feature Functions In Bayesian Regression</a></li><li><a class="tocitem" href="../../basic_examples/forgetting_factors_for_online_inference/">Forgetting Factors For Online Inference</a></li><li><a class="tocitem" href="../../basic_examples/hidden_markov_model/">Hidden Markov Model</a></li><li><a class="tocitem" href="../../basic_examples/incomplete_data/">Incomplete Data</a></li><li><a class="tocitem" href="../../basic_examples/kalman_filtering_and_smoothing/">Kalman Filtering And Smoothing</a></li><li><a class="tocitem" href="../../basic_examples/pomdp_control/">Pomdp Control</a></li><li><a class="tocitem" href="../../basic_examples/predicting_bike_rental_demand/">Predicting Bike Rental Demand</a></li><li><a class="tocitem" href="../../basic_examples/sentiment_clustering_with_a_custom_text_node/">Sentiment Clustering With A Custom Text Node</a></li><li><a class="tocitem" href="../../basic_examples/t-maze_active_inference/">T-Maze Active Inference</a></li></ul></li><li><span class="tocitem">Advanced Examples</span><ul><li><a class="tocitem" href="../../advanced_examples/active_inference_mountain_car/">Active Inference Mountain Car</a></li><li><a class="tocitem" href="../../advanced_examples/assessing_people_skills/">Assessing People Skills</a></li><li><a class="tocitem" href="../../advanced_examples/autoregressive_active_inference/">Autoregressive Active Inference</a></li><li><a class="tocitem" href="../../advanced_examples/bayesian_structured_time_series/">Bayesian Structured Time Series</a></li><li><a class="tocitem" href="../../advanced_examples/chance_constraints/">Chance Constraints</a></li><li><a class="tocitem" href="../../advanced_examples/conjugate-computational_variational_message_passing/">Conjugate-Computational Variational Message Passing</a></li><li><a class="tocitem" href="../../advanced_examples/drone_dynamics/">Drone Dynamics</a></li><li><a class="tocitem" href="../../advanced_examples/efe_minimization_via_message_passing/">Efe Minimization Via Message Passing</a></li><li><a class="tocitem" href="../../advanced_examples/gp_regression_by_ssm/">Gp Regression By Ssm</a></li><li><a class="tocitem" href="../../advanced_examples/infinite_data_stream/">Infinite Data Stream</a></li><li><a class="tocitem" href="../../advanced_examples/integrating_neural_networks_with_flux.jl_and_lux.jl/">Integrating Neural Networks With Flux.Jl And Lux.Jl</a></li><li><a class="tocitem" href="../../advanced_examples/learning_dynamics_with_vaes/">Learning Dynamics With Vaes</a></li><li><a class="tocitem" href="../../advanced_examples/multi-agent_trajectory_planning/">Multi-Agent Trajectory Planning</a></li><li><a class="tocitem" href="../../advanced_examples/nonlinear_sensor_fusion/">Nonlinear Sensor Fusion</a></li><li><a class="tocitem" href="../../advanced_examples/parameter_optimisation_with_optim.jl/">Parameter Optimisation With Optim.Jl</a></li><li><a class="tocitem" href="../../advanced_examples/robotic_arm/">Robotic Arm</a></li><li><a class="tocitem" href="../../advanced_examples/solving_linear_systems_with_message_passing/">Solving Linear Systems With Message Passing</a></li></ul></li><li><span class="tocitem">Making Inference Faster</span><ul><li><a class="tocitem" href="../../making_inference_faster/caching_matrix_factorizations/">Caching Matrix Factorizations</a></li><li><a class="tocitem" href="../../making_inference_faster/compiling_rxinfer_with_reactant/">Compiling Rxinfer With Reactant</a></li><li><a class="tocitem" href="../../making_inference_faster/global_variables_in_custom_rules/">Global Variables In Custom Rules</a></li></ul></li><li><span class="tocitem">Problem Specific</span><ul><li><a class="tocitem" href="../autoregressive_models/">Autoregressive Models</a></li><li><a class="tocitem" href="../gamma_mixture/">Gamma Mixture</a></li><li><a class="tocitem" href="../gaussian_mixture/">Gaussian Mixture</a></li><li><a class="tocitem" href="../hierarchical_gaussian_filter/">Hierarchical Gaussian Filter</a></li><li><a class="tocitem" href="../invertible_neural_network_tutorial/">Invertible Neural Network Tutorial</a></li><li><a class="tocitem" href="../ising_model/">Ising Model</a></li><li><a class="tocitem" href="../litter_model/">Litter Model</a></li><li class="is-active"><a class="tocitem" href>Ode Parameter Estimation</a><ul class="internal"><li><a class="tocitem" href="#Introduction-to-Lotka-Volterra-Equations"><span>Introduction to Lotka-Volterra Equations</span></a></li><li><a class="tocitem" href="#The-Runge-Kutta-4th-Order-(RK4)-Method"><span>The Runge-Kutta 4th Order (RK4) Method</span></a></li><li class="toplevel"><a class="tocitem" href="#Data-Generation"><span>Data Generation</span></a></li><li class="toplevel"><a class="tocitem" href="#Data-Visualization"><span>Data Visualization</span></a></li><li class="toplevel"><a class="tocitem" href="#First-Alternative:-Global-Parameter-Optimization"><span>First Alternative: Global Parameter Optimization</span></a></li><li class="toplevel"><a class="tocitem" href="#Free-Energy-Computation"><span>Free Energy Computation</span></a></li><li class="toplevel"><a class="tocitem" href="#Second-Alternative:-RxInfer-Model-with-Prior-on-the-Parameters"><span>Second Alternative: RxInfer Model with Prior on the Parameters</span></a></li><li class="toplevel"><a class="tocitem" href="#Prior-Initialization-by-means-of-Free-Energy-Minimization"><span>Prior Initialization by means of Free Energy Minimization</span></a></li><li class="toplevel"><a class="tocitem" href="#Parameter-Inference"><span>Parameter Inference</span></a></li><li><a class="tocitem" href="#Third-Alternative:-RxInfer-Model-with-Exponential-Transformation-on-the-Parameters"><span>Third Alternative: RxInfer Model with Exponential Transformation on the Parameters</span></a></li></ul></li><li><a class="tocitem" href="../probit_model/">Probit Model</a></li><li><a class="tocitem" href="../rts_vs_bifm_smoothing/">Rts Vs Bifm Smoothing</a></li><li><a class="tocitem" href="../simple_nonlinear_node/">Simple Nonlinear Node</a></li><li><a class="tocitem" href="../structural_dynamics_with_augmented_kalman_filter/">Structural Dynamics With Augmented Kalman Filter</a></li><li><a class="tocitem" href="../universal_mixtures/">Universal Mixtures</a></li></ul></li><li><span class="tocitem">Universal Inference</span><ul><li><a class="tocitem" href="../../universal_inference/bayesian_neural_network/">Bayesian Neural Network</a></li><li><a class="tocitem" href="../../universal_inference/bioassay_logistic_regression/">Bioassay Logistic Regression</a></li><li><a class="tocitem" href="../../universal_inference/constrained_variables/">Constrained Variables</a></li><li><a class="tocitem" href="../../universal_inference/gaussian_mixture_without_conjugacy/">Gaussian Mixture Without Conjugacy</a></li><li><a class="tocitem" href="../../universal_inference/hierarchical_model/">Hierarchical Model</a></li><li><a class="tocitem" href="../../universal_inference/inference_report/">Inference Report</a></li><li><a class="tocitem" href="../../universal_inference/pendulum_filter_and_smoother/">Pendulum Filter And Smoother</a></li><li><a class="tocitem" href="../../universal_inference/poisson_count_series/">Poisson Count Series</a></li><li><a class="tocitem" href="../../universal_inference/poisson_regression_of_doctor_visits/">Poisson Regression Of Doctor Visits</a></li><li><a class="tocitem" href="../../universal_inference/precision_without_mean_field/">Precision Without Mean Field</a></li><li><a class="tocitem" href="../../universal_inference/stochastic_volatility/">Stochastic Volatility</a></li><li><a class="tocitem" href="../../universal_inference/tracking_with_a_squared-distance_sensor/">Tracking With A Squared-Distance Sensor</a></li></ul></li><li><span class="tocitem">Experimental Examples</span><ul><li><a class="tocitem" href="../../experimental_examples/bayesian_trust_learning/">Bayesian Trust Learning</a></li><li><a class="tocitem" href="../../experimental_examples/latent_vector_autoregressive_model/">Latent Vector Autoregressive Model</a></li><li><a class="tocitem" href="../../experimental_examples/recurrent_switching_linear_dynamical_system/">Recurrent Switching Linear Dynamical System</a></li></ul></li><li><a class="tocitem" href="../../../how_build_works/">How we build the examples</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Problem Specific</a></li><li class="is-active"><a href>Ode Parameter Estimation</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Ode Parameter Estimation</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><div class="admonition is-info" id="Contributing-ed99edef2eb71018"><header class="admonition-header">Contributing<a class="admonition-anchor" href="#Contributing-ed99edef2eb71018" title="Permalink"></a></header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><h1 id="ODE-Parameter-Estimation"><a class="docs-heading-anchor" href="#ODE-Parameter-Estimation">ODE Parameter Estimation</a><a id="ODE-Parameter-Estimation-1"></a><a class="docs-heading-anchor-permalink" href="#ODE-Parameter-Estimation" title="Permalink"></a></h1><p>In this notebook we will explore how we can solve and learn the parameters of an ODE simultaneously using RxInfer. To illustrate how we can can utilize RxInfer, we will take Lotka-Volterra differential equation as an example. We will explore three different alternatives to parameter estimation. The first alternative will demonstrate how we can use free energy to obtain point estimates. The second alternative will demonstrate how we can use a prior distribution on the parameters to obtain a posterior estimate for the unknown parameters of the ODE. The second alternative will do parameter learning in two stages. The first stage will obtain the initialization for the prior hyper-parameters and then use these initial values of the prior to obtain the posterior by message passing. The third alternative will use purely message passing. </p><pre><code class="language-julia hljs"><span class="hljs-keyword">using</span> RxInfer, Optim, LinearAlgebra, Plots,  StaticArrays, StableRNGs
+</code></pre><h2 id="Introduction-to-Lotka-Volterra-Equations"><a class="docs-heading-anchor" href="#Introduction-to-Lotka-Volterra-Equations">Introduction to Lotka-Volterra Equations</a><a id="Introduction-to-Lotka-Volterra-Equations-1"></a><a class="docs-heading-anchor-permalink" href="#Introduction-to-Lotka-Volterra-Equations" title="Permalink"></a></h2><p>The Lotka-Volterra equations, are a pair of first-order nonlinear differential equations frequently used to describe the dynamics of biological systems in which two species interact: one as a predator and the other as prey. The equations are defined as follows:</p><p>Prey Population Dynamics:   <span>$\frac{dx}{dt} = \alpha x - \beta xy$</span></p><p>Predator Population Dynamics:   <span>$\frac{dy}{dt} = -\gamma y + \delta xy$</span></p><p>In this ODE, <span>$x$</span> is the population of the prey (e.g., rabbits), <span>$y$</span> is the population of the predator (e.g., foxes), <span>$\alpha$</span> represents the maximum growth rate of the prey, <span>$\beta$</span> is the rate of predation, <span>$\gamma$</span> is the predator&#39;s per capita death rate and <span>$\delta$</span> is the growth rate of the predator population based on the availability of prey.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">function</span> lotka_volterra(u, z, p, t)
+    α, β, δ, γ = p[SA[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>]]
+    x, y = u[SA[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]]
     du1 = α * x - β * x * y
     du2 = -δ * y + γ * x * y
 
-    return [du1, du2]
-end;</code></pre><h2 id="The-Runge-Kutta-4th-Order-(RK4)-Method"><a class="docs-heading-anchor" href="#The-Runge-Kutta-4th-Order-(RK4)-Method">The Runge-Kutta 4th Order (RK4) Method</a><a id="The-Runge-Kutta-4th-Order-(RK4)-Method-1"></a><a class="docs-heading-anchor-permalink" href="#The-Runge-Kutta-4th-Order-(RK4)-Method" title="Permalink"></a></h2><p>The Runge-Kutta 4th order method is one of the most widely used numerical techniques for solving ordinary differential equations (ODEs). For a system of the form:</p><p class="math-container">\[\frac{dx}{dt} = f(x, t)\]</p><p>where <span>$x$</span> can be a scalar or vector-valued function, RK4 provides a numerical approximation with local truncation error of order <span>$O(h^5)$</span> and global error of order <span>$O(h^4)$</span>.</p><h3 id="Algorithm"><a class="docs-heading-anchor" href="#Algorithm">Algorithm</a><a id="Algorithm-1"></a><a class="docs-heading-anchor-permalink" href="#Algorithm" title="Permalink"></a></h3><p>Given the current state <span>$x_n$</span> at time <span>$t_n$</span>, RK4 computes the state at <span>$t_{n+1} = t_n + dt$</span> using four intermediate evaluations:</p><p class="math-container">\[\begin{aligned}
+    <span class="hljs-keyword">return</span> [du1, du2]
+<span class="hljs-keyword">end</span>;
+</code></pre><h2 id="The-Runge-Kutta-4th-Order-(RK4)-Method"><a class="docs-heading-anchor" href="#The-Runge-Kutta-4th-Order-(RK4)-Method">The Runge-Kutta 4th Order (RK4) Method</a><a id="The-Runge-Kutta-4th-Order-(RK4)-Method-1"></a><a class="docs-heading-anchor-permalink" href="#The-Runge-Kutta-4th-Order-(RK4)-Method" title="Permalink"></a></h2><p>The Runge-Kutta 4th order method is one of the most widely used numerical techniques for solving ordinary differential equations (ODEs). For a system of the form:</p><p class="math-container">\[\frac{dx}{dt} = f(x, t)\]</p><p>where <span>$x$</span> can be a scalar or vector-valued function, RK4 provides a numerical approximation with local truncation error of order <span>$O(h^5)$</span> and global error of order <span>$O(h^4)$</span>.</p><h3 id="Algorithm"><a class="docs-heading-anchor" href="#Algorithm">Algorithm</a><a id="Algorithm-1"></a><a class="docs-heading-anchor-permalink" href="#Algorithm" title="Permalink"></a></h3><p>Given the current state <span>$x_n$</span> at time <span>$t_n$</span>, RK4 computes the state at <span>$t_{n+1} = t_n + dt$</span> using four intermediate evaluations:</p><p class="math-container">\[\begin{aligned}
 k_1 &amp;= f(x_n, t_n) \\
 k_2 &amp;= f(x_n + \frac{dt}{2}k_1, t_n + \frac{dt}{2}) \\
 k_3 &amp;= f(x_n + \frac{dt}{2}k_2, t_n + \frac{dt}{2}) \\
 k_4 &amp;= f(x_n + dt\,k_3, t_n + dt)
-\end{aligned}\]</p><p>The solution is then advanced using a weighted average of these evaluations:</p><p class="math-container">\[x_{n+1} = x_n + \frac{dt}{6}(k_1 + 2k_2 + 2k_3 + k_4)\]</p><p>For this implementation, we will use the <code>SeeToDee</code> package to define the RK4 method. This is necessary to create a non-linear deterministic node for the RxInfer model. <code>SeeToDee</code> package requires the dynamics function to be defined as <code>f(x, u, θ, t)</code>, where <code>u</code> is the control input. Since we don&#39;t have any control input, we will set <code>u = 0</code>.</p><p>NOTE: There are many improved versions of solvers that can be more appropriate. For this simple problem though RK4 will be enough to convey the message. However, in practice for real world problems adaptive or implicit variants of solvers are preferred. </p><pre><code class="language-julia hljs">dt = 0.1 # sample_interval
+\end{aligned}\]</p><p>The solution is then advanced using a weighted average of these evaluations:</p><p class="math-container">\[x_{n+1} = x_n + \frac{dt}{6}(k_1 + 2k_2 + 2k_3 + k_4)\]</p><pre><code class="language-julia hljs"><span class="hljs-keyword">function</span> rk4_step(f::<span class="hljs-built_in">Function</span>, x, u, θ, t, dt; supersample = <span class="hljs-number">1</span>)
+    
+    <span class="hljs-meta">@inbounds</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-number">1</span>:supersample
+        dt_i = dt/supersample
+        k1 = f(x, u, θ, t)
+        k2 = f(x + dt_i/<span class="hljs-number">2</span>*k1, u, θ, t + dt_i/<span class="hljs-number">2</span>)
+        k3 = f(x + dt_i/<span class="hljs-number">2</span>*k2, u, θ, t + dt_i/<span class="hljs-number">2</span>)
+        k4 = f(x + dt_i*k3, u, θ, t + dt_i)
+        x += dt_i/<span class="hljs-number">6</span>*(k1 + <span class="hljs-number">2</span>*k2 + <span class="hljs-number">2</span>*k3 + k4)
+    <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">return</span> x
 
-function lotka_volterra_rk4(x, θ, t, dt)
-    lotka_volterra_dynamics = SeeToDee.Rk4(lotka_volterra, dt)
-    return lotka_volterra_dynamics(x, 0, θ, t)
-end</code></pre><pre><code class="nohighlight hljs">lotka_volterra_rk4 (generic function with 1 method)</code></pre><h1 id="Data-Generation"><a class="docs-heading-anchor" href="#Data-Generation">Data Generation</a><a id="Data-Generation-1"></a><a class="docs-heading-anchor-permalink" href="#Data-Generation" title="Permalink"></a></h1><p>Lotka Volterra data is generated using the RK4 method. The data is then corrupted with noise to simulate real-world observations. </p><p>DISCLAIMER: Since Lotka-Volterra equations model prey and predator dynamics, adding a Gaussian noise is not realistic. Although adding other noise forms are possible it will complicate the inference process. Therefore, we will use Gaussian noise for instructive purposes. </p><pre><code class="language-julia hljs">function generate_data(θ; x = ones(2), t =0.0, dt = 0.001, n = 1000, v = 1, seed = 123)
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">function</span> lotka_volterra_rk4(x, θ, t, dt, supersample = <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> rk4_step(lotka_volterra, x, <span class="hljs-number">0</span>, θ, t, dt)
+  
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">lotka_volterra_rk4 (generic function with 2 methods)</code></pre><h1 id="Data-Generation"><a class="docs-heading-anchor" href="#Data-Generation">Data Generation</a><a id="Data-Generation-1"></a><a class="docs-heading-anchor-permalink" href="#Data-Generation" title="Permalink"></a></h1><p>Lotka Volterra data is generated using the RK4 method. The data is then corrupted with noise to simulate real-world observations. </p><p>DISCLAIMER: Since Lotka-Volterra equations model prey and predator dynamics, adding a Gaussian noise is not realistic. Although adding other noise forms are possible it will complicate the inference process. Therefore, we will use Gaussian noise for instructive purposes. </p><pre><code class="language-julia hljs"><span class="hljs-keyword">function</span> generate_data(θ; x = ones(<span class="hljs-number">2</span>), t =<span class="hljs-number">0.0</span>, dt = <span class="hljs-number">0.001</span>, n = <span class="hljs-number">1000</span>, v = <span class="hljs-number">1</span>, seed = <span class="hljs-number">123</span>)
     rng = StableRNG(seed)
-    data = Vector{Vector{Float64}}(undef, n)
-    ts = Vector{Float64}(undef, n)
-    for i in 1:n
+    data = <span class="hljs-built_in">Vector</span>{<span class="hljs-built_in">Vector</span>{<span class="hljs-built_in">Float64</span>}}(<span class="hljs-literal">undef</span>, n)
+    ts = <span class="hljs-built_in">Vector</span>{<span class="hljs-built_in">Float64</span>}(<span class="hljs-literal">undef</span>, n)
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-number">1</span>:n
         data[i] = lotka_volterra_rk4(x, θ, t, dt)
         x = data[i]
         t += dt
         ts[i] = t
-    end
-    noisy_data = map(data) do d
+    <span class="hljs-keyword">end</span>
+    noisy_data = map(data) <span class="hljs-keyword">do</span> d
         noise = sqrt(v) * [randn(rng), randn(rng)]
         d + noise
-    end
-    return data, noisy_data, ts
-end
+    <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">return</span> data, noisy_data, ts
+<span class="hljs-keyword">end</span>
 
-noisev = 0.35
-n = 10000
-true_params = [1.0, 1.5, 3.0, 1.0]
+dt = <span class="hljs-number">0.1</span> <span class="hljs-comment"># sample_interval</span>
+noisev = <span class="hljs-number">0.35</span>
+n = <span class="hljs-number">10000</span>
+true_params = [<span class="hljs-number">1.0</span>, <span class="hljs-number">1.5</span>, <span class="hljs-number">3.0</span>, <span class="hljs-number">1.0</span>]
 data_long, noisy_data_long, ts_long = generate_data(true_params,dt = dt, n = n, v = noisev);
 
-## We create a smaller dataset for the global parameter optimization. Utilizing the entire dataset for the global optimization will take too much time. 
-n_train = 100
-data = data_long[1:n_train]
-noisy_data = noisy_data_long[1:n_train]
-ts = ts_long[1:n_train];</code></pre><h1 id="Data-Visualization"><a class="docs-heading-anchor" href="#Data-Visualization">Data Visualization</a><a id="Data-Visualization-1"></a><a class="docs-heading-anchor-permalink" href="#Data-Visualization" title="Permalink"></a></h1><pre><code class="language-julia hljs">p = plot(layout=(2,1))
-plot!(subplot=1, ts, [d[1] for d in data], label=&quot;True x₁&quot;, color=:blue)
-plot!(subplot=1, ts, [d[1] for d in noisy_data], seriestype=:scatter, label=&quot;Noisy x₁&quot;, color=:blue, alpha=0.3, markersize=1.3)
-plot!(subplot=2, ts, [d[2] for d in data], label=&quot;True x₂&quot;, color=:red)
-plot!(subplot=2, ts, [d[2] for d in noisy_data], seriestype=:scatter, label=&quot;Noisy x₂&quot;, color=:red, alpha=0.3, markersize=1.3)
-xlabel!(&quot;Time&quot;)
-ylabel!(subplot=1, &quot;Prey Population&quot;)
-ylabel!(subplot=2, &quot;Predator Population&quot;)</code></pre><p><img src="ODE Parameter Estimation_5_1.png" alt/></p><h1 id="First-Alternative:-Global-Parameter-Optimization"><a class="docs-heading-anchor" href="#First-Alternative:-Global-Parameter-Optimization">First Alternative: Global Parameter Optimization</a><a id="First-Alternative:-Global-Parameter-Optimization-1"></a><a class="docs-heading-anchor-permalink" href="#First-Alternative:-Global-Parameter-Optimization" title="Permalink"></a></h1><p>In the first alternative we will construct one time-segment of Lotka-Volterra equation. We will use <code>lotka_volterra_rk4</code> function to create non-linear node. This function was defined earlier to numerically solve the Lotka-Volterra equations using the 4th order Runge-Kutta method. </p><pre><code class="language-julia hljs">@model function lotka_volterra_model_without_prior(obs, mprev, Vprev, dt, t, θ)
+<span class="hljs-comment">## We create a smaller dataset for the global parameter optimization. Utilizing the entire dataset for the global optimization will take too much time. </span>
+n_train = <span class="hljs-number">100</span>
+data = data_long[<span class="hljs-number">1</span>:n_train]
+noisy_data = noisy_data_long[<span class="hljs-number">1</span>:n_train]
+ts = ts_long[<span class="hljs-number">1</span>:n_train];
+</code></pre><h1 id="Data-Visualization"><a class="docs-heading-anchor" href="#Data-Visualization">Data Visualization</a><a id="Data-Visualization-1"></a><a class="docs-heading-anchor-permalink" href="#Data-Visualization" title="Permalink"></a></h1><pre><code class="language-julia hljs">p = plot(layout=(<span class="hljs-number">2</span>,<span class="hljs-number">1</span>))
+plot!(subplot=<span class="hljs-number">1</span>, ts, [d[<span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> data], label=<span class="hljs-string">&quot;True x₁&quot;</span>, color=:blue)
+plot!(subplot=<span class="hljs-number">1</span>, ts, [d[<span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> noisy_data], seriestype=:scatter, label=<span class="hljs-string">&quot;Noisy x₁&quot;</span>, color=:blue, alpha=<span class="hljs-number">0.3</span>, markersize=<span class="hljs-number">1.3</span>)
+plot!(subplot=<span class="hljs-number">2</span>, ts, [d[<span class="hljs-number">2</span>] <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> data], label=<span class="hljs-string">&quot;True x₂&quot;</span>, color=:red)
+plot!(subplot=<span class="hljs-number">2</span>, ts, [d[<span class="hljs-number">2</span>] <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> noisy_data], seriestype=:scatter, label=<span class="hljs-string">&quot;Noisy x₂&quot;</span>, color=:red, alpha=<span class="hljs-number">0.3</span>, markersize=<span class="hljs-number">1.3</span>)
+xlabel!(<span class="hljs-string">&quot;Time&quot;</span>)
+ylabel!(subplot=<span class="hljs-number">1</span>, <span class="hljs-string">&quot;Prey Population&quot;</span>)
+ylabel!(subplot=<span class="hljs-number">2</span>, <span class="hljs-string">&quot;Predator Population&quot;</span>)
+</code></pre><p><img src="ODE Parameter Estimation_5_1.png" alt/></p><h1 id="First-Alternative:-Global-Parameter-Optimization"><a class="docs-heading-anchor" href="#First-Alternative:-Global-Parameter-Optimization">First Alternative: Global Parameter Optimization</a><a id="First-Alternative:-Global-Parameter-Optimization-1"></a><a class="docs-heading-anchor-permalink" href="#First-Alternative:-Global-Parameter-Optimization" title="Permalink"></a></h1><p>In the first alternative we will construct one time-segment of Lotka-Volterra equation. We will use <code>lotka_volterra_rk4</code> function to create non-linear node. This function was defined earlier to numerically solve the Lotka-Volterra equations using the 4th order Runge-Kutta method. </p><pre><code class="language-julia hljs"><span class="hljs-meta">@model</span> <span class="hljs-keyword">function</span> lotka_volterra_model_without_prior(obs, mprev, Vprev, dt, t, θ)
     xprev ~ MvNormalMeanCovariance(mprev, Vprev)
     x     := lotka_volterra_rk4(xprev, θ, t, dt)
     obs   ~ MvNormalMeanCovariance(x,  noisev * diageye(length(mprev)))
-end</code></pre><p>Non-linear deterministic nodes require meta specification that will determine the type of message approximations to be used. In this case, we can use the <code>Linearization</code> method that will trigger an Extended Kalman Filter (EKF) type of approximation or the <code>Unscented</code> method that will trigger an Unscented Kalman Filter (UKF) type of approximation. Moreover, because we are using RxInfer in an online setting we need to specify how the mean and covariance of the Gaussian distribution will be updated. We do this by using the <code>@autoupdates</code> macro and initialize using the <code>@initialization</code> macro. </p><pre><code class="language-julia hljs">delta_meta = @meta begin
+<span class="hljs-keyword">end</span>
+</code></pre><p>Non-linear deterministic nodes require an algorithm specification that will determine the type of message approximations to be used. In this case, we can use the <code>Linearization</code> method that will trigger an Extended Kalman Filter (EKF) type of approximation or the <code>Unscented</code> method that will trigger an Unscented Kalman Filter (UKF) type of approximation. Moreover, because we are using RxInfer in an online setting we need to specify how the mean and covariance of the Gaussian distribution will be updated. We do this by using the <code>@autoupdates</code> macro and initialize using the <code>@initialization</code> macro. </p><pre><code class="language-julia hljs">delta_algorithm = <span class="hljs-meta">@algorithm</span> <span class="hljs-keyword">begin</span>
     lotka_volterra_rk4() -&gt;  Linearization()
-end
+<span class="hljs-keyword">end</span>
 
-autoupdates_without_prior = @autoupdates begin
+autoupdates_without_prior = <span class="hljs-meta">@autoupdates</span> <span class="hljs-keyword">begin</span>
     mprev, Vprev= mean_cov(q(x))
-end
+<span class="hljs-keyword">end</span>
 
-@initialization function initialize_without_prior(mx, Vx)
+<span class="hljs-meta">@initialization</span> <span class="hljs-keyword">function</span> initialize_without_prior(mx, Vx)
     q(x) = MvNormalMeanCovariance(mx, Vx)
-end;</code></pre><h1 id="Free-Energy-Computation"><a class="docs-heading-anchor" href="#Free-Energy-Computation">Free Energy Computation</a><a id="Free-Energy-Computation-1"></a><a class="docs-heading-anchor-permalink" href="#Free-Energy-Computation" title="Permalink"></a></h1><p>We will now define the free energy function that will be minimized to infer the parameters of the model. Since the parameters of the model are not constrained to be positive, we will use the <code>exp</code> function to transform the parameters to the positive domain. We will set the free energy to true to keep track of the free energy values. </p><pre><code class="language-julia hljs">function compute_free_energy_without_prior(θ ; mx = ones(2), Vx = 1e-6 * diageye(2))
+<span class="hljs-keyword">end</span>;
+</code></pre><p>This is the structure of <code>lotka_volterra_model_without_prior</code>. The green arrows show how the posterior becomes the prior of the next step.</p><pre><code class="language-julia hljs">visualize_model(lotka_volterra_model_without_prior(dt = dt, θ = ones(<span class="hljs-number">4</span>)); autoupdates = autoupdates_without_prior, algorithm = delta_algorithm, obs = first(noisy_data), t = first(ts))
+</code></pre><div class="gppl-view" id="gppl-view-0-f0aef21eb4a7a834"><style>.gppl-view{position:relative;border:1px solid #d0d7de;border-radius:8px;background:#fff;overflow:hidden;max-width:100%}
+.gppl-view svg,.gppl-view img{display:block;max-width:100%;margin:0 auto}
+.gppl-view.gppl-live svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gppl-view.gppl-drag svg{cursor:grabbing}
+.gppl-view .gppl-tools{display:none;position:absolute;top:8px;right:8px;gap:4px}
+.gppl-view.gppl-live .gppl-tools{display:flex}
+.gppl-view.gppl-bar{padding-top:40px}
+.gppl-view svg:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+.gppl-view .gppl-note{display:none;position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px}
+.gppl-view .gppl-note.gppl-on{display:block}
+.gppl-view .gppl-tools button{all:unset;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;text-align:center;line-height:26px;font:14px/26px system-ui,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer}
+.gppl-view .gppl-tools button:hover{background:#eaeef2}
+.gppl-view .gppl-tools button:focus-visible{outline:2px solid #0969da}
+.gppl-view [data-node],.gppl-view [data-from]{transition:opacity .12s}
+.gppl-view.gppl-focus [data-node]:not(.gppl-on),.gppl-view.gppl-focus [data-from]:not(.gppl-on){opacity:.18}
+.gppl-view.gppl-dark{background:#0d1117;border-color:#30363d}
+.gppl-dark .gppl-note{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button:hover{background:#30363d}
+.gppl-dark svg [fill="#ffffff"]:not(text){fill:#0d1117}
+.gppl-dark svg [stroke="#ffffff"]{stroke:#0d1117}
+.gppl-dark svg [fill="#ddf4ff"]{fill:#0c2d4a}
+.gppl-dark svg [stroke="#0969da"]{stroke:#4493f8}
+.gppl-dark svg [fill="#d0d7de"]{fill:#3d444d}
+.gppl-dark svg [stroke="#1f2328"]{stroke:#c9d1d9}
+.gppl-dark svg [fill="#1f2328"]{fill:#e6edf3}
+.gppl-dark svg [fill="#57606a"]{fill:#9198a1}
+.gppl-dark svg [stroke="#8d96a0"]{stroke:#656c76}
+.gppl-dark svg [stroke="#6e7781"]{stroke:#8b949e}
+.gppl-dark svg [fill="#6e7781"]{fill:#8b949e}
+.gppl-dark svg [stroke="#8250df"]{stroke:#ab7df8}
+.gppl-dark svg [fill="#8250df"]{fill:#ab7df8}
+.gppl-dark svg [fill="#fff1e5"]{fill:#4a2a10}
+.gppl-dark svg [fill="#bc4c00"]{fill:#ffa657}
+.gppl-dark svg [stroke="#bc4c00"]{stroke:#ffa657}
+.gppl-dark svg [fill="#ffeff7"]{fill:#42182f}
+.gppl-dark svg [fill="#bf3989"]{fill:#ff8bc7}
+.gppl-dark svg [stroke="#bf3989"]{stroke:#ff8bc7}
+.gppl-dark svg [stroke="#1a7f37"]{stroke:#3fb950}
+.gppl-dark svg [fill="#1a7f37"]{fill:#3fb950}
+.gppl-dark svg [fill="#0a5cff"]{fill:#5b93ff}
+.gppl-dark svg [stroke="#0a5cff"]{stroke:#5b93ff}
+.gppl-dark svg [fill="#e6261f"]{fill:#ff6a61}
+.gppl-dark svg [stroke="#e6261f"]{stroke:#ff6a61}
+.gppl-dark svg [fill="#00915a"]{fill:#35c488}
+.gppl-dark svg [stroke="#00915a"]{stroke:#35c488}
+.gppl-dark svg [fill="#c47f00"]{fill:#ffb400}
+.gppl-dark svg [stroke="#c47f00"]{stroke:#ffb400}
+.gppl-dark svg [fill="#8a3ffc"]{fill:#b58cff}
+.gppl-dark svg [stroke="#8a3ffc"]{stroke:#b58cff}
+.gppl-dark svg [fill="#00889e"]{fill:#3cc7dd}
+.gppl-dark svg [stroke="#00889e"]{stroke:#3cc7dd}
+</style><img alt="The structure of the model" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDkuOCIgaGVpZ2h0PSI2MDguMCIgdmlld0JveD0iLTI2LjEgLTEyLjAgNjA5LjggNjA4LjAiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsU0ZNb25vLVJlZ3VsYXIsTWVubG8sbW9ub3NwYWNlIj48cmVjdCB4PSItMjYuMSIgeT0iLTEyLjAiIHdpZHRoPSI2MDkuOCIgaGVpZ2h0PSI2MDguMCIgZmlsbD0iI2ZmZmZmZiIvPjxkZWZzPjxtYXJrZXIgaWQ9ImdwcGwtYXJyb3ciIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzZlNzc4MSIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImdwcGwtZWFybGllciIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjODI1MGRmIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1saW5rIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiMxYTdmMzciLz48L21hcmtlcj48L2RlZnM+PHBhdGggZGF0YS1mcm9tPSIxIiBkYXRhLXRvPSI0IiBkPSJNMzg0LjAsMTIwLjBDMzg0LjAsMTUwLjAgMzg0LjAsMTUwLjAgMzg0LjAsMTgwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMiIgZGF0YS10bz0iNyIgZD0iTTMzMS44LDMxNC4wQzMzMS44LDM0NC4wIDI4NS4yLDM0NC4wIDI4NS4yLDM3NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjMiIGRhdGEtdG89IjEyIiBkPSJNMjU5LjIsNDk0LjBDMjU5LjIsNTI0LjAgMjU5LjIsNTI0LjAgMjU5LjIsNTU0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iNSIgZGF0YS10bz0iOSIgZD0iTTI2MS4xLDMwLjBDMjYxLjEsNjAuMCAxNjAuNSw2MC4wIDE2MC41LDkwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iOSIgZGF0YS10bz0iMTAiIGQ9Ik0xNjAuNSwxMjAuMEMxNjAuNSwxNTAuMCAxNjAuNSwxNTAuMCAxNjAuNSwxODAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIxMCIgZGF0YS10bz0iMTEiIGQ9Ik0xNjAuNSwyMTAuMEMxNjAuNSwyNDAuMCAxODYuNiwyNDAuMCAxODYuNiwyNzAuMEMxODYuNiwyNzMuNSAxODYuNiwyNzMuNSAxODYuNiwyNzcuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSI1IiBkYXRhLXRvPSIxIiBkPSJNMjgzLjQsMzAuMEMyODMuNCw2MC4wIDM3MC4wLDYwLjAgMzcwLjAsOTAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSI2IiBkYXRhLXRvPSIxIiBkPSJNMzg0LjAsMzAuMEMzODQuMCw2MC4wIDM5OC4wLDYwLjAgMzk4LjAsOTAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSI0IiBkYXRhLXRvPSIyIiBkPSJNMzg0LjAsMjEwLjBDMzg0LjAsMjQwLjAgMzQ1LjgsMjQwLjAgMzQ1LjgsMjcwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iOCIgZGF0YS10bz0iMiIgZD0iTTMwNS43LDIxMC4wQzMwNS43LDI0MC4wIDMxNy44LDI0MC4wIDMxNy44LDI3MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjciIGRhdGEtdG89IjMiIGQ9Ik0yODUuMiw0MDQuMEMyODUuMiw0MzQuMCAyNzMuMiw0MzQuMCAyNzMuMiw0NjQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIxMSIgZGF0YS10bz0iMyIgZD0iTTE4Ni42LDMwNy4wQzE4Ni42LDMxMC41IDE4Ni42LDMxMC41IDE4Ni42LDMxNC4wQzE4Ni42LDM1MS41IDIzMy4yLDM1MS41IDIzMy4yLDM4OS4wQzIzMy4yLDQyNi41IDI0NS4yLDQyNi41IDI0NS4yLDQ2NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48dGV4dCB4PSIzNzAuMCIgeT0iNzkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+zrw8L3RleHQ+PHRleHQgeD0iMzk4LjAiIHk9Ijc5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPs6jPC90ZXh0Pjx0ZXh0IHg9IjM0NS44IiB5PSIyNTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW48L3RleHQ+PHRleHQgeD0iMzE3LjgiIHk9IjI1OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjwvdGV4dD48dGV4dCB4PSIyNzMuMiIgeT0iNDUzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPs68PC90ZXh0Pjx0ZXh0IHg9IjI0NS4yIiB5PSI0NTMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+zqM8L3RleHQ+PGcgZGF0YS1ub2RlPSIxIj48dGl0bGU+eHByZXYgfiBNdk5vcm1hbE1lYW5Db3ZhcmlhbmNlKG1wcmV2LCBWcHJldik8L3RpdGxlPjxyZWN0IHg9IjI5MS40IiB5PSI5MC4wIiB3aWR0aD0iMTg1LjAiIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMzg0LjAiIHk9IjEwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk12Tm9ybWFsTWVhbkNvdmFyaWFuY2U8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMiI+PHRpdGxlPnggOj0gbG90a2Ffdm9sdGVycmFfcms0KHhwcmV2LCDOuCwgdCwgZHQpPC90aXRsZT48cmVjdCB4PSIyNTMuOSIgeT0iMjcwLjAiIHdpZHRoPSIxNTUuOCIgaGVpZ2h0PSI0NC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIzMzEuOCIgeT0iMjg5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+bG90a2Ffdm9sdGVycmFfcms0PC90ZXh0Pjx0ZXh0IHg9IjMzMS44IiB5PSIzMDMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj5pbiA9IOKApjwvdGV4dD48ZyBkYXRhLXRhZz0iIj48dGl0bGU+YWxnb3JpdGhtOiBEZWx0YUFwcHJveGltYXRpb24oTGluZWFyaXphdGlvbigpLCBub3RoaW5nKTwvdGl0bGU+PHBhdGggZD0iTTQwOS42LDI5Mi4wSDQyOS42IiBmaWxsPSJub25lIiBzdHJva2U9IiNiYzRjMDAiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMyIvPjxyZWN0IHg9IjQyOS42IiB5PSIyNzUuNSIgd2lkdGg9IjExNi4xIiBoZWlnaHQ9IjMzLjAiIHJ4PSIzIiBmaWxsPSIjZmZmMWU1IiBzdHJva2U9IiNiYzRjMDAiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48dGV4dCB4PSI0ODcuNyIgeT0iMjg4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOS4wIiBmaWxsPSIjNTc2MDZhIj5hbGdvcml0aG08L3RleHQ+PHRleHQgeD0iNDg3LjciIHk9IjMwMS41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiNiYzRjMDAiPkxpbmVhcml6YXRpb24oKTwvdGV4dD48L2c+PC9nPjxnIGRhdGEtbm9kZT0iMyI+PHRpdGxlPm9icyB+IE12Tm9ybWFsTWVhbkNvdmFyaWFuY2UoeCwgbm9pc2V2ICogZGlhZ2V5ZShsZW5ndGgobXByZXYpKSk8L3RpdGxlPjxyZWN0IHg9IjE2Ni43IiB5PSI0NjQuMCIgd2lkdGg9IjE4NS4wIiBoZWlnaHQ9IjMwLjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjI1OS4yIiB5PSI0ODMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5Ndk5vcm1hbE1lYW5Db3ZhcmlhbmNlPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjQiPjx0aXRsZT54cHJldjwvdGl0bGU+PHJlY3QgeD0iMzUzLjciIHk9IjE4MC4wIiB3aWR0aD0iNjAuNiIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMzg0LjAiIHk9IjE5OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnhwcmV2PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjUiPjx0aXRsZT5tcHJldjwvdGl0bGU+PHJlY3QgeD0iMjQxLjkiIHk9IjAuMCIgd2lkdGg9IjYwLjYiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjI3Mi4yIiB5PSIxOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPm1wcmV2PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjYiPjx0aXRsZT5WcHJldjwvdGl0bGU+PHJlY3QgeD0iMzUzLjciIHk9IjAuMCIgd2lkdGg9IjYwLjYiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjM4NC4wIiB5PSIxOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPlZwcmV2PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjciPjx0aXRsZT54PC90aXRsZT48cmVjdCB4PSIyNjMuMiIgeT0iMzc0LjAiIHdpZHRoPSI0NC4wIiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIyODUuMiIgeT0iMzkzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+eDwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI4Ij48dGl0bGU+dDwvdGl0bGU+PHJlY3QgeD0iMjgzLjciIHk9IjE4MC4wIiB3aWR0aD0iNDQuMCIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMzA1LjciIHk9IjE5OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnQ8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iOSI+PHRpdGxlPmxlbmd0aChtcHJldik8L3RpdGxlPjxyZWN0IHg9IjEwMC45IiB5PSI5MC4wIiB3aWR0aD0iMTE5LjIiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjE2MC41IiB5PSIxMDkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5sZW5ndGgobXByZXYpPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjEwIj48dGl0bGU+ZGlhZ2V5ZSjigKYpPC90aXRsZT48cmVjdCB4PSIxMTEuOSIgeT0iMTgwLjAiIHdpZHRoPSI5Ny4yIiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZDBkN2RlIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIxNjAuNSIgeT0iMTk5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+ZGlhZ2V5ZSjigKYpPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjExIj48dGl0bGU+MC4zNSAqIOKApjwvdGl0bGU+PHJlY3QgeD0iMTQ1LjMiIHk9IjI3Ny4wIiB3aWR0aD0iODIuNiIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMTg2LjYiIHk9IjI5Ni4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPjAuMzUgKiDigKY8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTIiPjx0aXRsZT5vYnM8L3RpdGxlPjxyZWN0IHg9IjIzNi4yIiB5PSI1NTQuMCIgd2lkdGg9IjQ2LjAiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjI1OS4yIiB5PSI1NzMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5vYnM8L3RleHQ+PC9nPjxwYXRoIGRhdGEtZnJvbT0iNyIgZGF0YS10bz0iNSIgZD0iTTI2My4yLDM4OS4wSDgwLjlRNzIuOSwzODkuMCA3Mi45LDM4MS4wVjIzLjBRNzIuOSwxNS4wIDgwLjksMTUuMEgyMzkuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWE3ZjM3IiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNyAzIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtbGluaykiLz48dGV4dCB4PSI2Ni45IiB5PSIyMDUuMCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjMWE3ZjM3IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+bWVhbl9jb3YocSh4KSk8L3RleHQ+PHBhdGggZGF0YS1mcm9tPSI3IiBkYXRhLXRvPSI2IiBkPSJNMzA3LjIsMzg5LjBINTY3LjdRNTc1LjcsMzg5LjAgNTc1LjcsMzgxLjBWMjMuMFE1NzUuNywxNS4wIDU2Ny43LDE1LjBINDE2LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFhN2YzNyIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgMyIgbWFya2VyLWVuZD0idXJsKCNncHBsLWxpbmspIi8+PC9zdmc+"><script>(function(){
+const root=document.getElementById("gppl-view-0-f0aef21eb4a7a834");if(!root||root.classList.contains("gppl-live"))return;
+const img=root.querySelector("img");const code=new TextDecoder().decode(Uint8Array.from(atob(img.src.split(",")[1]),c=>c.charCodeAt(0)));
+const parsed=new DOMParser().parseFromString(code,"image/svg+xml");if(parsed.querySelector("parsererror"))return;
+const svg=document.importNode(parsed.documentElement,true);
+svg.querySelectorAll("marker").forEach(m=>{const id=m.id,own=id+"-gppl-view-0-f0aef21eb4a7a834";m.id=own;svg.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(e=>e.setAttribute("marker-end",`url(#${own})`))});
+svg.setAttribute("role","group");svg.setAttribute("aria-label",img.alt+". Arrow keys move the picture, + and - zoom, 0 shows the complete model.");svg.setAttribute("tabindex","0");
+img.replaceWith(svg);
+const parts=[...svg.querySelectorAll("[data-constraints]")],splitTitle="Cut each factor into the clusters of the constraints";let cutted=false;
+const split=()=>{cutted=!cutted;parts.forEach(e=>{if((e.dataset.constraints==="clusters")===cutted)e.removeAttribute("display");else e.setAttribute("display","none")});
+const e=root.querySelector("[data-act=split]");e.textContent=cutted?"Areas":"Clusters";e.title=cutted?"Show the variables that stay joint as areas":splitTitle;e.setAttribute("aria-label",e.title);bar()};
+const tools=document.createElement("div");tools.className="gppl-tools";root.appendChild(tools);
+[["in","+","Zoom in (Ctrl or ⌘ and scroll)"],["out","−","Zoom out"],["fit","Fit","Show the complete model"],["save","↓ SVG","Download the complete picture as an SVG file"],...(parts.length?[["split","Clusters",splitTitle]]:[])].forEach(([act,text,title])=>{
+const e=document.createElement("button");e.dataset.act=act;e.textContent=text;e.title=title;e.setAttribute("aria-label",title);tools.appendChild(e)});
+const b=svg.viewBox.baseVal;const home={x:b.x,y:b.y,w:b.width,h:b.height};let v={...home};
+const height=Math.min(home.h,560);root.style.height=height+"px";root.classList.add("gppl-live");
+const draw=()=>svg.setAttribute("viewBox",[v.x,v.y,v.w,v.h].join(" "));
+const paint=document.createElement("canvas").getContext("2d",{willReadFrequently:true});const page=new AbortController(),watch=[];
+const theme=()=>{if(!root.isConnected){page.abort();watch.forEach(o=>o.disconnect());return}
+paint.fillStyle=getComputedStyle(root.parentElement).color;paint.fillRect(0,0,1,1);const [r,g,b]=paint.getImageData(0,0,1,1).data;root.classList.toggle("gppl-dark",.299*r+.587*g+.114*b>140)};
+const later=()=>{theme();setTimeout(theme,300)};
+theme();addEventListener("load",later,{signal:page.signal});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later,{signal:page.signal});
+[document.documentElement,document.body].forEach(e=>{const o=new MutationObserver(later);o.observe(e,{attributes:true});watch.push(o)});
+const bar=()=>{root.classList.remove("gppl-bar");const t=root.querySelector(".gppl-tools").getBoundingClientRect();if(!t.width)return;const hit=(l,o,r,b)=>r>t.left-6&&l<t.right+6&&b>t.top-6&&o<t.bottom+6;
+const covered=e=>{if(!e.dataset.from){const r=e.getBoundingClientRect();return hit(r.left,r.top,r.right,r.bottom)}const m=e.getScreenCTM(),n=e.getTotalLength();for(let i=0;i<=60;i++){const p=e.getPointAtLength(n*i/60).matrixTransform(m);if(hit(p.x,p.y,p.x,p.y))return true}return false};
+if([...svg.querySelectorAll("g[data-node],text,path[data-from]")].some(covered))root.classList.add("gppl-bar")};
+bar();addEventListener("load",bar,{signal:page.signal});
+const width=root.clientWidth,scale=0.7;if(width&&Math.min(width/home.w,height/home.h)<0.45){v={w:width/scale,h:height/scale,x:0,y:home.y};v.x=home.w<v.w?home.x+(home.w-v.w)/2:home.x;draw()}
+const point=(x,y)=>{const m=svg.getScreenCTM().inverse();return{x:x*m.a+m.e,y:y*m.d+m.f}};
+const zoom=(k,p)=>{const w=Math.min(home.w*4,Math.max(Math.min(home.w/20,(root.clientWidth||home.w)/3),v.w*k));k=w/v.w;v={x:p.x-(p.x-v.x)*k,y:p.y-(p.y-v.y)*k,w:w,h:v.h*k};draw()};
+const center=()=>({x:v.x+v.w/2,y:v.y+v.h/2});
+const save=()=>{const s=svg.cloneNode(true);s.setAttribute("viewBox",[home.x,home.y,home.w,home.h].join(" "));s.setAttribute("width",home.w);s.setAttribute("height",home.h);
+s.style.background="#fff";s.querySelectorAll(".gppl-on").forEach(e=>e.classList.remove("gppl-on"));
+const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"}));
+const a=document.createElement("a");a.href=url;a.download="model.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const act={in:()=>zoom(1/1.3,center()),out:()=>zoom(1.3,center()),fit:()=>{v={...home};draw()},save:save,split:split};
+root.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>act[e.dataset.act]()));
+svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.01),point(e.clientX,e.clientY))},{passive:false});
+svg.addEventListener("dblclick",e=>{e.preventDefault();zoom(e.shiftKey?1.6:1/1.6,point(e.clientX,e.clientY))});
+const fingers=new Map();let dragged=false;
+svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);dragged=true;root.classList.add("gppl-drag")});
+svg.addEventListener("pointermove",e=>{const last=fingers.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(fingers.size===1){const s=svg.getScreenCTM().a;v.x-=(now.x-last.x)/s;v.y-=(now.y-last.y)/s;draw()}
+else{const other=[...fingers].find(([id])=>id!==e.pointerId)[1],far=p=>Math.hypot(p.x-other.x,p.y-other.y);if(far(now)>0)zoom(far(last)/far(now),point((now.x+other.x)/2,(now.y+other.y)/2))}
+fingers.set(e.pointerId,now)});
+const stop=e=>{fingers.delete(e.pointerId);if(!fingers.size){dragged=false;root.classList.remove("gppl-drag")}};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+const move=(x,y)=>()=>{v.x+=x*v.w/10;v.y+=y*v.h/10;draw()};
+const keys={ArrowLeft:move(-1,0),ArrowRight:move(1,0),ArrowUp:move(0,-1),ArrowDown:move(0,1),"+":act.in,"=":act.in,"-":act.out,"0":act.fit};
+svg.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!keys[e.key])return;e.preventDefault();e.stopPropagation();keys[e.key]()});
+const note=document.createElement("div");note.className="gppl-note";note.setAttribute("role","status");root.appendChild(note);
+const tell=text=>{note.textContent=text;note.classList.toggle("gppl-on",!!text)};
+svg.querySelectorAll("[data-mark]").forEach(m=>{const text=m.querySelector("title").textContent;m.setAttribute("tabindex","0");m.setAttribute("role","note");m.setAttribute("aria-label",text);
+m.addEventListener("focus",()=>tell(text));m.addEventListener("blur",()=>tell(""));m.addEventListener("pointerup",()=>tell(text))});
+const nodes=svg.querySelectorAll("[data-node]"),edges=svg.querySelectorAll("[data-from]");
+nodes.forEach(n=>{const i=n.dataset.node;
+n.addEventListener("mouseenter",()=>{if(dragged)return;const on=new Set([i]);edges.forEach(e=>{const t=e.dataset.from===i||e.dataset.to===i;e.classList.toggle("gppl-on",t);if(t){on.add(e.dataset.from);on.add(e.dataset.to)}});nodes.forEach(m=>m.classList.toggle("gppl-on",on.has(m.dataset.node)));root.classList.add("gppl-focus")});
+n.addEventListener("mouseleave",()=>root.classList.remove("gppl-focus"))});
+})();
+</script></div><h1 id="Free-Energy-Computation"><a class="docs-heading-anchor" href="#Free-Energy-Computation">Free Energy Computation</a><a id="Free-Energy-Computation-1"></a><a class="docs-heading-anchor-permalink" href="#Free-Energy-Computation" title="Permalink"></a></h1><p>We will now define the free energy function that will be minimized to infer the parameters of the model. Since the parameters of the model are not constrained to be positive, we will use the <code>exp</code> function to transform the parameters to the positive domain. We will set the free energy to true to keep track of the free energy values. </p><pre><code class="language-julia hljs"><span class="hljs-keyword">function</span> compute_free_energy_without_prior(θ ; mx = ones(<span class="hljs-number">2</span>), Vx = <span class="hljs-number">1e-6</span> * diageye(<span class="hljs-number">2</span>))
     θ = exp.(θ)
     result = infer(
         model = lotka_volterra_model_without_prior(dt = dt, θ = θ),
         data = (obs = noisy_data, t= ts),
         initialization = initialize_without_prior(mx, Vx),
-        meta = delta_meta,
+        algorithm = delta_algorithm,
         autoupdates = autoupdates_without_prior,
         keephistory = length(noisy_data),
-        free_energy = true
+        free_energy = <span class="hljs-literal">true</span>
     )
-    return sum(result.free_energy_final_only_history)
-end;</code></pre><p>Now we are ready to perform the parameter inference by minimizing the free energy function. We will use the <code>optimize</code> function from the <code>Optim</code> package to perform the optimization. We will use the <code>NelderMead</code> method as the optimizer as it doesn&#39;t require gradient information and is faster.</p><pre><code class="language-julia hljs">res_without_prior  = optimize(compute_free_energy_without_prior, zeros(4), NelderMead(), Optim.Options(show_trace = true, show_every = 300));</code></pre><pre><code class="nohighlight hljs">Iter     Function value    √(Σ(yᵢ-ȳ)²)/n 
+    <span class="hljs-keyword">return</span> sum(result.free_energy_final_only_history)
+<span class="hljs-keyword">end</span>;
+</code></pre><p>Now we are ready to perform the parameter inference by minimizing the free energy function. We will use the <code>optimize</code> function from the <code>Optim</code> package to perform the optimization. We will use the <code>NelderMead</code> method as the optimizer as it doesn&#39;t require gradient information and is faster.</p><pre><code class="language-julia hljs">res_without_prior  = optimize(compute_free_energy_without_prior, zeros(<span class="hljs-number">4</span>), NelderMead(), Optim.Options(show_trace = <span class="hljs-literal">true</span>, show_every = <span class="hljs-number">300</span>));
+</code></pre><pre><code class="nohighlight hljs">Iter     Function value    √(Σ(yᵢ-ȳ)²)/n 
 ------   --------------    --------------
      0     1.274436e+03     9.650180e+00
- * time: 8.606910705566406e-5</code></pre><pre><code class="language-julia hljs">θ_minimizer_without_prior = exp.(res_without_prior.minimizer)
-println(&quot;\nEstimated point mass valued parameters:&quot;)
-for (i, (name, val)) in enumerate(zip([&quot;α&quot;, &quot;β&quot;, &quot;γ&quot;, &quot;δ&quot;], θ_minimizer_without_prior))
-    println(&quot; * $name: $(round(val, digits=3))&quot;)
-end
+ * time: 0.024968862533569336</code></pre><pre><code class="language-julia hljs">θ_minimizer_without_prior = exp.(res_without_prior.minimizer)
+println(<span class="hljs-string">&quot;\nEstimated point mass valued parameters:&quot;</span>)
+<span class="hljs-keyword">for</span> (i, (name, val)) <span class="hljs-keyword">in</span> enumerate(zip([<span class="hljs-string">&quot;α&quot;</span>, <span class="hljs-string">&quot;β&quot;</span>, <span class="hljs-string">&quot;γ&quot;</span>, <span class="hljs-string">&quot;δ&quot;</span>], θ_minimizer_without_prior))
+    println(<span class="hljs-string">&quot; * <span class="hljs-variable">$name</span>: <span class="hljs-subst">$(round(val, digits=<span class="hljs-number">3</span>)</span>)&quot;</span>)
+<span class="hljs-keyword">end</span>
 
-println(&quot;\nActual parameters used to generate data:&quot;)
-for (i, (name, val)) in enumerate(zip([&quot;α&quot;, &quot;β&quot;, &quot;γ&quot;, &quot;δ&quot;], true_params))
-    println(&quot; * $name: $(round(val, digits=3))&quot;)
-end</code></pre><pre><code class="nohighlight hljs">Estimated point mass valued parameters:
+println(<span class="hljs-string">&quot;\nActual parameters used to generate data:&quot;</span>)
+<span class="hljs-keyword">for</span> (i, (name, val)) <span class="hljs-keyword">in</span> enumerate(zip([<span class="hljs-string">&quot;α&quot;</span>, <span class="hljs-string">&quot;β&quot;</span>, <span class="hljs-string">&quot;γ&quot;</span>, <span class="hljs-string">&quot;δ&quot;</span>], true_params))
+    println(<span class="hljs-string">&quot; * <span class="hljs-variable">$name</span>: <span class="hljs-subst">$(round(val, digits=<span class="hljs-number">3</span>)</span>)&quot;</span>)
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">Estimated point mass valued parameters:
  * α: 0.994
  * β: 1.491
  * γ: 3.054
@@ -109,53 +243,58 @@ Actual parameters used to generate data:
  * α: 1.0
  * β: 1.5
  * γ: 3.0
- * δ: 1.0</code></pre><h1 id="Second-Alternative:-RxInfer-Model-with-Prior-on-the-Parameters"><a class="docs-heading-anchor" href="#Second-Alternative:-RxInfer-Model-with-Prior-on-the-Parameters">Second Alternative: RxInfer Model with Prior on the Parameters</a><a id="Second-Alternative:-RxInfer-Model-with-Prior-on-the-Parameters-1"></a><a class="docs-heading-anchor-permalink" href="#Second-Alternative:-RxInfer-Model-with-Prior-on-the-Parameters" title="Permalink"></a></h1><p>We will now define the corresponding RxInfer model with the prior distribution on the parameters. For this, we will use the <code>@model</code> macro to create a time segment for the ODE using the deterministic ODE solver <code>lotka_volterra_rk4</code> as a non-linear node in the RxInfer model. For the prior distribution of the parameters, we will use a multivariate Gaussian distribution with mean <code>mθ</code> and covariance <code>Vθ</code> that will be initialized using the <code>initialize</code> macro.</p><pre><code class="language-julia hljs">@model function lotka_volterra_model(obs, mprev, Vprev, dt, t, mθ, Vθ)
+ * δ: 1.0</code></pre><h1 id="Second-Alternative:-RxInfer-Model-with-Prior-on-the-Parameters"><a class="docs-heading-anchor" href="#Second-Alternative:-RxInfer-Model-with-Prior-on-the-Parameters">Second Alternative: RxInfer Model with Prior on the Parameters</a><a id="Second-Alternative:-RxInfer-Model-with-Prior-on-the-Parameters-1"></a><a class="docs-heading-anchor-permalink" href="#Second-Alternative:-RxInfer-Model-with-Prior-on-the-Parameters" title="Permalink"></a></h1><p>We will now define the corresponding RxInfer model with the prior distribution on the parameters. For this, we will use the <code>@model</code> macro to create a time segment for the ODE using the deterministic ODE solver <code>lotka_volterra_rk4</code> as a non-linear node in the RxInfer model. For the prior distribution of the parameters, we will use a multivariate Gaussian distribution with mean <code>mθ</code> and covariance <code>Vθ</code> that will be initialized using the <code>initialize</code> macro.</p><pre><code class="language-julia hljs"><span class="hljs-meta">@model</span> <span class="hljs-keyword">function</span> lotka_volterra_model(obs, mprev, Vprev, dt, t, mθ, Vθ)
     θ     ~ MvNormalMeanCovariance(mθ, Vθ)
     xprev ~ MvNormalMeanCovariance(mprev, Vprev)
     x     := lotka_volterra_rk4(xprev, θ, t, dt)
     obs   ~ MvNormalMeanCovariance(x,  noisev * diageye(length(mprev)))
-end</code></pre><pre><code class="language-julia hljs">autoupdates = @autoupdates begin
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="language-julia hljs">autoupdates = <span class="hljs-meta">@autoupdates</span> <span class="hljs-keyword">begin</span>
     mprev, Vprev= mean_cov(q(x))
     mθ, Vθ = mean_cov(q(θ))
-end
+<span class="hljs-keyword">end</span>
 
-@initialization function initialize(mx, Vx, mθ, Vθ)
+<span class="hljs-meta">@initialization</span> <span class="hljs-keyword">function</span> initialize(mx, Vx, mθ, Vθ)
     q(x) = MvNormalMeanCovariance(mx, Vx)
     q(θ) = MvNormalMeanCovariance(mθ, Vθ)
-end;</code></pre><h1 id="Prior-Initialization-by-means-of-Free-Energy-Minimization"><a class="docs-heading-anchor" href="#Prior-Initialization-by-means-of-Free-Energy-Minimization">Prior Initialization by means of Free Energy Minimization</a><a id="Prior-Initialization-by-means-of-Free-Energy-Minimization-1"></a><a class="docs-heading-anchor-permalink" href="#Prior-Initialization-by-means-of-Free-Energy-Minimization" title="Permalink"></a></h1><p>We will now define the free energy function that will be minimized to infer the initial hyper-parameters of the prior distribution. Since we have 4 parameters, we will initialize the mean of the prior distribution with 4 elements and the diagonal elements of the covariance matrix. Again, we will use the <code>exp</code> function to transform the parameters to the positive domain. </p><pre><code class="language-julia hljs">function compute_free_energy(θ ; mx = ones(2), Vx = 1e-6 * diageye(2))
+<span class="hljs-keyword">end</span>;
+</code></pre><h1 id="Prior-Initialization-by-means-of-Free-Energy-Minimization"><a class="docs-heading-anchor" href="#Prior-Initialization-by-means-of-Free-Energy-Minimization">Prior Initialization by means of Free Energy Minimization</a><a id="Prior-Initialization-by-means-of-Free-Energy-Minimization-1"></a><a class="docs-heading-anchor-permalink" href="#Prior-Initialization-by-means-of-Free-Energy-Minimization" title="Permalink"></a></h1><p>We will now define the free energy function that will be minimized to infer the initial hyper-parameters of the prior distribution. Since we have 4 parameters, we will initialize the mean of the prior distribution with 4 elements and the diagonal elements of the covariance matrix. Again, we will use the <code>exp</code> function to transform the parameters to the positive domain. </p><pre><code class="language-julia hljs"><span class="hljs-keyword">function</span> compute_free_energy(θ ; mx = ones(<span class="hljs-number">2</span>), Vx = <span class="hljs-number">1e-6</span> * diageye(<span class="hljs-number">2</span>))
     θ = exp.(θ)
-    mθ = θ[1:4]
-    Vθ = Diagonal(θ[5:end])
+    mθ = θ[<span class="hljs-number">1</span>:<span class="hljs-number">4</span>]
+    Vθ = Diagonal(θ[<span class="hljs-number">5</span>:<span class="hljs-keyword">end</span>])
     result = infer(
         model = lotka_volterra_model(dt = dt,),
         data = (obs = noisy_data, t = ts),
         initialization = initialize(mx, Vx, mθ, Vθ),
-        meta = delta_meta,
+        algorithm = delta_algorithm,
         autoupdates = autoupdates,
         keephistory = length(noisy_data),
-        free_energy = true
+        free_energy = <span class="hljs-literal">true</span>
     )
-    return sum(result.free_energy_final_only_history)
-end;</code></pre><h1 id="Parameter-Inference"><a class="docs-heading-anchor" href="#Parameter-Inference">Parameter Inference</a><a id="Parameter-Inference-1"></a><a class="docs-heading-anchor-permalink" href="#Parameter-Inference" title="Permalink"></a></h1><p>We will now perform the parameter inference by minimizing the free energy function. We will use the <code>optimize</code> function from the <code>Optim</code> package to perform the optimization. We will use the <code>NelderMead</code> method as the optimizer as it doesn&#39;t require gradient information and is faster.</p><pre><code class="language-julia hljs">res = optimize(compute_free_energy, [zeros(4); 0.1ones(4)], NelderMead(), Optim.Options(show_trace = true, show_every = 300));</code></pre><pre><code class="nohighlight hljs">Iter     Function value    √(Σ(yᵢ-ȳ)²)/n 
+    <span class="hljs-keyword">return</span> sum(result.free_energy_final_only_history)
+<span class="hljs-keyword">end</span>;
+</code></pre><h1 id="Parameter-Inference"><a class="docs-heading-anchor" href="#Parameter-Inference">Parameter Inference</a><a id="Parameter-Inference-1"></a><a class="docs-heading-anchor-permalink" href="#Parameter-Inference" title="Permalink"></a></h1><p>We will now perform the parameter inference by minimizing the free energy function. We will use the <code>optimize</code> function from the <code>Optim</code> package to perform the optimization. We will use the <code>NelderMead</code> method as the optimizer as it doesn&#39;t require gradient information and is faster.</p><pre><code class="language-julia hljs">res = optimize(compute_free_energy, [zeros(<span class="hljs-number">4</span>); <span class="hljs-number">0.1</span>ones(<span class="hljs-number">4</span>)], NelderMead(), Optim.Options(show_trace = <span class="hljs-literal">true</span>, show_every = <span class="hljs-number">300</span>));
+</code></pre><pre><code class="nohighlight hljs">Iter     Function value    √(Σ(yᵢ-ȳ)²)/n 
 ------   --------------    --------------
      0     2.814831e+02     2.192538e-01
- * time: 8.082389831542969e-5
+ * time: 0.00010204315185546875
    300     2.714613e+02     1.554900e-03
- * time: 4.6847429275512695
+ * time: 3.5862810611724854
    600     2.712411e+02     6.805549e-07
- * time: 9.450692892074585</code></pre><pre><code class="language-julia hljs">θ_minimizer = exp.(res.minimizer)
-mθ_init = θ_minimizer[1:4]
-Vθ_init = Diagonal(θ_minimizer[5:end])
+ * time: 6.959933042526245</code></pre><pre><code class="language-julia hljs">θ_minimizer = exp.(res.minimizer)
+mθ_init = θ_minimizer[<span class="hljs-number">1</span>:<span class="hljs-number">4</span>]
+Vθ_init = Diagonal(θ_minimizer[<span class="hljs-number">5</span>:<span class="hljs-keyword">end</span>])
 
-println(&quot;\nEstimated initialization parameters for the prior distribution:&quot;)
-for (i, (name, val, var)) in enumerate(zip([&quot;α&quot;, &quot;β&quot;, &quot;γ&quot;, &quot;δ&quot;], mθ_init, θ_minimizer[5:8]))
-    println(&quot; * $name: $(round(val, digits=3)) ± $(round(sqrt(var), digits=3))&quot;)
-end
+println(<span class="hljs-string">&quot;\nEstimated initialization parameters for the prior distribution:&quot;</span>)
+<span class="hljs-keyword">for</span> (i, (name, val, var)) <span class="hljs-keyword">in</span> enumerate(zip([<span class="hljs-string">&quot;α&quot;</span>, <span class="hljs-string">&quot;β&quot;</span>, <span class="hljs-string">&quot;γ&quot;</span>, <span class="hljs-string">&quot;δ&quot;</span>], mθ_init, θ_minimizer[<span class="hljs-number">5</span>:<span class="hljs-number">8</span>]))
+    println(<span class="hljs-string">&quot; * <span class="hljs-variable">$name</span>: <span class="hljs-subst">$(round(val, digits=<span class="hljs-number">3</span>)</span>) ± <span class="hljs-subst">$(round(sqrt(var)</span>, digits=3))&quot;</span>)
+<span class="hljs-keyword">end</span>
 
-println(&quot;\nActual parameters used to generate data:&quot;)
-for (i, (name, val)) in enumerate(zip([&quot;α&quot;, &quot;β&quot;, &quot;γ&quot;, &quot;δ&quot;], true_params))
-    println(&quot; * $name: $(round(val, digits=3))&quot;)
-end</code></pre><pre><code class="nohighlight hljs">Estimated initialization parameters for the prior distribution:
+println(<span class="hljs-string">&quot;\nActual parameters used to generate data:&quot;</span>)
+<span class="hljs-keyword">for</span> (i, (name, val)) <span class="hljs-keyword">in</span> enumerate(zip([<span class="hljs-string">&quot;α&quot;</span>, <span class="hljs-string">&quot;β&quot;</span>, <span class="hljs-string">&quot;γ&quot;</span>, <span class="hljs-string">&quot;δ&quot;</span>], true_params))
+    println(<span class="hljs-string">&quot; * <span class="hljs-variable">$name</span>: <span class="hljs-subst">$(round(val, digits=<span class="hljs-number">3</span>)</span>)&quot;</span>)
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">Estimated initialization parameters for the prior distribution:
  * α: 2.279 ± 1.275
  * β: 1.91 ± 2.119
  * γ: 1.636 ± 2.228
@@ -165,36 +304,147 @@ Actual parameters used to generate data:
  * α: 1.0
  * β: 1.5
  * γ: 3.0
- * δ: 1.0</code></pre><p>Having estimated the initial hyper-parameters of the prior distribution, we can now perform the parameter inference by online message passing. We will use the <code>infer</code> function to perform the inference. </p><pre><code class="language-julia hljs">
-result = infer(
+ * δ: 1.0</code></pre><p>Having estimated the initial hyper-parameters of the prior distribution, we can now perform the parameter inference by online message passing. We will use the <code>infer</code> function to perform the inference. </p><pre><code class="language-julia hljs">result = infer(
     model = lotka_volterra_model(dt = dt,),
     data = (obs = noisy_data_long, t= ts_long),
-    initialization = initialize(ones(2), 1e-6 * diageye(2), mθ_init, Vθ_init),
-    meta = delta_meta,
+    initialization = initialize(ones(<span class="hljs-number">2</span>), <span class="hljs-number">1e-6</span> * diageye(<span class="hljs-number">2</span>), mθ_init, Vθ_init),
+    algorithm = delta_algorithm,
     autoupdates = autoupdates,
     keephistory = length(noisy_data_long),
-    free_energy = true
-);</code></pre><pre><code class="language-julia hljs">mθ_posterior = mean.(result.history[:θ])
+    free_energy = <span class="hljs-literal">true</span>
+);
+</code></pre><p>This is the structure of <code>lotka_volterra_model</code>. The green arrows show how the posterior becomes the prior of the next step.</p><pre><code class="language-julia hljs">visualize_model(result)
+</code></pre><div class="gppl-view" id="gppl-view-1-d9e64f68f6ee4460"><style>.gppl-view{position:relative;border:1px solid #d0d7de;border-radius:8px;background:#fff;overflow:hidden;max-width:100%}
+.gppl-view svg,.gppl-view img{display:block;max-width:100%;margin:0 auto}
+.gppl-view.gppl-live svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gppl-view.gppl-drag svg{cursor:grabbing}
+.gppl-view .gppl-tools{display:none;position:absolute;top:8px;right:8px;gap:4px}
+.gppl-view.gppl-live .gppl-tools{display:flex}
+.gppl-view.gppl-bar{padding-top:40px}
+.gppl-view svg:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+.gppl-view .gppl-note{display:none;position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px}
+.gppl-view .gppl-note.gppl-on{display:block}
+.gppl-view .gppl-tools button{all:unset;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;text-align:center;line-height:26px;font:14px/26px system-ui,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer}
+.gppl-view .gppl-tools button:hover{background:#eaeef2}
+.gppl-view .gppl-tools button:focus-visible{outline:2px solid #0969da}
+.gppl-view [data-node],.gppl-view [data-from]{transition:opacity .12s}
+.gppl-view.gppl-focus [data-node]:not(.gppl-on),.gppl-view.gppl-focus [data-from]:not(.gppl-on){opacity:.18}
+.gppl-view.gppl-dark{background:#0d1117;border-color:#30363d}
+.gppl-dark .gppl-note{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button:hover{background:#30363d}
+.gppl-dark svg [fill="#ffffff"]:not(text){fill:#0d1117}
+.gppl-dark svg [stroke="#ffffff"]{stroke:#0d1117}
+.gppl-dark svg [fill="#ddf4ff"]{fill:#0c2d4a}
+.gppl-dark svg [stroke="#0969da"]{stroke:#4493f8}
+.gppl-dark svg [fill="#d0d7de"]{fill:#3d444d}
+.gppl-dark svg [stroke="#1f2328"]{stroke:#c9d1d9}
+.gppl-dark svg [fill="#1f2328"]{fill:#e6edf3}
+.gppl-dark svg [fill="#57606a"]{fill:#9198a1}
+.gppl-dark svg [stroke="#8d96a0"]{stroke:#656c76}
+.gppl-dark svg [stroke="#6e7781"]{stroke:#8b949e}
+.gppl-dark svg [fill="#6e7781"]{fill:#8b949e}
+.gppl-dark svg [stroke="#8250df"]{stroke:#ab7df8}
+.gppl-dark svg [fill="#8250df"]{fill:#ab7df8}
+.gppl-dark svg [fill="#fff1e5"]{fill:#4a2a10}
+.gppl-dark svg [fill="#bc4c00"]{fill:#ffa657}
+.gppl-dark svg [stroke="#bc4c00"]{stroke:#ffa657}
+.gppl-dark svg [fill="#ffeff7"]{fill:#42182f}
+.gppl-dark svg [fill="#bf3989"]{fill:#ff8bc7}
+.gppl-dark svg [stroke="#bf3989"]{stroke:#ff8bc7}
+.gppl-dark svg [stroke="#1a7f37"]{stroke:#3fb950}
+.gppl-dark svg [fill="#1a7f37"]{fill:#3fb950}
+.gppl-dark svg [fill="#0a5cff"]{fill:#5b93ff}
+.gppl-dark svg [stroke="#0a5cff"]{stroke:#5b93ff}
+.gppl-dark svg [fill="#e6261f"]{fill:#ff6a61}
+.gppl-dark svg [stroke="#e6261f"]{stroke:#ff6a61}
+.gppl-dark svg [fill="#00915a"]{fill:#35c488}
+.gppl-dark svg [stroke="#00915a"]{stroke:#35c488}
+.gppl-dark svg [fill="#c47f00"]{fill:#ffb400}
+.gppl-dark svg [stroke="#c47f00"]{stroke:#ffb400}
+.gppl-dark svg [fill="#8a3ffc"]{fill:#b58cff}
+.gppl-dark svg [stroke="#8a3ffc"]{stroke:#b58cff}
+.gppl-dark svg [fill="#00889e"]{fill:#3cc7dd}
+.gppl-dark svg [stroke="#00889e"]{stroke:#3cc7dd}
+</style><img alt="The structure of the model" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MjkuMiIgaGVpZ2h0PSI2MzYuMCIgdmlld0JveD0iMzIwLjIgLTQwLjAgODI5LjIgNjM2LjAiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsU0ZNb25vLVJlZ3VsYXIsTWVubG8sbW9ub3NwYWNlIj48cmVjdCB4PSIzMjAuMiIgeT0iLTQwLjAiIHdpZHRoPSI4MjkuMiIgaGVpZ2h0PSI2MzYuMCIgZmlsbD0iI2ZmZmZmZiIvPjxkZWZzPjxtYXJrZXIgaWQ9ImdwcGwtYXJyb3ciIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzZlNzc4MSIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImdwcGwtZWFybGllciIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjODI1MGRmIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1saW5rIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiMxYTdmMzciLz48L21hcmtlcj48L2RlZnM+PHBhdGggZGF0YS1mcm9tPSIxIiBkYXRhLXRvPSI1IiBkPSJNNzAwLjksMTIwLjBDNzAwLjksMTUwLjAgNzEwLjgsMTUwLjAgNzEwLjgsMTgwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMiIgZGF0YS10bz0iOCIgZD0iTTkxMS45LDEyMC4wQzkxMS45LDE1MC4wIDg1OS4xLDE1MC4wIDg1OS4xLDE4MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjMiIGRhdGEtdG89IjExIiBkPSJNNzY1LjQsMzE0LjBDNzY1LjQsMzQ0LjAgNzE4LjgsMzQ0LjAgNzE4LjgsMzc0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iNCIgZGF0YS10bz0iMTYiIGQ9Ik02OTIuOCw0OTQuMEM2OTIuOCw1MjQuMCA2OTIuOCw1MjQuMCA2OTIuOCw1NTQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSI5IiBkYXRhLXRvPSIxMyIgZD0iTTc4MS42LDMwLjBDNzgxLjYsNjAuMCA1MjIuOCw2MC4wIDUyMi44LDkwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMTMiIGRhdGEtdG89IjE0IiBkPSJNNTIyLjgsMTIwLjBDNTIyLjgsMTUwLjAgNTY1LjYsMTUwLjAgNTY1LjYsMTgwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMTQiIGRhdGEtdG89IjE1IiBkPSJNNTY1LjYsMjEwLjBDNTY1LjYsMjQwLjAgNjIwLjIsMjQwLjAgNjIwLjIsMjcwLjBDNjIwLjIsMjczLjUgNjIwLjIsMjczLjUgNjIwLjIsMjc3LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iNiIgZGF0YS10bz0iMSIgZD0iTTY0NC40LDMwLjBDNjQ0LjQsNjAuMCA2ODYuOSw2MC4wIDY4Ni45LDkwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iNyIgZGF0YS10bz0iMSIgZD0iTTcxNC40LDMwLjBDNzE0LjQsNjAuMCA3MTQuOSw2MC4wIDcxNC45LDkwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iOSIgZGF0YS10bz0iMiIgZD0iTTgwMy45LDMwLjBDODAzLjksNjAuMCA4OTcuOSw2MC4wIDg5Ny45LDkwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMTAiIGRhdGEtdG89IjIiIGQ9Ik04NzkuMywzMC4wQzg3OS4zLDYwLjAgOTI1LjksNjAuMCA5MjUuOSw5MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjgiIGRhdGEtdG89IjMiIGQ9Ik04NTkuMSwyMTAuMEM4NTkuMSwyNDAuMCA3OTMuNCwyNDAuMCA3OTMuNCwyNzAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSI1IiBkYXRhLXRvPSIzIiBkPSJNNzEwLjgsMjEwLjBDNzEwLjgsMjQwLjAgNzM3LjQsMjQwLjAgNzM3LjQsMjcwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMTIiIGRhdGEtdG89IjMiIGQ9Ik03ODAuOCwyMTAuMEM3ODAuOCwyNDAuMCA3NjUuNCwyNDAuMCA3NjUuNCwyNzAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIxMSIgZGF0YS10bz0iNCIgZD0iTTcxOC44LDQwNC4wQzcxOC44LDQzNC4wIDcwNi44LDQzNC4wIDcwNi44LDQ2NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjE1IiBkYXRhLXRvPSI0IiBkPSJNNjIwLjIsMzA3LjBDNjIwLjIsMzEwLjUgNjIwLjIsMzEwLjUgNjIwLjIsMzE0LjBDNjIwLjIsMzUxLjUgNjY2LjgsMzUxLjUgNjY2LjgsMzg5LjBDNjY2LjgsNDI2LjUgNjc4LjgsNDI2LjUgNjc4LjgsNDY0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjx0ZXh0IHg9IjY4Ni45IiB5PSI3OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj7OvDwvdGV4dD48dGV4dCB4PSI3MTQuOSIgeT0iNzkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+zqM8L3RleHQ+PHRleHQgeD0iODk3LjkiIHk9Ijc5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPs68PC90ZXh0Pjx0ZXh0IHg9IjkyNS45IiB5PSI3OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj7OozwvdGV4dD48dGV4dCB4PSI3OTMuNCIgeT0iMjU5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmluPC90ZXh0Pjx0ZXh0IHg9IjczNy40IiB5PSIyNTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW48L3RleHQ+PHRleHQgeD0iNzY1LjQiIHk9IjI1OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjwvdGV4dD48dGV4dCB4PSI3MDYuOCIgeT0iNDUzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPs68PC90ZXh0Pjx0ZXh0IHg9IjY3OC44IiB5PSI0NTMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+zqM8L3RleHQ+PGcgZGF0YS1ub2RlPSIxIj48dGl0bGU+zrggfiBNdk5vcm1hbE1lYW5Db3ZhcmlhbmNlKG3OuCwgVs64KTwvdGl0bGU+PHJlY3QgeD0iNjA4LjMiIHk9IjkwLjAiIHdpZHRoPSIxODUuMCIgaGVpZ2h0PSIzMC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI3MDAuOSIgeT0iMTA5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+TXZOb3JtYWxNZWFuQ292YXJpYW5jZTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIyIj48dGl0bGU+eHByZXYgfiBNdk5vcm1hbE1lYW5Db3ZhcmlhbmNlKG1wcmV2LCBWcHJldik8L3RpdGxlPjxyZWN0IHg9IjgxOS40IiB5PSI5MC4wIiB3aWR0aD0iMTg1LjAiIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iOTExLjkiIHk9IjEwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk12Tm9ybWFsTWVhbkNvdmFyaWFuY2U8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMyI+PHRpdGxlPnggOj0gbG90a2Ffdm9sdGVycmFfcms0KHhwcmV2LCDOuCwgdCwgZHQpPC90aXRsZT48cmVjdCB4PSI2ODcuNSIgeT0iMjcwLjAiIHdpZHRoPSIxNTUuOCIgaGVpZ2h0PSI0NC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI3NjUuNCIgeT0iMjg5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+bG90a2Ffdm9sdGVycmFfcms0PC90ZXh0Pjx0ZXh0IHg9Ijc2NS40IiB5PSIzMDMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj5pbiA9IDAuMTwvdGV4dD48ZyBkYXRhLXRhZz0iIj48dGl0bGU+YWxnb3JpdGhtOiBEZWx0YUFwcHJveGltYXRpb24oTGluZWFyaXphdGlvbigpLCBub3RoaW5nKTwvdGl0bGU+PHBhdGggZD0iTTg0My4yLDI5Mi4wSDg2My4yIiBmaWxsPSJub25lIiBzdHJva2U9IiNiYzRjMDAiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMyIvPjxyZWN0IHg9Ijg2My4yIiB5PSIyNzUuNSIgd2lkdGg9IjExNi4xIiBoZWlnaHQ9IjMzLjAiIHJ4PSIzIiBmaWxsPSIjZmZmMWU1IiBzdHJva2U9IiNiYzRjMDAiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48dGV4dCB4PSI5MjEuMyIgeT0iMjg4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOS4wIiBmaWxsPSIjNTc2MDZhIj5hbGdvcml0aG08L3RleHQ+PHRleHQgeD0iOTIxLjMiIHk9IjMwMS41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiNiYzRjMDAiPkxpbmVhcml6YXRpb24oKTwvdGV4dD48L2c+PC9nPjxnIGRhdGEtbm9kZT0iNCI+PHRpdGxlPm9icyB+IE12Tm9ybWFsTWVhbkNvdmFyaWFuY2UoeCwgbm9pc2V2ICogZGlhZ2V5ZShsZW5ndGgobXByZXYpKSk8L3RpdGxlPjxyZWN0IHg9IjYwMC4zIiB5PSI0NjQuMCIgd2lkdGg9IjE4NS4wIiBoZWlnaHQ9IjMwLjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjY5Mi44IiB5PSI0ODMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5Ndk5vcm1hbE1lYW5Db3ZhcmlhbmNlPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjUiPjx0aXRsZT7OuDwvdGl0bGU+PHJlY3QgeD0iNjg4LjgiIHk9IjE4MC4wIiB3aWR0aD0iNDQuMCIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNzEwLjgiIHk9IjE5OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPs64PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjYiPjx0aXRsZT5tzrg8L3RpdGxlPjxyZWN0IHg9IjYyMi40IiB5PSIwLjAiIHdpZHRoPSI0NC4wIiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZDBkN2RlIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI2NDQuNCIgeT0iMTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5tzrg8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iNyI+PHRpdGxlPlbOuDwvdGl0bGU+PHJlY3QgeD0iNjkyLjQiIHk9IjAuMCIgd2lkdGg9IjQ0LjAiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjcxNC40IiB5PSIxOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPlbOuDwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI4Ij48dGl0bGU+eHByZXY8L3RpdGxlPjxyZWN0IHg9IjgyOC44IiB5PSIxODAuMCIgd2lkdGg9IjYwLjYiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9Ijg1OS4xIiB5PSIxOTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij54cHJldjwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI5Ij48dGl0bGU+bXByZXY8L3RpdGxlPjxyZWN0IHg9Ijc2Mi40IiB5PSIwLjAiIHdpZHRoPSI2MC42IiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZDBkN2RlIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI3OTIuNyIgeT0iMTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5tcHJldjwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxMCI+PHRpdGxlPlZwcmV2PC90aXRsZT48cmVjdCB4PSI4NDkuMCIgeT0iMC4wIiB3aWR0aD0iNjAuNiIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iODc5LjMiIHk9IjE5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+VnByZXY8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTEiPjx0aXRsZT54PC90aXRsZT48cmVjdCB4PSI2OTYuOCIgeT0iMzc0LjAiIHdpZHRoPSI0NC4wIiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI3MTguOCIgeT0iMzkzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+eDwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxMiI+PHRpdGxlPnQ8L3RpdGxlPjxyZWN0IHg9Ijc1OC44IiB5PSIxODAuMCIgd2lkdGg9IjQ0LjAiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9Ijc4MC44IiB5PSIxOTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij50PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjEzIj48dGl0bGU+bGVuZ3RoKG1wcmV2KTwvdGl0bGU+PHJlY3QgeD0iNDYzLjIiIHk9IjkwLjAiIHdpZHRoPSIxMTkuMiIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNTIyLjgiIHk9IjEwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPmxlbmd0aChtcHJldik8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTQiPjx0aXRsZT5kaWFnZXllKOKApik8L3RpdGxlPjxyZWN0IHg9IjUxNy4wIiB5PSIxODAuMCIgd2lkdGg9Ijk3LjIiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjU2NS42IiB5PSIxOTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5kaWFnZXllKOKApik8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTUiPjx0aXRsZT4wLjM1ICog4oCmPC90aXRsZT48cmVjdCB4PSI1NzguOSIgeT0iMjc3LjAiIHdpZHRoPSI4Mi42IiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZDBkN2RlIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI2MjAuMiIgeT0iMjk2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+MC4zNSAqIOKApjwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxNiI+PHRpdGxlPm9iczwvdGl0bGU+PHJlY3QgeD0iNjY5LjgiIHk9IjU1NC4wIiB3aWR0aD0iNDYuMCIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNjkyLjgiIHk9IjU3My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPm9iczwvdGV4dD48L2c+PHBhdGggZGF0YS1mcm9tPSI1IiBkYXRhLXRvPSI2IiBkPSJNNjg4LjgsMTk1LjBINDQzLjJRNDM1LjIsMTk1LjAgNDM1LjIsMTg3LjBWMjMuMFE0MzUuMiwxNS4wIDQ0My4yLDE1LjBINjIwLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFhN2YzNyIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgMyIgbWFya2VyLWVuZD0idXJsKCNncHBsLWxpbmspIi8+PHRleHQgeD0iNDEzLjIiIHk9IjEwOC4wIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiMxYTdmMzciIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5tZWFuX2NvdihxKM64KSk8L3RleHQ+PHBhdGggZGF0YS1mcm9tPSI1IiBkYXRhLXRvPSI3IiBkPSJNNjg4LjgsMTk1LjBINDI3LjJRNDE5LjIsMTk1LjAgNDE5LjIsMTg3LjBWLTIwLjBRNDE5LjIsLTI4LjAgNDI3LjIsLTI4LjBINzA2LjRRNzE0LjQsLTI4LjAgNzE0LjQsLTIwLjBWLTIuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWE3ZjM3IiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNyAzIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtbGluaykiLz48cGF0aCBkYXRhLWZyb209IjExIiBkYXRhLXRvPSIxMCIgZD0iTTc0MC44LDM4OS4wSDEwMjYuNFExMDM0LjQsMzg5LjAgMTAzNC40LDM4MS4wVjIzLjBRMTAzNC40LDE1LjAgMTAyNi40LDE1LjBIOTExLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFhN2YzNyIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgMyIgbWFya2VyLWVuZD0idXJsKCNncHBsLWxpbmspIi8+PHRleHQgeD0iMTA1Ni40IiB5PSIyMDUuMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiMxYTdmMzciIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5tZWFuX2NvdihxKHgpKTwvdGV4dD48cGF0aCBkYXRhLWZyb209IjExIiBkYXRhLXRvPSI5IiBkPSJNNzQwLjgsMzg5LjBIMTA0Mi40UTEwNTAuNCwzODkuMCAxMDUwLjQsMzgxLjBWLTIwLjBRMTA1MC40LC0yOC4wIDEwNDIuNCwtMjguMEg4MDAuN1E3OTIuNywtMjguMCA3OTIuNywtMjAuMFYtMi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxYTdmMzciIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtZGFzaGFycmF5PSI3IDMiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1saW5rKSIvPjwvc3ZnPg=="><script>(function(){
+const root=document.getElementById("gppl-view-1-d9e64f68f6ee4460");if(!root||root.classList.contains("gppl-live"))return;
+const img=root.querySelector("img");const code=new TextDecoder().decode(Uint8Array.from(atob(img.src.split(",")[1]),c=>c.charCodeAt(0)));
+const parsed=new DOMParser().parseFromString(code,"image/svg+xml");if(parsed.querySelector("parsererror"))return;
+const svg=document.importNode(parsed.documentElement,true);
+svg.querySelectorAll("marker").forEach(m=>{const id=m.id,own=id+"-gppl-view-1-d9e64f68f6ee4460";m.id=own;svg.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(e=>e.setAttribute("marker-end",`url(#${own})`))});
+svg.setAttribute("role","group");svg.setAttribute("aria-label",img.alt+". Arrow keys move the picture, + and - zoom, 0 shows the complete model.");svg.setAttribute("tabindex","0");
+img.replaceWith(svg);
+const parts=[...svg.querySelectorAll("[data-constraints]")],splitTitle="Cut each factor into the clusters of the constraints";let cutted=false;
+const split=()=>{cutted=!cutted;parts.forEach(e=>{if((e.dataset.constraints==="clusters")===cutted)e.removeAttribute("display");else e.setAttribute("display","none")});
+const e=root.querySelector("[data-act=split]");e.textContent=cutted?"Areas":"Clusters";e.title=cutted?"Show the variables that stay joint as areas":splitTitle;e.setAttribute("aria-label",e.title);bar()};
+const tools=document.createElement("div");tools.className="gppl-tools";root.appendChild(tools);
+[["in","+","Zoom in (Ctrl or ⌘ and scroll)"],["out","−","Zoom out"],["fit","Fit","Show the complete model"],["save","↓ SVG","Download the complete picture as an SVG file"],...(parts.length?[["split","Clusters",splitTitle]]:[])].forEach(([act,text,title])=>{
+const e=document.createElement("button");e.dataset.act=act;e.textContent=text;e.title=title;e.setAttribute("aria-label",title);tools.appendChild(e)});
+const b=svg.viewBox.baseVal;const home={x:b.x,y:b.y,w:b.width,h:b.height};let v={...home};
+const height=Math.min(home.h,560);root.style.height=height+"px";root.classList.add("gppl-live");
+const draw=()=>svg.setAttribute("viewBox",[v.x,v.y,v.w,v.h].join(" "));
+const paint=document.createElement("canvas").getContext("2d",{willReadFrequently:true});const page=new AbortController(),watch=[];
+const theme=()=>{if(!root.isConnected){page.abort();watch.forEach(o=>o.disconnect());return}
+paint.fillStyle=getComputedStyle(root.parentElement).color;paint.fillRect(0,0,1,1);const [r,g,b]=paint.getImageData(0,0,1,1).data;root.classList.toggle("gppl-dark",.299*r+.587*g+.114*b>140)};
+const later=()=>{theme();setTimeout(theme,300)};
+theme();addEventListener("load",later,{signal:page.signal});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later,{signal:page.signal});
+[document.documentElement,document.body].forEach(e=>{const o=new MutationObserver(later);o.observe(e,{attributes:true});watch.push(o)});
+const bar=()=>{root.classList.remove("gppl-bar");const t=root.querySelector(".gppl-tools").getBoundingClientRect();if(!t.width)return;const hit=(l,o,r,b)=>r>t.left-6&&l<t.right+6&&b>t.top-6&&o<t.bottom+6;
+const covered=e=>{if(!e.dataset.from){const r=e.getBoundingClientRect();return hit(r.left,r.top,r.right,r.bottom)}const m=e.getScreenCTM(),n=e.getTotalLength();for(let i=0;i<=60;i++){const p=e.getPointAtLength(n*i/60).matrixTransform(m);if(hit(p.x,p.y,p.x,p.y))return true}return false};
+if([...svg.querySelectorAll("g[data-node],text,path[data-from]")].some(covered))root.classList.add("gppl-bar")};
+bar();addEventListener("load",bar,{signal:page.signal});
+const width=root.clientWidth,scale=0.7;if(width&&Math.min(width/home.w,height/home.h)<0.45){v={w:width/scale,h:height/scale,x:0,y:home.y};v.x=home.w<v.w?home.x+(home.w-v.w)/2:home.x;draw()}
+const point=(x,y)=>{const m=svg.getScreenCTM().inverse();return{x:x*m.a+m.e,y:y*m.d+m.f}};
+const zoom=(k,p)=>{const w=Math.min(home.w*4,Math.max(Math.min(home.w/20,(root.clientWidth||home.w)/3),v.w*k));k=w/v.w;v={x:p.x-(p.x-v.x)*k,y:p.y-(p.y-v.y)*k,w:w,h:v.h*k};draw()};
+const center=()=>({x:v.x+v.w/2,y:v.y+v.h/2});
+const save=()=>{const s=svg.cloneNode(true);s.setAttribute("viewBox",[home.x,home.y,home.w,home.h].join(" "));s.setAttribute("width",home.w);s.setAttribute("height",home.h);
+s.style.background="#fff";s.querySelectorAll(".gppl-on").forEach(e=>e.classList.remove("gppl-on"));
+const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"}));
+const a=document.createElement("a");a.href=url;a.download="model.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const act={in:()=>zoom(1/1.3,center()),out:()=>zoom(1.3,center()),fit:()=>{v={...home};draw()},save:save,split:split};
+root.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>act[e.dataset.act]()));
+svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.01),point(e.clientX,e.clientY))},{passive:false});
+svg.addEventListener("dblclick",e=>{e.preventDefault();zoom(e.shiftKey?1.6:1/1.6,point(e.clientX,e.clientY))});
+const fingers=new Map();let dragged=false;
+svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);dragged=true;root.classList.add("gppl-drag")});
+svg.addEventListener("pointermove",e=>{const last=fingers.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(fingers.size===1){const s=svg.getScreenCTM().a;v.x-=(now.x-last.x)/s;v.y-=(now.y-last.y)/s;draw()}
+else{const other=[...fingers].find(([id])=>id!==e.pointerId)[1],far=p=>Math.hypot(p.x-other.x,p.y-other.y);if(far(now)>0)zoom(far(last)/far(now),point((now.x+other.x)/2,(now.y+other.y)/2))}
+fingers.set(e.pointerId,now)});
+const stop=e=>{fingers.delete(e.pointerId);if(!fingers.size){dragged=false;root.classList.remove("gppl-drag")}};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+const move=(x,y)=>()=>{v.x+=x*v.w/10;v.y+=y*v.h/10;draw()};
+const keys={ArrowLeft:move(-1,0),ArrowRight:move(1,0),ArrowUp:move(0,-1),ArrowDown:move(0,1),"+":act.in,"=":act.in,"-":act.out,"0":act.fit};
+svg.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!keys[e.key])return;e.preventDefault();e.stopPropagation();keys[e.key]()});
+const note=document.createElement("div");note.className="gppl-note";note.setAttribute("role","status");root.appendChild(note);
+const tell=text=>{note.textContent=text;note.classList.toggle("gppl-on",!!text)};
+svg.querySelectorAll("[data-mark]").forEach(m=>{const text=m.querySelector("title").textContent;m.setAttribute("tabindex","0");m.setAttribute("role","note");m.setAttribute("aria-label",text);
+m.addEventListener("focus",()=>tell(text));m.addEventListener("blur",()=>tell(""));m.addEventListener("pointerup",()=>tell(text))});
+const nodes=svg.querySelectorAll("[data-node]"),edges=svg.querySelectorAll("[data-from]");
+nodes.forEach(n=>{const i=n.dataset.node;
+n.addEventListener("mouseenter",()=>{if(dragged)return;const on=new Set([i]);edges.forEach(e=>{const t=e.dataset.from===i||e.dataset.to===i;e.classList.toggle("gppl-on",t);if(t){on.add(e.dataset.from);on.add(e.dataset.to)}});nodes.forEach(m=>m.classList.toggle("gppl-on",on.has(m.dataset.node)));root.classList.add("gppl-focus")});
+n.addEventListener("mouseleave",()=>root.classList.remove("gppl-focus"))});
+})();
+</script></div><pre><code class="language-julia hljs">mθ_posterior = mean.(result.history[:θ])
 Vθ_posterior = var.(result.history[:θ])
 
-p = plot(layout=(4,1), size=(800,1000), legend=:right)
+p = plot(layout=(<span class="hljs-number">4</span>,<span class="hljs-number">1</span>), size=(<span class="hljs-number">800</span>,<span class="hljs-number">1000</span>), legend=:right)
 
-param_names = [&quot;α&quot;, &quot;β&quot;, &quot;γ&quot;, &quot;δ&quot;]
+param_names = [<span class="hljs-string">&quot;α&quot;</span>, <span class="hljs-string">&quot;β&quot;</span>, <span class="hljs-string">&quot;γ&quot;</span>, <span class="hljs-string">&quot;δ&quot;</span>]
 
-for i in 1:4
-    means = [m[i] for m in mθ_posterior]
-    stds = [2sqrt(v[i]) for v in Vθ_posterior]
+<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-number">1</span>:<span class="hljs-number">4</span>
+    means = [m[i] <span class="hljs-keyword">for</span> m <span class="hljs-keyword">in</span> mθ_posterior]
+    stds = [<span class="hljs-number">2</span>sqrt(v[i]) <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> Vθ_posterior]
     
-    plot!(p[i], means, ribbon=stds, label=&quot;Posterior&quot;, subplot=i)
-    hline!(p[i], [true_params[i]], label=&quot;True value&quot;, linestyle=:dash, color=:red, subplot=i)
+    plot!(p[i], means, ribbon=stds, label=<span class="hljs-string">&quot;Posterior&quot;</span>, subplot=i)
+    hline!(p[i], [true_params[i]], label=<span class="hljs-string">&quot;True value&quot;</span>, linestyle=:dash, color=:red, subplot=i)
     
     title!(p[i], param_names[i], subplot=i)
-    if i == 4 
-        xlabel!(p[i], &quot;Time step&quot;, subplot=i)
-    end
-end
+    <span class="hljs-keyword">if</span> i == <span class="hljs-number">4</span> 
+        xlabel!(p[i], <span class="hljs-string">&quot;Time step&quot;</span>, subplot=i)
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
 
-# Place legend at top right for all subplots
+<span class="hljs-comment"># Place legend at top right for all subplots</span>
 plot!(p, legend=:topright)
 
 display(p)
@@ -202,154 +452,275 @@ final_means = last(mθ_posterior)
 final_vars = last(Vθ_posterior)
 final_stds = sqrt.(final_vars)
 
-# Print results
-println(&quot;\nFinal Parameter Estimates:&quot;)
-for (param, mean, std) in zip(param_names, final_means, final_stds)
-    println(&quot;$param: $mean ± $(std)&quot;)
-end
+<span class="hljs-comment"># Print results</span>
+println(<span class="hljs-string">&quot;\nFinal Parameter Estimates:&quot;</span>)
+<span class="hljs-keyword">for</span> (param, mean, std) <span class="hljs-keyword">in</span> zip(param_names, final_means, final_stds)
+    println(<span class="hljs-string">&quot;<span class="hljs-variable">$param</span>: <span class="hljs-variable">$mean</span> ± <span class="hljs-subst">$(std)</span>&quot;</span>)
+<span class="hljs-keyword">end</span>
 
-# Get final covariance matrix
+<span class="hljs-comment"># Get final covariance matrix</span>
 final_cov = cov(last(result.history[:θ]))
-println(&quot;\nFinal Parameter Covariance Matrix:&quot;)
-display(final_cov)</code></pre><pre><code class="nohighlight hljs">Final Parameter Estimates:
-α: 0.9873125810391418 ± 0.02268319328262911
-β: 1.4928568988039093 ± 0.026900704209026304
-γ: 3.032995698910327 ± 0.12553964480472204
-δ: 1.01924256539008 ± 0.033832412596848514
+println(<span class="hljs-string">&quot;\nFinal Parameter Covariance Matrix:&quot;</span>)
+display(final_cov)
+</code></pre><pre><code class="nohighlight hljs">Final Parameter Estimates:
+α: 0.9873125810392024 ± 0.022683193282629903
+β: 1.4928568988039337 ± 0.02690070420902667
+γ: 3.0329956989100166 ± 0.1255396448047129
+δ: 1.0192425653899693 ± 0.03383241259684635
 
 Final Parameter Covariance Matrix:
 4×4 Matrix{Float64}:
  0.000514527   0.00038494    8.38569e-5   3.78402e-5
  0.00038494    0.000723648  -8.1867e-5   -4.44924e-5
  8.38569e-5   -8.1867e-5     0.0157602    0.00373872
- 3.78402e-5   -4.44924e-5    0.00373872   0.00114463</code></pre><p><img src="ODE Parameter Estimation_17_1.png" alt/></p><pre><code class="language-julia hljs">from = 1
-skip = 1        
-to = 500
+ 3.78402e-5   -4.44924e-5    0.00373872   0.00114463</code></pre><p><img src="ODE Parameter Estimation_19_1.png" alt/></p><pre><code class="language-julia hljs">from = <span class="hljs-number">1</span>
+skip = <span class="hljs-number">1</span>        
+to = <span class="hljs-number">500</span>
 
-# Get state estimates and variances
+<span class="hljs-comment"># Get state estimates and variances</span>
 mx = mean.(result.history[:x])
 Vx = var.(result.history[:x])
 
-# Plot state estimates with uncertainty bands
-p1 = plot(ts_long[from:skip:to] , getindex.(mx, 1)[from:skip:to], ribbon=2*sqrt.(getindex.(Vx, 1)[from:skip:to]), 
-          label=&quot;Prey estimate&quot;, legend=:topright)
-scatter!(p1, ts_long[from:skip:to], getindex.(noisy_data_long, 1)[from:skip:to], label=&quot;Noisy prey observations&quot;, alpha=0.5,ms=1)
-plot!(p1, ts_long[from:skip:to], getindex.(data_long, 1)[from:skip:to], label=&quot;True prey&quot;, linestyle=:dash)
-title!(p1, &quot;Prey Population&quot;)
+<span class="hljs-comment"># Plot state estimates with uncertainty bands</span>
+p1 = plot(ts_long[from:skip:to] , getindex.(mx, <span class="hljs-number">1</span>)[from:skip:to], ribbon=<span class="hljs-number">2</span>*sqrt.(getindex.(Vx, <span class="hljs-number">1</span>)[from:skip:to]), 
+          label=<span class="hljs-string">&quot;Prey estimate&quot;</span>, legend=:topright)
+scatter!(p1, ts_long[from:skip:to], getindex.(noisy_data_long, <span class="hljs-number">1</span>)[from:skip:to], label=<span class="hljs-string">&quot;Noisy prey observations&quot;</span>, alpha=<span class="hljs-number">0.5</span>,ms=<span class="hljs-number">1</span>)
+plot!(p1, ts_long[from:skip:to], getindex.(data_long, <span class="hljs-number">1</span>)[from:skip:to], label=<span class="hljs-string">&quot;True prey&quot;</span>, linestyle=:dash)
+title!(p1, <span class="hljs-string">&quot;Prey Population&quot;</span>)
 
-p2 = plot(ts_long[from:skip:to], getindex.(mx, 2)[from:skip:to], ribbon=2*sqrt.(getindex.(Vx, 2)[from:skip:to]), 
-          label=&quot;Predator estimate&quot;, legend=:topright)
-scatter!(p2, ts_long[from:skip:to], getindex.(noisy_data_long, 2)[from:skip:to], label=&quot;Noisy predator observations&quot;, alpha=0.5, ms=1)
-plot!(p2, ts_long[from:skip:to], getindex.(data_long, 2)[from:skip:to] , label=&quot;True predator&quot;, linestyle=:dash)
-title!(p2, &quot;Predator Population&quot;)
+p2 = plot(ts_long[from:skip:to], getindex.(mx, <span class="hljs-number">2</span>)[from:skip:to], ribbon=<span class="hljs-number">2</span>*sqrt.(getindex.(Vx, <span class="hljs-number">2</span>)[from:skip:to]), 
+          label=<span class="hljs-string">&quot;Predator estimate&quot;</span>, legend=:topright)
+scatter!(p2, ts_long[from:skip:to], getindex.(noisy_data_long, <span class="hljs-number">2</span>)[from:skip:to], label=<span class="hljs-string">&quot;Noisy predator observations&quot;</span>, alpha=<span class="hljs-number">0.5</span>, ms=<span class="hljs-number">1</span>)
+plot!(p2, ts_long[from:skip:to], getindex.(data_long, <span class="hljs-number">2</span>)[from:skip:to] , label=<span class="hljs-string">&quot;True predator&quot;</span>, linestyle=:dash)
+title!(p2, <span class="hljs-string">&quot;Predator Population&quot;</span>)
 
-plot(p1, p2, layout=(2,1), size=(1000,600))</code></pre><p><img src="ODE Parameter Estimation_18_1.png" alt/></p><h2 id="Third-Alternative:-RxInfer-Model-with-Exponential-Transformation-on-the-Parameters"><a class="docs-heading-anchor" href="#Third-Alternative:-RxInfer-Model-with-Exponential-Transformation-on-the-Parameters">Third Alternative: RxInfer Model with Exponential Transformation on the Parameters</a><a id="Third-Alternative:-RxInfer-Model-with-Exponential-Transformation-on-the-Parameters-1"></a><a class="docs-heading-anchor-permalink" href="#Third-Alternative:-RxInfer-Model-with-Exponential-Transformation-on-the-Parameters" title="Permalink"></a></h2><p>So far we have used the <code>exp</code> function to transform the parameters to the positive domain and computed free energy. This transformation was done outside of <code>@model</code> macro. In this approach, we will use the <code>exp</code> function to transform the parameters to the positive domain but within the <code>@model</code> macro. We will then use the <code>Unscented</code> method to approximate the non-linear deterministic node. This approach is more computationally efficient than the previous one, however it may suffer from accuracy issues as we may not have a good hyper-parameter initialization. </p><p>NOTE: We can not use <code>exp.()</code> inside the <code>@model</code> macro as the model macro doesn&#39;t support broadcasting yet. So we need to define a function that will apply the <code>exp</code> function to the parameters. </p><pre><code class="language-julia hljs">expf(θ) = exp.(θ) ## This function is used to apply the exp function to the parameters within the @model macro
+plot(p1, p2, layout=(<span class="hljs-number">2</span>,<span class="hljs-number">1</span>), size=(<span class="hljs-number">1000</span>,<span class="hljs-number">600</span>))
+</code></pre><p><img src="ODE Parameter Estimation_20_1.png" alt/></p><h2 id="Third-Alternative:-RxInfer-Model-with-Exponential-Transformation-on-the-Parameters"><a class="docs-heading-anchor" href="#Third-Alternative:-RxInfer-Model-with-Exponential-Transformation-on-the-Parameters">Third Alternative: RxInfer Model with Exponential Transformation on the Parameters</a><a id="Third-Alternative:-RxInfer-Model-with-Exponential-Transformation-on-the-Parameters-1"></a><a class="docs-heading-anchor-permalink" href="#Third-Alternative:-RxInfer-Model-with-Exponential-Transformation-on-the-Parameters" title="Permalink"></a></h2><p>So far we have used the <code>exp</code> function to transform the parameters to the positive domain and computed free energy. This transformation was done outside of <code>@model</code> macro. In this approach, we will use the <code>exp</code> function to transform the parameters to the positive domain but within the <code>@model</code> macro. We will then use the <code>Unscented</code> method to approximate the non-linear deterministic node. This approach is more computationally efficient than the previous one, however it may suffer from accuracy issues as we may not have a good hyper-parameter initialization. </p><p>NOTE: We can not use <code>exp.()</code> inside the <code>@model</code> macro as the model macro doesn&#39;t support broadcasting yet. So we need to define a function that will apply the <code>exp</code> function to the parameters. </p><pre><code class="language-julia hljs">lotka_volterra_rk4_transformed(x,θ,t,dt) = lotka_volterra_rk4(x, exp.(θ), t, dt)<span class="hljs-comment">## This function is used to apply the exp function to the parameters within the @model macro</span>
 
-@model function lotka_volterra_model2(obs, mprev, Vprev, dt, t, mθ, Vθ)
+<span class="hljs-meta">@model</span> <span class="hljs-keyword">function</span> lotka_volterra_model2(obs, mprev, Vprev, dt, t, mθ, Vθ)
     θ     ~ MvNormalMeanCovariance(mθ, Vθ)
     xprev ~ MvNormalMeanCovariance(mprev, Vprev)
-    θ_exp := expf(θ)
-    x     := lotka_volterra_rk4(xprev, θ_exp, t, dt)
+    x     := lotka_volterra_rk4_transformed(xprev, θ, t, dt)
     obs   ~ MvNormalMeanCovariance(x,  noisev * diageye(length(mprev)))
-end
+<span class="hljs-keyword">end</span>
 
-delta_meta2 = @meta begin
-    lotka_volterra_rk4() -&gt;  Unscented()
-    expf() -&gt;  Unscented()
-end
+delta_algorithm2 = <span class="hljs-meta">@algorithm</span> <span class="hljs-keyword">begin</span>
+    lotka_volterra_rk4_transformed() -&gt;  Unscented()
+<span class="hljs-keyword">end</span>
 
-autoupdates2 = @autoupdates begin
+autoupdates2 = <span class="hljs-meta">@autoupdates</span> <span class="hljs-keyword">begin</span>
     mprev, Vprev= mean_cov(q(x))
     mθ, Vθ = mean_cov(q(θ))
-end
+<span class="hljs-keyword">end</span>
 
-@initialization function initialize2(mx, Vx, mθ, Vθ)
+<span class="hljs-meta">@initialization</span> <span class="hljs-keyword">function</span> initialize2(mx, Vx, mθ, Vθ)
     q(x) = MvNormalMeanCovariance(mx, Vx)
     q(θ) = MvNormalMeanCovariance(mθ, Vθ)
-end
+<span class="hljs-keyword">end</span>
 
 
 result2  = infer(
     model = lotka_volterra_model2(dt = dt,),
     data = (obs = noisy_data_long, t= ts_long),
-    initialization = initialize2(ones(2),  1e-6diageye(2), zeros(4), 0.1*diageye(4)),
-    meta = delta_meta2,
+    initialization = initialize2(ones(<span class="hljs-number">2</span>),  <span class="hljs-number">1e-6</span>diageye(<span class="hljs-number">2</span>), zeros(<span class="hljs-number">4</span>), <span class="hljs-number">0.1</span>*diageye(<span class="hljs-number">4</span>)),
+    algorithm = delta_algorithm2,
     autoupdates = autoupdates2,
     keephistory = length(noisy_data_long),
-    free_energy = true
-)</code></pre><pre><code class="nohighlight hljs">RxInferenceEngine:
-  Posteriors stream    | enabled for (θ_exp, θ, xprev, x)
+    free_energy = <span class="hljs-literal">true</span>
+)
+</code></pre><pre><code class="nohighlight hljs">RxInferenceEngine:
+  Posteriors stream    | enabled for (θ, xprev, x)
   Free Energy stream   | enabled
-  Posteriors history   | available for (θ_exp, θ, xprev, x)
+  Posteriors history   | available for (θ, xprev, x)
   Free Energy history  | available
-  Enabled events       | [  ]</code></pre><pre><code class="language-julia hljs">mθ_exp =  mean.(result2.history[:θ_exp])
-Vθ_exp = var.(result2.history[:θ_exp])
+  Enabled events       | [  ]</code></pre><p>This is the structure of <code>lotka_volterra_model2</code>. The green arrows show how the posterior becomes the prior of the next step.</p><pre><code class="language-julia hljs">visualize_model(result2)
+</code></pre><div class="gppl-view" id="gppl-view-2-dffbfc137f621f0a"><style>.gppl-view{position:relative;border:1px solid #d0d7de;border-radius:8px;background:#fff;overflow:hidden;max-width:100%}
+.gppl-view svg,.gppl-view img{display:block;max-width:100%;margin:0 auto}
+.gppl-view.gppl-live svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gppl-view.gppl-drag svg{cursor:grabbing}
+.gppl-view .gppl-tools{display:none;position:absolute;top:8px;right:8px;gap:4px}
+.gppl-view.gppl-live .gppl-tools{display:flex}
+.gppl-view.gppl-bar{padding-top:40px}
+.gppl-view svg:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+.gppl-view .gppl-note{display:none;position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px}
+.gppl-view .gppl-note.gppl-on{display:block}
+.gppl-view .gppl-tools button{all:unset;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;text-align:center;line-height:26px;font:14px/26px system-ui,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer}
+.gppl-view .gppl-tools button:hover{background:#eaeef2}
+.gppl-view .gppl-tools button:focus-visible{outline:2px solid #0969da}
+.gppl-view [data-node],.gppl-view [data-from]{transition:opacity .12s}
+.gppl-view.gppl-focus [data-node]:not(.gppl-on),.gppl-view.gppl-focus [data-from]:not(.gppl-on){opacity:.18}
+.gppl-view.gppl-dark{background:#0d1117;border-color:#30363d}
+.gppl-dark .gppl-note{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button:hover{background:#30363d}
+.gppl-dark svg [fill="#ffffff"]:not(text){fill:#0d1117}
+.gppl-dark svg [stroke="#ffffff"]{stroke:#0d1117}
+.gppl-dark svg [fill="#ddf4ff"]{fill:#0c2d4a}
+.gppl-dark svg [stroke="#0969da"]{stroke:#4493f8}
+.gppl-dark svg [fill="#d0d7de"]{fill:#3d444d}
+.gppl-dark svg [stroke="#1f2328"]{stroke:#c9d1d9}
+.gppl-dark svg [fill="#1f2328"]{fill:#e6edf3}
+.gppl-dark svg [fill="#57606a"]{fill:#9198a1}
+.gppl-dark svg [stroke="#8d96a0"]{stroke:#656c76}
+.gppl-dark svg [stroke="#6e7781"]{stroke:#8b949e}
+.gppl-dark svg [fill="#6e7781"]{fill:#8b949e}
+.gppl-dark svg [stroke="#8250df"]{stroke:#ab7df8}
+.gppl-dark svg [fill="#8250df"]{fill:#ab7df8}
+.gppl-dark svg [fill="#fff1e5"]{fill:#4a2a10}
+.gppl-dark svg [fill="#bc4c00"]{fill:#ffa657}
+.gppl-dark svg [stroke="#bc4c00"]{stroke:#ffa657}
+.gppl-dark svg [fill="#ffeff7"]{fill:#42182f}
+.gppl-dark svg [fill="#bf3989"]{fill:#ff8bc7}
+.gppl-dark svg [stroke="#bf3989"]{stroke:#ff8bc7}
+.gppl-dark svg [stroke="#1a7f37"]{stroke:#3fb950}
+.gppl-dark svg [fill="#1a7f37"]{fill:#3fb950}
+.gppl-dark svg [fill="#0a5cff"]{fill:#5b93ff}
+.gppl-dark svg [stroke="#0a5cff"]{stroke:#5b93ff}
+.gppl-dark svg [fill="#e6261f"]{fill:#ff6a61}
+.gppl-dark svg [stroke="#e6261f"]{stroke:#ff6a61}
+.gppl-dark svg [fill="#00915a"]{fill:#35c488}
+.gppl-dark svg [stroke="#00915a"]{stroke:#35c488}
+.gppl-dark svg [fill="#c47f00"]{fill:#ffb400}
+.gppl-dark svg [stroke="#c47f00"]{stroke:#ffb400}
+.gppl-dark svg [fill="#8a3ffc"]{fill:#b58cff}
+.gppl-dark svg [stroke="#8a3ffc"]{stroke:#b58cff}
+.gppl-dark svg [fill="#00889e"]{fill:#3cc7dd}
+.gppl-dark svg [stroke="#00889e"]{stroke:#3cc7dd}
+</style><img alt="The structure of the model" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4NDQuNCIgaGVpZ2h0PSI2MzYuMCIgdmlld0JveD0iNDU5LjggLTQwLjAgODQ0LjQgNjM2LjAiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsU0ZNb25vLVJlZ3VsYXIsTWVubG8sbW9ub3NwYWNlIj48cmVjdCB4PSI0NTkuOCIgeT0iLTQwLjAiIHdpZHRoPSI4NDQuNCIgaGVpZ2h0PSI2MzYuMCIgZmlsbD0iI2ZmZmZmZiIvPjxkZWZzPjxtYXJrZXIgaWQ9ImdwcGwtYXJyb3ciIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzZlNzc4MSIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImdwcGwtZWFybGllciIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjODI1MGRmIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1saW5rIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiMxYTdmMzciLz48L21hcmtlcj48L2RlZnM+PHBhdGggZGF0YS1mcm9tPSIxIiBkYXRhLXRvPSI1IiBkPSJNODUxLjUsMTIwLjBDODUxLjUsMTUwLjAgODcyLjQsMTUwLjAgODcyLjQsMTgwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMiIgZGF0YS10bz0iOCIgZD0iTTEwNjIuNSwxMjAuMEMxMDYyLjUsMTUwLjAgMTAyMC43LDE1MC4wIDEwMjAuNywxODAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIzIiBkYXRhLXRvPSIxMSIgZD0iTTkyNy4wLDMxNC4wQzkyNy4wLDM0NC4wIDg1OC40LDM0NC4wIDg1OC40LDM3NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjQiIGRhdGEtdG89IjE2IiBkPSJNODMyLjQsNDk0LjBDODMyLjQsNTI0LjAgODMyLjQsNTI0LjAgODMyLjQsNTU0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iOSIgZGF0YS10bz0iMTMiIGQ9Ik05MzAuOCwzMC4wQzkzMC44LDYwLjAgNjYyLjQsNjAuMCA2NjIuNCw5MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjEzIiBkYXRhLXRvPSIxNCIgZD0iTTY2Mi40LDEyMC4wQzY2Mi40LDE1MC4wIDY4My4zLDE1MC4wIDY4My4zLDE4MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjE0IiBkYXRhLXRvPSIxNSIgZD0iTTY4My4zLDIxMC4wQzY4My4zLDI0MC4wIDczNy45LDI0MC4wIDczNy45LDI3MC4wQzczNy45LDI3My41IDczNy45LDI3My41IDczNy45LDI3Ny4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjYiIGRhdGEtdG89IjEiIGQ9Ik03OTMuNywzMC4wQzc5My43LDYwLjAgODM3LjUsNjAuMCA4MzcuNSw5MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjciIGRhdGEtdG89IjEiIGQ9Ik04NjMuNywzMC4wQzg2My43LDYwLjAgODY1LjUsNjAuMCA4NjUuNSw5MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjkiIGRhdGEtdG89IjIiIGQ9Ik05NTMuMSwzMC4wQzk1My4xLDYwLjAgMTA0OC41LDYwLjAgMTA0OC41LDkwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMTAiIGRhdGEtdG89IjIiIGQ9Ik0xMDI4LjYsMzAuMEMxMDI4LjYsNjAuMCAxMDc2LjUsNjAuMCAxMDc2LjUsOTAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSI4IiBkYXRhLXRvPSIzIiBkPSJNMTAyMC43LDIxMC4wQzEwMjAuNywyNDAuMCA5NTUuMCwyNDAuMCA5NTUuMCwyNzAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSI1IiBkYXRhLXRvPSIzIiBkPSJNODcyLjQsMjEwLjBDODcyLjQsMjQwLjAgODk5LjAsMjQwLjAgODk5LjAsMjcwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMTIiIGRhdGEtdG89IjMiIGQ9Ik05NDIuNCwyMTAuMEM5NDIuNCwyNDAuMCA5MjcuMCwyNDAuMCA5MjcuMCwyNzAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIxMSIgZGF0YS10bz0iNCIgZD0iTTg1OC40LDQwNC4wQzg1OC40LDQzNC4wIDg0Ni40LDQzNC4wIDg0Ni40LDQ2NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjE1IiBkYXRhLXRvPSI0IiBkPSJNNzM3LjksMzA3LjBDNzM3LjksMzEwLjUgNzM3LjksMzEwLjUgNzM3LjksMzE0LjBDNzM3LjksMzUxLjUgODA2LjQsMzUxLjUgODA2LjQsMzg5LjBDODA2LjQsNDI2LjUgODE4LjQsNDI2LjUgODE4LjQsNDY0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjx0ZXh0IHg9IjgzNy41IiB5PSI3OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj7OvDwvdGV4dD48dGV4dCB4PSI4NjUuNSIgeT0iNzkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+zqM8L3RleHQ+PHRleHQgeD0iMTA0OC41IiB5PSI3OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj7OvDwvdGV4dD48dGV4dCB4PSIxMDc2LjUiIHk9Ijc5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPs6jPC90ZXh0Pjx0ZXh0IHg9Ijk1NS4wIiB5PSIyNTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW48L3RleHQ+PHRleHQgeD0iODk5LjAiIHk9IjI1OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjwvdGV4dD48dGV4dCB4PSI5MjcuMCIgeT0iMjU5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmluPC90ZXh0Pjx0ZXh0IHg9Ijg0Ni40IiB5PSI0NTMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+zrw8L3RleHQ+PHRleHQgeD0iODE4LjQiIHk9IjQ1My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj7OozwvdGV4dD48ZyBkYXRhLW5vZGU9IjEiPjx0aXRsZT7OuCB+IE12Tm9ybWFsTWVhbkNvdmFyaWFuY2Uobc64LCBWzrgpPC90aXRsZT48cmVjdCB4PSI3NTkuMCIgeT0iOTAuMCIgd2lkdGg9IjE4NS4wIiBoZWlnaHQ9IjMwLjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9Ijg1MS41IiB5PSIxMDkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5Ndk5vcm1hbE1lYW5Db3ZhcmlhbmNlPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjIiPjx0aXRsZT54cHJldiB+IE12Tm9ybWFsTWVhbkNvdmFyaWFuY2UobXByZXYsIFZwcmV2KTwvdGl0bGU+PHJlY3QgeD0iOTcwLjAiIHk9IjkwLjAiIHdpZHRoPSIxODUuMCIgaGVpZ2h0PSIzMC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIxMDYyLjUiIHk9IjEwOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk12Tm9ybWFsTWVhbkNvdmFyaWFuY2U8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMyI+PHRpdGxlPnggOj0gbG90a2Ffdm9sdGVycmFfcms0X3RyYW5zZm9ybWVkKHhwcmV2LCDOuCwgdCwgZHQpPC90aXRsZT48cmVjdCB4PSI4MDUuMiIgeT0iMjcwLjAiIHdpZHRoPSIyNDMuNiIgaGVpZ2h0PSI0NC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI5MjcuMCIgeT0iMjg5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+bG90a2Ffdm9sdGVycmFfcms0X3RyYW5zZm9ybWVkPC90ZXh0Pjx0ZXh0IHg9IjkyNy4wIiB5PSIzMDMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj5pbiA9IDAuMTwvdGV4dD48ZyBkYXRhLXRhZz0iIj48dGl0bGU+YWxnb3JpdGhtOiBEZWx0YUFwcHJveGltYXRpb24oVW5zY2VudGVkKDAuMDAxLCAyLjAsIDAuMCwgbm90aGluZyksIG5vdGhpbmcpPC90aXRsZT48cGF0aCBkPSJNMTA0OC44LDI5Mi4wSDEwNjguOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmM0YzAwIiBzdHJva2UtZGFzaGFycmF5PSIyIDMiLz48cmVjdCB4PSIxMDY4LjgiIHk9IjI3NS41IiB3aWR0aD0iOTAuNSIgaGVpZ2h0PSIzMy4wIiByeD0iMyIgZmlsbD0iI2ZmZjFlNSIgc3Ryb2tlPSIjYmM0YzAwIiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PHRleHQgeD0iMTExNC4wIiB5PSIyODguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI5LjAiIGZpbGw9IiM1NzYwNmEiPmFsZ29yaXRobTwvdGV4dD48dGV4dCB4PSIxMTE0LjAiIHk9IjMwMS41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiNiYzRjMDAiPlVuc2NlbnRlZCgpPC90ZXh0PjwvZz48L2c+PGcgZGF0YS1ub2RlPSI0Ij48dGl0bGU+b2JzIH4gTXZOb3JtYWxNZWFuQ292YXJpYW5jZSh4LCBub2lzZXYgKiBkaWFnZXllKGxlbmd0aChtcHJldikpKTwvdGl0bGU+PHJlY3QgeD0iNzM5LjkiIHk9IjQ2NC4wIiB3aWR0aD0iMTg1LjAiIGhlaWdodD0iMzAuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iODMyLjQiIHk9IjQ4My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk12Tm9ybWFsTWVhbkNvdmFyaWFuY2U8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iNSI+PHRpdGxlPs64PC90aXRsZT48cmVjdCB4PSI4NTAuNCIgeT0iMTgwLjAiIHdpZHRoPSI0NC4wIiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI4NzIuNCIgeT0iMTk5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+zrg8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iNiI+PHRpdGxlPm3OuDwvdGl0bGU+PHJlY3QgeD0iNzcxLjciIHk9IjAuMCIgd2lkdGg9IjQ0LjAiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9Ijc5My43IiB5PSIxOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPm3OuDwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI3Ij48dGl0bGU+Vs64PC90aXRsZT48cmVjdCB4PSI4NDEuNyIgeT0iMC4wIiB3aWR0aD0iNDQuMCIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iODYzLjciIHk9IjE5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+Vs64PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjgiPjx0aXRsZT54cHJldjwvdGl0bGU+PHJlY3QgeD0iOTkwLjQiIHk9IjE4MC4wIiB3aWR0aD0iNjAuNiIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMTAyMC43IiB5PSIxOTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij54cHJldjwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI5Ij48dGl0bGU+bXByZXY8L3RpdGxlPjxyZWN0IHg9IjkxMS43IiB5PSIwLjAiIHdpZHRoPSI2MC42IiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZDBkN2RlIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI5NDIuMCIgeT0iMTkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5tcHJldjwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxMCI+PHRpdGxlPlZwcmV2PC90aXRsZT48cmVjdCB4PSI5OTguMyIgeT0iMC4wIiB3aWR0aD0iNjAuNiIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMTAyOC42IiB5PSIxOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPlZwcmV2PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjExIj48dGl0bGU+eDwvdGl0bGU+PHJlY3QgeD0iODM2LjQiIHk9IjM3NC4wIiB3aWR0aD0iNDQuMCIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iODU4LjQiIHk9IjM5My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPng8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTIiPjx0aXRsZT50PC90aXRsZT48cmVjdCB4PSI5MjAuNCIgeT0iMTgwLjAiIHdpZHRoPSI0NC4wIiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZDBkN2RlIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI5NDIuNCIgeT0iMTk5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+dDwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIxMyI+PHRpdGxlPmxlbmd0aChtcHJldik8L3RpdGxlPjxyZWN0IHg9IjYwMi44IiB5PSI5MC4wIiB3aWR0aD0iMTE5LjIiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjY2Mi40IiB5PSIxMDkuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5sZW5ndGgobXByZXYpPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjE0Ij48dGl0bGU+ZGlhZ2V5ZSjigKYpPC90aXRsZT48cmVjdCB4PSI2MzQuNyIgeT0iMTgwLjAiIHdpZHRoPSI5Ny4yIiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZDBkN2RlIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI2ODMuMyIgeT0iMTk5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+ZGlhZ2V5ZSjigKYpPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjE1Ij48dGl0bGU+MC4zNSAqIOKApjwvdGl0bGU+PHJlY3QgeD0iNjk2LjYiIHk9IjI3Ny4wIiB3aWR0aD0iODIuNiIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNzM3LjkiIHk9IjI5Ni4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPjAuMzUgKiDigKY8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iMTYiPjx0aXRsZT5vYnM8L3RpdGxlPjxyZWN0IHg9IjgwOS41IiB5PSI1NTQuMCIgd2lkdGg9IjQ2LjAiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjgzMi40IiB5PSI1NzMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij5vYnM8L3RleHQ+PC9nPjxwYXRoIGRhdGEtZnJvbT0iNSIgZGF0YS10bz0iNiIgZD0iTTg1MC40LDE5NS4wSDU4Mi44UTU3NC44LDE5NS4wIDU3NC44LDE4Ny4wVjIzLjBRNTc0LjgsMTUuMCA1ODIuOCwxNS4wSDc2OS43IiBmaWxsPSJub25lIiBzdHJva2U9IiMxYTdmMzciIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtZGFzaGFycmF5PSI3IDMiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1saW5rKSIvPjx0ZXh0IHg9IjU1Mi44IiB5PSIxMDguMCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjMWE3ZjM3IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+bWVhbl9jb3YocSjOuCkpPC90ZXh0PjxwYXRoIGRhdGEtZnJvbT0iNSIgZGF0YS10bz0iNyIgZD0iTTg1MC40LDE5NS4wSDU2Ni44UTU1OC44LDE5NS4wIDU1OC44LDE4Ny4wVi0yMC4wUTU1OC44LC0yOC4wIDU2Ni44LC0yOC4wSDg1NS43UTg2My43LC0yOC4wIDg2My43LC0yMC4wVi0yLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFhN2YzNyIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgMyIgbWFya2VyLWVuZD0idXJsKCNncHBsLWxpbmspIi8+PHBhdGggZGF0YS1mcm9tPSIxMSIgZGF0YS10bz0iMTAiIGQ9Ik04ODAuNCwzODkuMEgxMTgxLjJRMTE4OS4yLDM4OS4wIDExODkuMiwzODEuMFYyMy4wUTExODkuMiwxNS4wIDExODEuMiwxNS4wSDEwNjAuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWE3ZjM3IiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNyAzIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtbGluaykiLz48dGV4dCB4PSIxMjExLjIiIHk9IjIwNS4wIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzFhN2YzNyIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPm1lYW5fY292KHEoeCkpPC90ZXh0PjxwYXRoIGRhdGEtZnJvbT0iMTEiIGRhdGEtdG89IjkiIGQ9Ik04ODAuNCwzODkuMEgxMTk3LjJRMTIwNS4yLDM4OS4wIDEyMDUuMiwzODEuMFYtMjAuMFExMjA1LjIsLTI4LjAgMTE5Ny4yLC0yOC4wSDk1MC4wUTk0Mi4wLC0yOC4wIDk0Mi4wLC0yMC4wVi0yLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFhN2YzNyIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjcgMyIgbWFya2VyLWVuZD0idXJsKCNncHBsLWxpbmspIi8+PC9zdmc+"><script>(function(){
+const root=document.getElementById("gppl-view-2-dffbfc137f621f0a");if(!root||root.classList.contains("gppl-live"))return;
+const img=root.querySelector("img");const code=new TextDecoder().decode(Uint8Array.from(atob(img.src.split(",")[1]),c=>c.charCodeAt(0)));
+const parsed=new DOMParser().parseFromString(code,"image/svg+xml");if(parsed.querySelector("parsererror"))return;
+const svg=document.importNode(parsed.documentElement,true);
+svg.querySelectorAll("marker").forEach(m=>{const id=m.id,own=id+"-gppl-view-2-dffbfc137f621f0a";m.id=own;svg.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(e=>e.setAttribute("marker-end",`url(#${own})`))});
+svg.setAttribute("role","group");svg.setAttribute("aria-label",img.alt+". Arrow keys move the picture, + and - zoom, 0 shows the complete model.");svg.setAttribute("tabindex","0");
+img.replaceWith(svg);
+const parts=[...svg.querySelectorAll("[data-constraints]")],splitTitle="Cut each factor into the clusters of the constraints";let cutted=false;
+const split=()=>{cutted=!cutted;parts.forEach(e=>{if((e.dataset.constraints==="clusters")===cutted)e.removeAttribute("display");else e.setAttribute("display","none")});
+const e=root.querySelector("[data-act=split]");e.textContent=cutted?"Areas":"Clusters";e.title=cutted?"Show the variables that stay joint as areas":splitTitle;e.setAttribute("aria-label",e.title);bar()};
+const tools=document.createElement("div");tools.className="gppl-tools";root.appendChild(tools);
+[["in","+","Zoom in (Ctrl or ⌘ and scroll)"],["out","−","Zoom out"],["fit","Fit","Show the complete model"],["save","↓ SVG","Download the complete picture as an SVG file"],...(parts.length?[["split","Clusters",splitTitle]]:[])].forEach(([act,text,title])=>{
+const e=document.createElement("button");e.dataset.act=act;e.textContent=text;e.title=title;e.setAttribute("aria-label",title);tools.appendChild(e)});
+const b=svg.viewBox.baseVal;const home={x:b.x,y:b.y,w:b.width,h:b.height};let v={...home};
+const height=Math.min(home.h,560);root.style.height=height+"px";root.classList.add("gppl-live");
+const draw=()=>svg.setAttribute("viewBox",[v.x,v.y,v.w,v.h].join(" "));
+const paint=document.createElement("canvas").getContext("2d",{willReadFrequently:true});const page=new AbortController(),watch=[];
+const theme=()=>{if(!root.isConnected){page.abort();watch.forEach(o=>o.disconnect());return}
+paint.fillStyle=getComputedStyle(root.parentElement).color;paint.fillRect(0,0,1,1);const [r,g,b]=paint.getImageData(0,0,1,1).data;root.classList.toggle("gppl-dark",.299*r+.587*g+.114*b>140)};
+const later=()=>{theme();setTimeout(theme,300)};
+theme();addEventListener("load",later,{signal:page.signal});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later,{signal:page.signal});
+[document.documentElement,document.body].forEach(e=>{const o=new MutationObserver(later);o.observe(e,{attributes:true});watch.push(o)});
+const bar=()=>{root.classList.remove("gppl-bar");const t=root.querySelector(".gppl-tools").getBoundingClientRect();if(!t.width)return;const hit=(l,o,r,b)=>r>t.left-6&&l<t.right+6&&b>t.top-6&&o<t.bottom+6;
+const covered=e=>{if(!e.dataset.from){const r=e.getBoundingClientRect();return hit(r.left,r.top,r.right,r.bottom)}const m=e.getScreenCTM(),n=e.getTotalLength();for(let i=0;i<=60;i++){const p=e.getPointAtLength(n*i/60).matrixTransform(m);if(hit(p.x,p.y,p.x,p.y))return true}return false};
+if([...svg.querySelectorAll("g[data-node],text,path[data-from]")].some(covered))root.classList.add("gppl-bar")};
+bar();addEventListener("load",bar,{signal:page.signal});
+const width=root.clientWidth,scale=0.7;if(width&&Math.min(width/home.w,height/home.h)<0.45){v={w:width/scale,h:height/scale,x:0,y:home.y};v.x=home.w<v.w?home.x+(home.w-v.w)/2:home.x;draw()}
+const point=(x,y)=>{const m=svg.getScreenCTM().inverse();return{x:x*m.a+m.e,y:y*m.d+m.f}};
+const zoom=(k,p)=>{const w=Math.min(home.w*4,Math.max(Math.min(home.w/20,(root.clientWidth||home.w)/3),v.w*k));k=w/v.w;v={x:p.x-(p.x-v.x)*k,y:p.y-(p.y-v.y)*k,w:w,h:v.h*k};draw()};
+const center=()=>({x:v.x+v.w/2,y:v.y+v.h/2});
+const save=()=>{const s=svg.cloneNode(true);s.setAttribute("viewBox",[home.x,home.y,home.w,home.h].join(" "));s.setAttribute("width",home.w);s.setAttribute("height",home.h);
+s.style.background="#fff";s.querySelectorAll(".gppl-on").forEach(e=>e.classList.remove("gppl-on"));
+const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"}));
+const a=document.createElement("a");a.href=url;a.download="model.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const act={in:()=>zoom(1/1.3,center()),out:()=>zoom(1.3,center()),fit:()=>{v={...home};draw()},save:save,split:split};
+root.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>act[e.dataset.act]()));
+svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.01),point(e.clientX,e.clientY))},{passive:false});
+svg.addEventListener("dblclick",e=>{e.preventDefault();zoom(e.shiftKey?1.6:1/1.6,point(e.clientX,e.clientY))});
+const fingers=new Map();let dragged=false;
+svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);dragged=true;root.classList.add("gppl-drag")});
+svg.addEventListener("pointermove",e=>{const last=fingers.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(fingers.size===1){const s=svg.getScreenCTM().a;v.x-=(now.x-last.x)/s;v.y-=(now.y-last.y)/s;draw()}
+else{const other=[...fingers].find(([id])=>id!==e.pointerId)[1],far=p=>Math.hypot(p.x-other.x,p.y-other.y);if(far(now)>0)zoom(far(last)/far(now),point((now.x+other.x)/2,(now.y+other.y)/2))}
+fingers.set(e.pointerId,now)});
+const stop=e=>{fingers.delete(e.pointerId);if(!fingers.size){dragged=false;root.classList.remove("gppl-drag")}};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+const move=(x,y)=>()=>{v.x+=x*v.w/10;v.y+=y*v.h/10;draw()};
+const keys={ArrowLeft:move(-1,0),ArrowRight:move(1,0),ArrowUp:move(0,-1),ArrowDown:move(0,1),"+":act.in,"=":act.in,"-":act.out,"0":act.fit};
+svg.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!keys[e.key])return;e.preventDefault();e.stopPropagation();keys[e.key]()});
+const note=document.createElement("div");note.className="gppl-note";note.setAttribute("role","status");root.appendChild(note);
+const tell=text=>{note.textContent=text;note.classList.toggle("gppl-on",!!text)};
+svg.querySelectorAll("[data-mark]").forEach(m=>{const text=m.querySelector("title").textContent;m.setAttribute("tabindex","0");m.setAttribute("role","note");m.setAttribute("aria-label",text);
+m.addEventListener("focus",()=>tell(text));m.addEventListener("blur",()=>tell(""));m.addEventListener("pointerup",()=>tell(text))});
+const nodes=svg.querySelectorAll("[data-node]"),edges=svg.querySelectorAll("[data-from]");
+nodes.forEach(n=>{const i=n.dataset.node;
+n.addEventListener("mouseenter",()=>{if(dragged)return;const on=new Set([i]);edges.forEach(e=>{const t=e.dataset.from===i||e.dataset.to===i;e.classList.toggle("gppl-on",t);if(t){on.add(e.dataset.from);on.add(e.dataset.to)}});nodes.forEach(m=>m.classList.toggle("gppl-on",on.has(m.dataset.node)));root.classList.add("gppl-focus")});
+n.addEventListener("mouseleave",()=>root.classList.remove("gppl-focus"))});
+})();
+</script></div><pre><code class="language-julia hljs">mθ =  mean.(result2.history[:θ])
+Vθ = cov.(result2.history[:θ])
+expf(θ) = exp.(θ)
+<span class="hljs-comment"># The mean and covariance of exp.(θ) by the unscented transform</span>
+θ_exp_stats = map((m, v) -&gt; approximate(Unscented(), expf, (m,), (v,)), mθ, Vθ)
 
-# Plot the inferred parameters with uncertainty
-p1 = plot(ts_long, getindex.(mθ_exp, 1), ribbon=2*sqrt.(getindex.(Vθ_exp, 1)), label=&quot;α&quot;, legend=:topright)
-plot!(p1, ts_long, fill(true_params[1], length(ts_long)), label=&quot;True α&quot;, linestyle=:dash)
-title!(p1, &quot;Parameter α&quot;)
+mθ_exp = first.(θ_exp_stats)
+Vθ_exp = last.(θ_exp_stats)
 
-p2 = plot(ts_long, getindex.(mθ_exp, 2), ribbon=2*sqrt.(getindex.(Vθ_exp, 2)), label=&quot;β&quot;, legend=:topright)
-plot!(p2, ts_long, fill(true_params[2], length(ts_long)), label=&quot;True β&quot;, linestyle=:dash)
-title!(p2, &quot;Parameter β&quot;)
+<span class="hljs-comment"># Plot the inferred parameters with uncertainty</span>
+p1 = plot(ts_long, getindex.(mθ_exp, <span class="hljs-number">1</span>), ribbon=<span class="hljs-number">2</span>*sqrt.(getindex.(Vθ_exp, <span class="hljs-number">1</span>,<span class="hljs-number">1</span>)), label=<span class="hljs-string">&quot;α&quot;</span>, legend=:topright)
+plot!(p1, ts_long, fill(true_params[<span class="hljs-number">1</span>], length(ts_long)), label=<span class="hljs-string">&quot;True α&quot;</span>, linestyle=:dash)
+title!(p1, <span class="hljs-string">&quot;Parameter α&quot;</span>)
 
-p3 = plot(ts_long, getindex.(mθ_exp, 3), ribbon=2*sqrt.(getindex.(Vθ_exp, 3)), label=&quot;γ&quot;, legend=:topright)
-plot!(p3, ts_long, fill(true_params[3], length(ts_long)), label=&quot;True γ&quot;, linestyle=:dash)
-title!(p3, &quot;Parameter γ&quot;)
+p2 = plot(ts_long, getindex.(mθ_exp, <span class="hljs-number">2</span>), ribbon=<span class="hljs-number">2</span>*sqrt.(getindex.(Vθ_exp, <span class="hljs-number">2</span>,<span class="hljs-number">2</span>)), label=<span class="hljs-string">&quot;β&quot;</span>, legend=:topright)
+plot!(p2, ts_long, fill(true_params[<span class="hljs-number">2</span>], length(ts_long)), label=<span class="hljs-string">&quot;True β&quot;</span>, linestyle=:dash)
+title!(p2, <span class="hljs-string">&quot;Parameter β&quot;</span>)
 
-p4 = plot(ts_long, getindex.(mθ_exp, 4), ribbon=2*sqrt.(getindex.(Vθ_exp, 4)), label=&quot;δ&quot;, legend=:topright)
-plot!(p4, ts_long, fill(true_params[4], length(ts_long)), label=&quot;True δ&quot;, linestyle=:dash)
-title!(p4, &quot;Parameter δ&quot;)
+p3 = plot(ts_long, getindex.(mθ_exp, <span class="hljs-number">3</span>), ribbon=<span class="hljs-number">2</span>*sqrt.(getindex.(Vθ_exp, <span class="hljs-number">3</span>,<span class="hljs-number">3</span>)), label=<span class="hljs-string">&quot;γ&quot;</span>, legend=:topright)
+plot!(p3, ts_long, fill(true_params[<span class="hljs-number">3</span>], length(ts_long)), label=<span class="hljs-string">&quot;True γ&quot;</span>, linestyle=:dash)
+title!(p3, <span class="hljs-string">&quot;Parameter γ&quot;</span>)
 
-plot(p1, p2, p3, p4, layout=(4,1), size=(1000,800))</code></pre><p><img src="ODE Parameter Estimation_20_1.png" alt/></p><pre><code class="language-julia hljs"># Print final parameter estimates and covariance
+p4 = plot(ts_long, getindex.(mθ_exp, <span class="hljs-number">4</span>), ribbon=<span class="hljs-number">2</span>*sqrt.(getindex.(Vθ_exp, <span class="hljs-number">4</span>,<span class="hljs-number">4</span>)), label=<span class="hljs-string">&quot;δ&quot;</span>, legend=:topright)
+plot!(p4, ts_long, fill(true_params[<span class="hljs-number">4</span>], length(ts_long)), label=<span class="hljs-string">&quot;True δ&quot;</span>, linestyle=:dash)
+title!(p4, <span class="hljs-string">&quot;Parameter δ&quot;</span>)
+
+plot(p1, p2, p3, p4, layout=(<span class="hljs-number">4</span>,<span class="hljs-number">1</span>), size=(<span class="hljs-number">1000</span>,<span class="hljs-number">800</span>))
+</code></pre><p><img src="ODE Parameter Estimation_23_1.png" alt/></p><pre><code class="language-julia hljs"><span class="hljs-comment"># Print final parameter estimates and covariance</span>
 final_means = last(mθ_exp)
-final_vars = last(Vθ_exp)
+final_vars = diag(last(Vθ_exp))
 final_stds = sqrt.(final_vars)
 
-# Print results
-println(&quot;\nFinal Parameter Estimates:&quot;)
-for (param, mean, std) in zip(param_names, final_means, final_stds)
-    println(&quot;$param: $mean ± $(std)&quot;)
-end
+<span class="hljs-comment"># Print results</span>
+println(<span class="hljs-string">&quot;\nFinal Parameter Estimates:&quot;</span>)
+<span class="hljs-keyword">for</span> (param, mean, std) <span class="hljs-keyword">in</span> zip(param_names, final_means, final_stds)
+    println(<span class="hljs-string">&quot;<span class="hljs-variable">$param</span>: <span class="hljs-variable">$mean</span> ± <span class="hljs-subst">$(std)</span>&quot;</span>)
+<span class="hljs-keyword">end</span>
 
-println(&quot;\nFinal parameter covariance matrix:&quot;)
-display(cov(last(result2.history[:θ_exp])))</code></pre><pre><code class="nohighlight hljs">Final Parameter Estimates:
-α: 1.1262630068329251 ± 0.025551178790336644
-β: 1.559153042713237 ± 0.02790701016695101
-γ: 2.493178031020226 ± 0.11291883296479856
-δ: 0.8461062937663921 ± 0.030319628433966395
+println(<span class="hljs-string">&quot;\nFinal parameter covariance matrix:&quot;</span>)
+display(last(Vθ_exp))
+</code></pre><pre><code class="nohighlight hljs">Final Parameter Estimates:
+α: 1.0466420644370373 ± 0.023551898981843847
+β: 1.5267272961209528 ± 0.027682602678146793
+γ: 2.7961085953284055 ± 0.12150864744559937
+δ: 0.9428781818714924 ± 0.032860835933466545
 
 Final parameter covariance matrix:
 4×4 Matrix{Float64}:
- 0.000652863   0.000508431   8.64717e-5   3.83381e-5
- 0.000508431   0.000778801  -7.76106e-5  -5.9575e-5
- 8.64717e-5   -7.76106e-5    0.0127507    0.00295032
- 3.83381e-5   -5.9575e-5     0.00295032   0.00091928</code></pre><pre><code class="language-julia hljs">
-# Get state estimates and variances
+ 0.000554692   0.000437206   8.94158e-5   3.93331e-5
+ 0.000437206   0.000766326  -7.64945e-5  -5.57011e-5
+ 8.94158e-5   -7.64945e-5    0.0147644    0.00347717
+ 3.93331e-5   -5.57011e-5    0.00347717   0.00107983</code></pre><pre><code class="language-julia hljs">
+<span class="hljs-comment"># Get state estimates and variances</span>
 mx = mean.(result2.history[:x])
 Vx = var.(result2.history[:x])
 
-# Plot state estimates with uncertainty bands
-p1 = plot(ts_long[from:skip:to] , getindex.(mx, 1)[from:skip:to], ribbon=2*sqrt.(getindex.(Vx, 1)[from:skip:to]), 
-          label=&quot;Prey estimate&quot;, legend=:topright)
-scatter!(p1, ts_long[from:skip:to], getindex.(noisy_data_long, 1)[from:skip:to], label=&quot;Noisy prey observations&quot;, alpha=0.5,ms=1)
-plot!(p1, ts_long[from:skip:to], getindex.(data_long, 1)[from:skip:to], label=&quot;True prey&quot;, linestyle=:dash)
-title!(p1, &quot;Prey Population&quot;)
+<span class="hljs-comment"># Plot state estimates with uncertainty bands</span>
+p1 = plot(ts_long[from:skip:to] , getindex.(mx, <span class="hljs-number">1</span>)[from:skip:to], ribbon=<span class="hljs-number">2</span>*sqrt.(getindex.(Vx, <span class="hljs-number">1</span>)[from:skip:to]), 
+          label=<span class="hljs-string">&quot;Prey estimate&quot;</span>, legend=:topright)
+scatter!(p1, ts_long[from:skip:to], getindex.(noisy_data_long, <span class="hljs-number">1</span>)[from:skip:to], label=<span class="hljs-string">&quot;Noisy prey observations&quot;</span>, alpha=<span class="hljs-number">0.5</span>,ms=<span class="hljs-number">1</span>)
+plot!(p1, ts_long[from:skip:to], getindex.(data_long, <span class="hljs-number">1</span>)[from:skip:to], label=<span class="hljs-string">&quot;True prey&quot;</span>, linestyle=:dash)
+title!(p1, <span class="hljs-string">&quot;Prey Population&quot;</span>)
 
-p2 = plot(ts_long[from:skip:to], getindex.(mx, 2)[from:skip:to], ribbon=2*sqrt.(getindex.(Vx, 2)[from:skip:to]), 
-          label=&quot;Predator estimate&quot;, legend=:topright)
-scatter!(p2, ts_long[from:skip:to], getindex.(noisy_data_long, 2)[from:skip:to], label=&quot;Noisy predator observations&quot;, alpha=0.5, ms=1)
-plot!(p2, ts_long[from:skip:to], getindex.(data_long, 2)[from:skip:to] , label=&quot;True predator&quot;, linestyle=:dash)
-title!(p2, &quot;Predator Population&quot;)
+p2 = plot(ts_long[from:skip:to], getindex.(mx, <span class="hljs-number">2</span>)[from:skip:to], ribbon=<span class="hljs-number">2</span>*sqrt.(getindex.(Vx, <span class="hljs-number">2</span>)[from:skip:to]), 
+          label=<span class="hljs-string">&quot;Predator estimate&quot;</span>, legend=:topright)
+scatter!(p2, ts_long[from:skip:to], getindex.(noisy_data_long, <span class="hljs-number">2</span>)[from:skip:to], label=<span class="hljs-string">&quot;Noisy predator observations&quot;</span>, alpha=<span class="hljs-number">0.5</span>, ms=<span class="hljs-number">1</span>)
+plot!(p2, ts_long[from:skip:to], getindex.(data_long, <span class="hljs-number">2</span>)[from:skip:to] , label=<span class="hljs-string">&quot;True predator&quot;</span>, linestyle=:dash)
+title!(p2, <span class="hljs-string">&quot;Predator Population&quot;</span>)
 
-plot(p1, p2, layout=(2,1), size=(1000,600))</code></pre><p><img src="ODE Parameter Estimation_22_1.png" alt/></p><hr/><div class="admonition is-info"><header class="admonition-header">Contributing</header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><div class="admonition is-compat"><header class="admonition-header">Environment</header><div class="admonition-body"><p>This example was executed in a clean, isolated environment. Below are the exact package versions used:</p><p>For reproducibility:</p><ul><li>Use the same package versions when running locally</li><li>Report any issues with package compatibility</li></ul></div></div><pre><code class="nohighlight hljs">Status `~/work/RxInferExamples.jl/RxInferExamples.jl/docs/src/categories/problem_specific/ode_parameter_estimation/Project.toml`
-  [429524aa] Optim v1.11.0
-  [91a5bcdd] Plots v1.40.9
-  [86711068] RxInfer v4.2.0
-⌃ [1c904df7] SeeToDee v1.2.1
-  [860ef19b] StableRNGs v1.0.2
-  [90137ffa] StaticArrays v1.9.13
-  [37e2e46d] LinearAlgebra v1.11.0
+plot(p1, p2, layout=(<span class="hljs-number">2</span>,<span class="hljs-number">1</span>), size=(<span class="hljs-number">1000</span>,<span class="hljs-number">600</span>))
+</code></pre><p><img src="ODE Parameter Estimation_25_1.png" alt/></p><hr/><div class="admonition is-info" id="Contributing-ed99edef2eb71018"><header class="admonition-header">Contributing<a class="admonition-anchor" href="#Contributing-ed99edef2eb71018" title="Permalink"></a></header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><div class="admonition is-compat" id="Environment-ff396b893972ebd3"><header class="admonition-header">Environment<a class="admonition-anchor" href="#Environment-ff396b893972ebd3" title="Permalink"></a></header><div class="admonition-body"><p>This example was executed in a clean, isolated environment. Below are the exact package versions used:</p><p>For reproducibility:</p><ul><li>Use the same package versions when running locally</li><li>Report any issues with package compatibility</li></ul></div></div><pre><code class="nohighlight hljs">Status `/tmp/jl_0pngd6/Project.toml`
+⌃ [be0214bd] NonlinearSolveBase v2.58.0
+  [429524aa] Optim v2.3.2
+  [91a5bcdd] Plots v1.41.11
+  [86711068] RxInfer v6.4.0
+  [860ef19b] StableRNGs v1.1.0
+  [90137ffa] StaticArrays v1.9.26
+  [37e2e46d] LinearAlgebra v1.13.0
 Info Packages marked with ⌃ have new versions available and may be upgradable.
-</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../litter_model/">« Litter Model</a><a class="docs-footer-nextpage" href="../probit_model/">Probit Model »</a><div class="flexbox-break"></div><p class="footer-message">Created in <a href="https://biaslab.github.io/">BIASlab</a>, maintained by <a href="https://github.com/ReactiveBayes">ReactiveBayes</a>, powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.8.1 on <span class="colophon-date" title="Friday 7 March 2025 13:50">Friday 7 March 2025</span>. Using Julia version 1.11.3.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../litter_model/">« Litter Model</a><a class="docs-footer-nextpage" href="../probit_model/">Probit Model »</a><div class="flexbox-break"></div><p class="footer-message">Created in <a href="https://biaslab.github.io/">BIASlab</a>, maintained by <a href="https://github.com/ReactiveBayes">ReactiveBayes</a>, powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 25 December 2026 15:33">Friday 25 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

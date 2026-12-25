@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Parameter Optimisation With Optim.Jl · RxInfer.jl Examples</title><meta name="title" content="Parameter Optimisation With Optim.Jl · RxInfer.jl Examples"/><meta property="og:title" content="Parameter Optimisation With Optim.Jl · RxInfer.jl Examples"/><meta property="twitter:title" content="Parameter Optimisation With Optim.Jl · RxInfer.jl Examples"/><meta name="description" content="Parameter Optimisation with Optim.jl with RxInfer.jl\nThis example shows how to use RxInfer.jl together with Optim.jl to perform parameter optimisation in probabilistic models.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="og:description" content="Parameter Optimisation with Optim.jl with RxInfer.jl\nThis example shows how to use RxInfer.jl together with Optim.jl to perform parameter optimisation in probabilistic models.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="twitter:description" content="Parameter Optimisation with Optim.jl with RxInfer.jl\nThis example shows how to use RxInfer.jl together with Optim.jl to perform parameter optimisation in probabilistic models.\n\nCheck more examples and tutorials at https://examples.rxinfer.com\n"/><meta property="og:url" content="https://examples.rxinfer.com/categories/advanced_examples/parameter_optimisation_with_optim.jl/"/><meta property="twitter:url" content="https://examples.rxinfer.com/categories/advanced_examples/parameter_optimisation_with_optim.jl/"/><link rel="canonical" href="https://examples.rxinfer.com/categories/advanced_examples/parameter_optimisation_with_optim.jl/"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-GMFX620VEP"></script><script>  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GMFX620VEP', {'page_path': location.pathname + location.search + location.hash});
+</script><script data-outdated-warner src="../../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../../assets/documenter.js"></script><script src="../../../search_index.js"></script><script src="../../../siteinfo.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../../assets/themeswap.js"></script><link href="../../../assets/theme.css" rel="stylesheet" type="text/css"/><link href="../../../assets/header.css" rel="stylesheet" type="text/css"/><script src="../../../assets/header.js"></script><script src="../../../assets/chat.js"></script><link href="../../../assets/favicon.ico" rel="icon" type="image/x-icon"/>
+    <meta property="og:title" content="Parameter Optimisation with Optim.jl - RxInfer Examples">
+    <meta name="description" content="This example shows how to use RxInfer.jl together with Optim.jl to perform parameter optimisation in probabilistic models.
+">
+    <meta property="og:description" content="This example shows how to use RxInfer.jl together with Optim.jl to perform parameter optimisation in probabilistic models.
+">
+    <meta name="keywords" content="rxinfer, julia, bayesian inference, examples, probabilistic programming, message passing, probabilistic numerics, variational inference, belief propagation, advanced examples, optimization, parameter estimation, integration, Optim.jl">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://examples.rxinfer.com/sitemap.xml">
+    </head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../../"><img class="docs-light-only" src="../../../assets/logo.svg" alt="RxInfer.jl Examples logo"/><img class="docs-dark-only" src="../../../assets/logo-dark.svg" alt="RxInfer.jl Examples logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../../../">RxInfer.jl Examples</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../../">Home</a></li><li><a class="tocitem" href="../../../how_to_contribute/">How to contribute</a></li><li><a class="tocitem" href="../../../autogenerated/list_of_examples/">List of Examples</a></li><li><span class="tocitem">Basic Examples</span><ul><li><a class="tocitem" href="../../basic_examples/bayesian_binomial_regression/">Bayesian Binomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_linear_regression/">Bayesian Linear Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_multinomial_regression/">Bayesian Multinomial Regression</a></li><li><a class="tocitem" href="../../basic_examples/bayesian_networks/">Bayesian Networks</a></li><li><a class="tocitem" href="../../basic_examples/coin_toss_model/">Coin Toss Model</a></li><li><a class="tocitem" href="../../basic_examples/contextual_bandits/">Contextual Bandits</a></li><li><a class="tocitem" href="../../basic_examples/feature_functions_in_bayesian_regression/">Feature Functions In Bayesian Regression</a></li><li><a class="tocitem" href="../../basic_examples/forgetting_factors_for_online_inference/">Forgetting Factors For Online Inference</a></li><li><a class="tocitem" href="../../basic_examples/hidden_markov_model/">Hidden Markov Model</a></li><li><a class="tocitem" href="../../basic_examples/incomplete_data/">Incomplete Data</a></li><li><a class="tocitem" href="../../basic_examples/kalman_filtering_and_smoothing/">Kalman Filtering And Smoothing</a></li><li><a class="tocitem" href="../../basic_examples/pomdp_control/">Pomdp Control</a></li><li><a class="tocitem" href="../../basic_examples/predicting_bike_rental_demand/">Predicting Bike Rental Demand</a></li><li><a class="tocitem" href="../../basic_examples/sentiment_clustering_with_a_custom_text_node/">Sentiment Clustering With A Custom Text Node</a></li><li><a class="tocitem" href="../../basic_examples/t-maze_active_inference/">T-Maze Active Inference</a></li></ul></li><li><span class="tocitem">Advanced Examples</span><ul><li><a class="tocitem" href="../active_inference_mountain_car/">Active Inference Mountain Car</a></li><li><a class="tocitem" href="../assessing_people_skills/">Assessing People Skills</a></li><li><a class="tocitem" href="../autoregressive_active_inference/">Autoregressive Active Inference</a></li><li><a class="tocitem" href="../bayesian_structured_time_series/">Bayesian Structured Time Series</a></li><li><a class="tocitem" href="../chance_constraints/">Chance Constraints</a></li><li><a class="tocitem" href="../conjugate-computational_variational_message_passing/">Conjugate-Computational Variational Message Passing</a></li><li><a class="tocitem" href="../drone_dynamics/">Drone Dynamics</a></li><li><a class="tocitem" href="../efe_minimization_via_message_passing/">Efe Minimization Via Message Passing</a></li><li><a class="tocitem" href="../gp_regression_by_ssm/">Gp Regression By Ssm</a></li><li><a class="tocitem" href="../infinite_data_stream/">Infinite Data Stream</a></li><li><a class="tocitem" href="../integrating_neural_networks_with_flux.jl_and_lux.jl/">Integrating Neural Networks With Flux.Jl And Lux.Jl</a></li><li><a class="tocitem" href="../learning_dynamics_with_vaes/">Learning Dynamics With Vaes</a></li><li><a class="tocitem" href="../multi-agent_trajectory_planning/">Multi-Agent Trajectory Planning</a></li><li><a class="tocitem" href="../nonlinear_sensor_fusion/">Nonlinear Sensor Fusion</a></li><li class="is-active"><a class="tocitem" href>Parameter Optimisation With Optim.Jl</a><ul class="internal"><li><a class="tocitem" href="#Univariate-State-Space-Model"><span>Univariate State Space Model</span></a></li><li><a class="tocitem" href="#Multivariate-State-Space-Model"><span>Multivariate State Space Model</span></a></li></ul></li><li><a class="tocitem" href="../robotic_arm/">Robotic Arm</a></li><li><a class="tocitem" href="../solving_linear_systems_with_message_passing/">Solving Linear Systems With Message Passing</a></li></ul></li><li><span class="tocitem">Making Inference Faster</span><ul><li><a class="tocitem" href="../../making_inference_faster/caching_matrix_factorizations/">Caching Matrix Factorizations</a></li><li><a class="tocitem" href="../../making_inference_faster/compiling_rxinfer_with_reactant/">Compiling Rxinfer With Reactant</a></li><li><a class="tocitem" href="../../making_inference_faster/global_variables_in_custom_rules/">Global Variables In Custom Rules</a></li></ul></li><li><span class="tocitem">Problem Specific</span><ul><li><a class="tocitem" href="../../problem_specific/autoregressive_models/">Autoregressive Models</a></li><li><a class="tocitem" href="../../problem_specific/gamma_mixture/">Gamma Mixture</a></li><li><a class="tocitem" href="../../problem_specific/gaussian_mixture/">Gaussian Mixture</a></li><li><a class="tocitem" href="../../problem_specific/hierarchical_gaussian_filter/">Hierarchical Gaussian Filter</a></li><li><a class="tocitem" href="../../problem_specific/invertible_neural_network_tutorial/">Invertible Neural Network Tutorial</a></li><li><a class="tocitem" href="../../problem_specific/ising_model/">Ising Model</a></li><li><a class="tocitem" href="../../problem_specific/litter_model/">Litter Model</a></li><li><a class="tocitem" href="../../problem_specific/ode_parameter_estimation/">Ode Parameter Estimation</a></li><li><a class="tocitem" href="../../problem_specific/probit_model/">Probit Model</a></li><li><a class="tocitem" href="../../problem_specific/rts_vs_bifm_smoothing/">Rts Vs Bifm Smoothing</a></li><li><a class="tocitem" href="../../problem_specific/simple_nonlinear_node/">Simple Nonlinear Node</a></li><li><a class="tocitem" href="../../problem_specific/structural_dynamics_with_augmented_kalman_filter/">Structural Dynamics With Augmented Kalman Filter</a></li><li><a class="tocitem" href="../../problem_specific/universal_mixtures/">Universal Mixtures</a></li></ul></li><li><span class="tocitem">Universal Inference</span><ul><li><a class="tocitem" href="../../universal_inference/bayesian_neural_network/">Bayesian Neural Network</a></li><li><a class="tocitem" href="../../universal_inference/bioassay_logistic_regression/">Bioassay Logistic Regression</a></li><li><a class="tocitem" href="../../universal_inference/constrained_variables/">Constrained Variables</a></li><li><a class="tocitem" href="../../universal_inference/gaussian_mixture_without_conjugacy/">Gaussian Mixture Without Conjugacy</a></li><li><a class="tocitem" href="../../universal_inference/hierarchical_model/">Hierarchical Model</a></li><li><a class="tocitem" href="../../universal_inference/inference_report/">Inference Report</a></li><li><a class="tocitem" href="../../universal_inference/pendulum_filter_and_smoother/">Pendulum Filter And Smoother</a></li><li><a class="tocitem" href="../../universal_inference/poisson_count_series/">Poisson Count Series</a></li><li><a class="tocitem" href="../../universal_inference/poisson_regression_of_doctor_visits/">Poisson Regression Of Doctor Visits</a></li><li><a class="tocitem" href="../../universal_inference/precision_without_mean_field/">Precision Without Mean Field</a></li><li><a class="tocitem" href="../../universal_inference/stochastic_volatility/">Stochastic Volatility</a></li><li><a class="tocitem" href="../../universal_inference/tracking_with_a_squared-distance_sensor/">Tracking With A Squared-Distance Sensor</a></li></ul></li><li><span class="tocitem">Experimental Examples</span><ul><li><a class="tocitem" href="../../experimental_examples/bayesian_trust_learning/">Bayesian Trust Learning</a></li><li><a class="tocitem" href="../../experimental_examples/latent_vector_autoregressive_model/">Latent Vector Autoregressive Model</a></li><li><a class="tocitem" href="../../experimental_examples/recurrent_switching_linear_dynamical_system/">Recurrent Switching Linear Dynamical System</a></li></ul></li><li><a class="tocitem" href="../../../how_build_works/">How we build the examples</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Advanced Examples</a></li><li class="is-active"><a href>Parameter Optimisation With Optim.Jl</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Parameter Optimisation With Optim.Jl</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ReactiveBayes/RxInferExamples.jl" title="View source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><div class="admonition is-info" id="Contributing-ed99edef2eb71018"><header class="admonition-header">Contributing<a class="admonition-anchor" href="#Contributing-ed99edef2eb71018" title="Permalink"></a></header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><h1 id="Parameter-Optimisation-with-Optim.jl"><a class="docs-heading-anchor" href="#Parameter-Optimisation-with-Optim.jl">Parameter Optimisation with Optim.jl</a><a id="Parameter-Optimisation-with-Optim.jl-1"></a><a class="docs-heading-anchor-permalink" href="#Parameter-Optimisation-with-Optim.jl" title="Permalink"></a></h1><p>Welcome to this hands-on tutorial where we&#39;ll explore how to optimize parameters in state space models using Julia&#39;s powerful optimization ecosystem. We&#39;ll combine the probabilistic inference capabilities of <a href="https://github.com/biaslab/RxInfer.jl">RxInfer.jl</a> with optimization tools from <a href="https://github.com/JuliaNLSolvers/Optim.jl/">Optim.jl</a>.</p><p>What you&#39;ll learn:</p><ul><li>How to set up parameter optimization in state space models</li><li>Practical techniques for both univariate and multivariate cases</li><li>Integration with Julia&#39;s optimization packages</li><li>Real-world applications and best practices</li></ul><pre><code class="language-julia hljs"><span class="hljs-keyword">using</span> RxInfer, StableRNGs, LinearAlgebra, Plots
+</code></pre><h2 id="Univariate-State-Space-Model"><a class="docs-heading-anchor" href="#Univariate-State-Space-Model">Univariate State Space Model</a><a id="Univariate-State-Space-Model-1"></a><a class="docs-heading-anchor-permalink" href="#Univariate-State-Space-Model" title="Permalink"></a></h2><p>Let&#39;s start with a simple but powerful example: a linear state space model with Gaussian observations. This model is foundational in many real-world applications, from tracking to financial forecasting.</p><p>Our model is defined as:</p><p class="math-container">\[\begin{aligned}
+    {x}_t &amp;= {x}_{t-1} + c \\
+    {y}_t &amp;\sim \mathcal{N}\left({x}_{t}, v \right) 
+\end{aligned}\]</p><p>with prior <span>${x}_0 \sim \mathcal{N}({m_{{x}_0}}, {v_{{x}_0}})$</span></p><p><strong>Key Challenge</strong>: We&#39;ll optimize two parameters:</p><ul><li>The drift parameter <span>$c$</span></li><li>The initial state mean <span>${m_{{x}_0}}$</span></li></ul><p><strong>Assumptions</strong>: We assume the following:</p><ul><li>The drift parameter <span>$c$</span> stays constant</li><li>The observation noice <span>$v$</span> is known</li></ul><p>Let&#39;s create a state space model using RxInfer&#39;s <code>@model</code> macro. Our model has:</p><ul><li>A prior state <code>x1</code> following a Normal distribution</li><li>A state transition equation: <code>x[i] := x[i - 1] + c</code> where <code>c</code> is our drift parameter</li><li>Observations <code>y[i]</code> following a Normal distribution with mean <code>x[i]</code> and variance <code>v</code></li></ul><p>The model iteratively updates the state and generates observations, maintaining the Markovian property where each state depends only on the previous state.</p><pre><code class="language-julia hljs"><span class="hljs-meta">@model</span> <span class="hljs-keyword">function</span> univariate_state_space_model(y, x_prior, c, v)
+    
+    x0 ~ Normal(mean = mean(x_prior), variance = var(x_prior))
+    x_prev = x0
+
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> eachindex(y)
+        x[i] := x_prev + c
+        y[i] ~ Normal(mean = x[i], variance = v)
+        x_prev = x[i]
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre><p>Let&#39;s generate some synthetic data to test our model. We&#39;ll create a sequence of observations that follow our state space model assumptions. The signal starts from the initial state <code>x0_real = -5.0</code> and grows by the drift <code>c_real = 1.0</code> at every step. We generate <code>250</code> data points with Gaussian noise. This synthetic data will help us validate whether our optimization procedure can recover the true parameter values.</p><pre><code class="language-julia hljs">rng    = StableRNG(<span class="hljs-number">42</span>)
+v      = <span class="hljs-number">1.0</span>
+n      = <span class="hljs-number">250</span>
+x0_real = -<span class="hljs-number">5.0</span> <span class="hljs-comment"># initial state</span>
+c_real  = <span class="hljs-number">1.0</span>  <span class="hljs-comment"># drift</span>
+signal = x0_real .+ c_real .* collect(<span class="hljs-number">1</span>:n)
+data   = map(x -&gt; rand(rng, NormalMeanVariance(x, v)), signal);
+</code></pre><p>This is the structure of <code>univariate_state_space_model</code>:</p><pre><code class="language-julia hljs">visualize_model(
+    univariate_state_space_model(x_prior = NormalMeanVariance(<span class="hljs-number">0.0</span>, <span class="hljs-number">100.0</span>), c = c_real, v = v) | (y = data,)
+)
+</code></pre><div class="gppl-view" id="gppl-view-0-28a10174b719e2b1"><style>.gppl-view{position:relative;border:1px solid #d0d7de;border-radius:8px;background:#fff;overflow:hidden;max-width:100%}
+.gppl-view svg,.gppl-view img{display:block;max-width:100%;margin:0 auto}
+.gppl-view.gppl-live svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gppl-view.gppl-drag svg{cursor:grabbing}
+.gppl-view .gppl-tools{display:none;position:absolute;top:8px;right:8px;gap:4px}
+.gppl-view.gppl-live .gppl-tools{display:flex}
+.gppl-view.gppl-bar{padding-top:40px}
+.gppl-view svg:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+.gppl-view .gppl-note{display:none;position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px}
+.gppl-view .gppl-note.gppl-on{display:block}
+.gppl-view .gppl-tools button{all:unset;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;text-align:center;line-height:26px;font:14px/26px system-ui,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer}
+.gppl-view .gppl-tools button:hover{background:#eaeef2}
+.gppl-view .gppl-tools button:focus-visible{outline:2px solid #0969da}
+.gppl-view [data-node],.gppl-view [data-from]{transition:opacity .12s}
+.gppl-view.gppl-focus [data-node]:not(.gppl-on),.gppl-view.gppl-focus [data-from]:not(.gppl-on){opacity:.18}
+.gppl-view.gppl-dark{background:#0d1117;border-color:#30363d}
+.gppl-dark .gppl-note{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button:hover{background:#30363d}
+.gppl-dark svg [fill="#ffffff"]:not(text){fill:#0d1117}
+.gppl-dark svg [stroke="#ffffff"]{stroke:#0d1117}
+.gppl-dark svg [fill="#ddf4ff"]{fill:#0c2d4a}
+.gppl-dark svg [stroke="#0969da"]{stroke:#4493f8}
+.gppl-dark svg [fill="#d0d7de"]{fill:#3d444d}
+.gppl-dark svg [stroke="#1f2328"]{stroke:#c9d1d9}
+.gppl-dark svg [fill="#1f2328"]{fill:#e6edf3}
+.gppl-dark svg [fill="#57606a"]{fill:#9198a1}
+.gppl-dark svg [stroke="#8d96a0"]{stroke:#656c76}
+.gppl-dark svg [stroke="#6e7781"]{stroke:#8b949e}
+.gppl-dark svg [fill="#6e7781"]{fill:#8b949e}
+.gppl-dark svg [stroke="#8250df"]{stroke:#ab7df8}
+.gppl-dark svg [fill="#8250df"]{fill:#ab7df8}
+.gppl-dark svg [fill="#fff1e5"]{fill:#4a2a10}
+.gppl-dark svg [fill="#bc4c00"]{fill:#ffa657}
+.gppl-dark svg [stroke="#bc4c00"]{stroke:#ffa657}
+.gppl-dark svg [fill="#ffeff7"]{fill:#42182f}
+.gppl-dark svg [fill="#bf3989"]{fill:#ff8bc7}
+.gppl-dark svg [stroke="#bf3989"]{stroke:#ff8bc7}
+.gppl-dark svg [stroke="#1a7f37"]{stroke:#3fb950}
+.gppl-dark svg [fill="#1a7f37"]{fill:#3fb950}
+.gppl-dark svg [fill="#0a5cff"]{fill:#5b93ff}
+.gppl-dark svg [stroke="#0a5cff"]{stroke:#5b93ff}
+.gppl-dark svg [fill="#e6261f"]{fill:#ff6a61}
+.gppl-dark svg [stroke="#e6261f"]{stroke:#ff6a61}
+.gppl-dark svg [fill="#00915a"]{fill:#35c488}
+.gppl-dark svg [stroke="#00915a"]{stroke:#35c488}
+.gppl-dark svg [fill="#c47f00"]{fill:#ffb400}
+.gppl-dark svg [stroke="#c47f00"]{stroke:#ffb400}
+.gppl-dark svg [fill="#8a3ffc"]{fill:#b58cff}
+.gppl-dark svg [stroke="#8a3ffc"]{stroke:#b58cff}
+.gppl-dark svg [fill="#00889e"]{fill:#3cc7dd}
+.gppl-dark svg [stroke="#00889e"]{stroke:#3cc7dd}
+</style><img alt="The structure of the model" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDcuMyIgaGVpZ2h0PSI1MDQuMCIgdmlld0JveD0iLTEwOC4zIC0xMi4wIDQwNy4zIDUwNC4wIiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLFNGTW9uby1SZWd1bGFyLE1lbmxvLG1vbm9zcGFjZSI+PHJlY3QgeD0iLTEwOC4zIiB5PSItMTIuMCIgd2lkdGg9IjQwNy4zIiBoZWlnaHQ9IjUwNC4wIiBmaWxsPSIjZmZmZmZmIi8+PGRlZnM+PG1hcmtlciBpZD0iZ3BwbC1hcnJvdyIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjNmU3NzgxIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1lYXJsaWVyIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiM4MjUwZGYiLz48L21hcmtlcj48bWFya2VyIGlkPSJncHBsLWxpbmsiIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzFhN2YzNyIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB4PSItOTYuMyIgeT0iMTUyLjAiIHdpZHRoPSIzODEuMyIgaGVpZ2h0PSIzMjguMCIgcng9IjgiIGZpbGw9IiM4MjUwZGYiIGZpbGwtb3BhY2l0eT0iMC4wNSIgc3Ryb2tlPSIjODI1MGRmIiBzdHJva2Utb3BhY2l0eT0iMC41Ii8+PHBhdGggZGF0YS1mcm9tPSIxIiBkYXRhLXRvPSI0IiBkPSJNNzcuOSw0NC4wQzc3LjksNzQuMCA3Ny45LDc0LjAgNzcuOSwxMDQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIyIiBkYXRhLXRvPSI1IiBkPSJNMTE1LjUsMjE2LjBMMTU1LjUsMjE2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iMyIgZGF0YS10bz0iNiIgZD0iTTE5My4xLDM2Mi4wQzE5My4xLDM5Mi4wIDE5My4xLDM5Mi4wIDE5My4xLDQyMi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjQiIGRhdGEtdG89IjIiIGQ9Ik03Ny45LDEzNC4wQzc3LjksMTY0LjAgNzcuOSwxNjQuMCA3Ny45LDE5NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjUiIGRhdGEtdG89IjMiIGQ9Ik0yMDcuMSwyMzguMEMyMDcuMSwyNzguMCAxOTMuMSwyNzguMCAxOTMuMSwzMTguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSI3IiBkYXRhLXRvPSIyIiBkPSJNMC4zLDIxNi4wTDQwLjMsMjE2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iNSIgZGF0YS10bz0iNyIgZD0iTTE3OS4xLDIzOC4wQzE3OS4xLDI3Mi4wIC00MS4wLDI3Mi4wIC00MS4wLDIzMS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM4MjUwZGYiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNCIgbWFya2VyLWVuZD0idXJsKCNncHBsLWVhcmxpZXIpIi8+PHRleHQgeD0iNzcuOSIgeT0iMTgzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmluPC90ZXh0Pjx0ZXh0IHg9IjE5My4xIiB5PSIzMDcuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+zrw8L3RleHQ+PHRleHQgeD0iMTguMyIgeT0iMjExLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPmluPC90ZXh0Pjx0ZXh0IHg9IjEwNi4yIiB5PSIxNjYuMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM4MjUwZGYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5mb3IgaSBpbiBlYWNoaW5kZXgoeSkgIMOXIDI1MDwvdGV4dD48ZyBkYXRhLW5vZGU9IjEiPjx0aXRsZT54MCB+IE5vcm1hbChtZWFuID0gbWVhbih4X3ByaW9yKSwgdmFyaWFuY2UgPSB2YXIoeF9wcmlvcikpPC90aXRsZT48cmVjdCB4PSIwLjAiIHk9IjAuMCIgd2lkdGg9IjE1NS44IiBoZWlnaHQ9IjQ0LjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9Ijc3LjkiIHk9IjE5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+Tm9ybWFsTWVhblZhcmlhbmNlPC90ZXh0Pjx0ZXh0IHg9Ijc3LjkiIHk9IjMzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+zrwgPSAwLjAsIHYgPSAxMDAuMDwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIyIj48dGl0bGU+eFtpXSA6PSB4X3ByZXYgKyBjPC90aXRsZT48cmVjdCB4PSI0MC4zIiB5PSIxOTQuMCIgd2lkdGg9Ijc1LjIiIGhlaWdodD0iNDQuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNzcuOSIgeT0iMjEzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+KzwvdGV4dD48dGV4dCB4PSI3Ny45IiB5PSIyMjcuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj5pbiA9IDEuMDwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSIzIj48dGl0bGU+eVtpXSB+IE5vcm1hbChtZWFuID0geFtpXSwgdmFyaWFuY2UgPSB2KTwvdGl0bGU+PHJlY3QgeD0iMTE1LjIiIHk9IjMxOC4wIiB3aWR0aD0iMTU1LjgiIGhlaWdodD0iNDQuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMTkzLjEiIHk9IjMzNy4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk5vcm1hbE1lYW5WYXJpYW5jZTwvdGV4dD48dGV4dCB4PSIxOTMuMSIgeT0iMzUxLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+diA9IDEuMDwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI0Ij48dGl0bGU+eDA8L3RpdGxlPjxyZWN0IHg9IjU1LjkiIHk9IjEwNC4wIiB3aWR0aD0iNDQuMCIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNzcuOSIgeT0iMTIzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+eDA8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iNSI+PHRpdGxlPnhbaV08L3RpdGxlPjxyZWN0IHg9IjE1NS41IiB5PSIxOTQuMCIgd2lkdGg9Ijc1LjIiIGhlaWdodD0iNDQuMCIgcng9IjIyLjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjE5My4xIiB5PSIyMTMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij54W2ldPC90ZXh0Pjx0ZXh0IHg9IjE5My4xIiB5PSIyMjcuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj54WzE6MjUwXTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI2Ij48dGl0bGU+eVtpXTwvdGl0bGU+PHJlY3QgeD0iMTU1LjUiIHk9IjQyMi4wIiB3aWR0aD0iNzUuMiIgaGVpZ2h0PSI0NC4wIiByeD0iMjIuMCIgZmlsbD0iI2QwZDdkZSIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMTkzLjEiIHk9IjQ0MS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnlbaV08L3RleHQ+PHRleHQgeD0iMTkzLjEiIHk9IjQ1NS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPnlbMToyNTBdPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjciPjx0aXRsZT54W2kgLSAxXTwvdGl0bGU+PHJlY3QgeD0iLTgyLjMiIHk9IjIwMS4wIiB3aWR0aD0iODIuNiIgaGVpZ2h0PSIzMC4wIiByeD0iMTUuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjODI1MGRmIiBvcGFjaXR5PSIxIiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz48dGV4dCB4PSItNDEuMCIgeT0iMjIwLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+eFtpIC0gMV08L3RleHQ+PC9nPjwvc3ZnPg=="><script>(function(){
+const root=document.getElementById("gppl-view-0-28a10174b719e2b1");if(!root||root.classList.contains("gppl-live"))return;
+const img=root.querySelector("img");const code=new TextDecoder().decode(Uint8Array.from(atob(img.src.split(",")[1]),c=>c.charCodeAt(0)));
+const parsed=new DOMParser().parseFromString(code,"image/svg+xml");if(parsed.querySelector("parsererror"))return;
+const svg=document.importNode(parsed.documentElement,true);
+svg.querySelectorAll("marker").forEach(m=>{const id=m.id,own=id+"-gppl-view-0-28a10174b719e2b1";m.id=own;svg.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(e=>e.setAttribute("marker-end",`url(#${own})`))});
+svg.setAttribute("role","group");svg.setAttribute("aria-label",img.alt+". Arrow keys move the picture, + and - zoom, 0 shows the complete model.");svg.setAttribute("tabindex","0");
+img.replaceWith(svg);
+const parts=[...svg.querySelectorAll("[data-constraints]")],splitTitle="Cut each factor into the clusters of the constraints";let cutted=false;
+const split=()=>{cutted=!cutted;parts.forEach(e=>{if((e.dataset.constraints==="clusters")===cutted)e.removeAttribute("display");else e.setAttribute("display","none")});
+const e=root.querySelector("[data-act=split]");e.textContent=cutted?"Areas":"Clusters";e.title=cutted?"Show the variables that stay joint as areas":splitTitle;e.setAttribute("aria-label",e.title);bar()};
+const tools=document.createElement("div");tools.className="gppl-tools";root.appendChild(tools);
+[["in","+","Zoom in (Ctrl or ⌘ and scroll)"],["out","−","Zoom out"],["fit","Fit","Show the complete model"],["save","↓ SVG","Download the complete picture as an SVG file"],...(parts.length?[["split","Clusters",splitTitle]]:[])].forEach(([act,text,title])=>{
+const e=document.createElement("button");e.dataset.act=act;e.textContent=text;e.title=title;e.setAttribute("aria-label",title);tools.appendChild(e)});
+const b=svg.viewBox.baseVal;const home={x:b.x,y:b.y,w:b.width,h:b.height};let v={...home};
+const height=Math.min(home.h,560);root.style.height=height+"px";root.classList.add("gppl-live");
+const draw=()=>svg.setAttribute("viewBox",[v.x,v.y,v.w,v.h].join(" "));
+const paint=document.createElement("canvas").getContext("2d",{willReadFrequently:true});const page=new AbortController(),watch=[];
+const theme=()=>{if(!root.isConnected){page.abort();watch.forEach(o=>o.disconnect());return}
+paint.fillStyle=getComputedStyle(root.parentElement).color;paint.fillRect(0,0,1,1);const [r,g,b]=paint.getImageData(0,0,1,1).data;root.classList.toggle("gppl-dark",.299*r+.587*g+.114*b>140)};
+const later=()=>{theme();setTimeout(theme,300)};
+theme();addEventListener("load",later,{signal:page.signal});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later,{signal:page.signal});
+[document.documentElement,document.body].forEach(e=>{const o=new MutationObserver(later);o.observe(e,{attributes:true});watch.push(o)});
+const bar=()=>{root.classList.remove("gppl-bar");const t=root.querySelector(".gppl-tools").getBoundingClientRect();if(!t.width)return;const hit=(l,o,r,b)=>r>t.left-6&&l<t.right+6&&b>t.top-6&&o<t.bottom+6;
+const covered=e=>{if(!e.dataset.from){const r=e.getBoundingClientRect();return hit(r.left,r.top,r.right,r.bottom)}const m=e.getScreenCTM(),n=e.getTotalLength();for(let i=0;i<=60;i++){const p=e.getPointAtLength(n*i/60).matrixTransform(m);if(hit(p.x,p.y,p.x,p.y))return true}return false};
+if([...svg.querySelectorAll("g[data-node],text,path[data-from]")].some(covered))root.classList.add("gppl-bar")};
+bar();addEventListener("load",bar,{signal:page.signal});
+const width=root.clientWidth,scale=0.7;if(width&&Math.min(width/home.w,height/home.h)<0.45){v={w:width/scale,h:height/scale,x:0,y:home.y};v.x=home.w<v.w?home.x+(home.w-v.w)/2:home.x;draw()}
+const point=(x,y)=>{const m=svg.getScreenCTM().inverse();return{x:x*m.a+m.e,y:y*m.d+m.f}};
+const zoom=(k,p)=>{const w=Math.min(home.w*4,Math.max(Math.min(home.w/20,(root.clientWidth||home.w)/3),v.w*k));k=w/v.w;v={x:p.x-(p.x-v.x)*k,y:p.y-(p.y-v.y)*k,w:w,h:v.h*k};draw()};
+const center=()=>({x:v.x+v.w/2,y:v.y+v.h/2});
+const save=()=>{const s=svg.cloneNode(true);s.setAttribute("viewBox",[home.x,home.y,home.w,home.h].join(" "));s.setAttribute("width",home.w);s.setAttribute("height",home.h);
+s.style.background="#fff";s.querySelectorAll(".gppl-on").forEach(e=>e.classList.remove("gppl-on"));
+const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"}));
+const a=document.createElement("a");a.href=url;a.download="model.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const act={in:()=>zoom(1/1.3,center()),out:()=>zoom(1.3,center()),fit:()=>{v={...home};draw()},save:save,split:split};
+root.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>act[e.dataset.act]()));
+svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.01),point(e.clientX,e.clientY))},{passive:false});
+svg.addEventListener("dblclick",e=>{e.preventDefault();zoom(e.shiftKey?1.6:1/1.6,point(e.clientX,e.clientY))});
+const fingers=new Map();let dragged=false;
+svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);dragged=true;root.classList.add("gppl-drag")});
+svg.addEventListener("pointermove",e=>{const last=fingers.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(fingers.size===1){const s=svg.getScreenCTM().a;v.x-=(now.x-last.x)/s;v.y-=(now.y-last.y)/s;draw()}
+else{const other=[...fingers].find(([id])=>id!==e.pointerId)[1],far=p=>Math.hypot(p.x-other.x,p.y-other.y);if(far(now)>0)zoom(far(last)/far(now),point((now.x+other.x)/2,(now.y+other.y)/2))}
+fingers.set(e.pointerId,now)});
+const stop=e=>{fingers.delete(e.pointerId);if(!fingers.size){dragged=false;root.classList.remove("gppl-drag")}};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+const move=(x,y)=>()=>{v.x+=x*v.w/10;v.y+=y*v.h/10;draw()};
+const keys={ArrowLeft:move(-1,0),ArrowRight:move(1,0),ArrowUp:move(0,-1),ArrowDown:move(0,1),"+":act.in,"=":act.in,"-":act.out,"0":act.fit};
+svg.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!keys[e.key])return;e.preventDefault();e.stopPropagation();keys[e.key]()});
+const note=document.createElement("div");note.className="gppl-note";note.setAttribute("role","status");root.appendChild(note);
+const tell=text=>{note.textContent=text;note.classList.toggle("gppl-on",!!text)};
+svg.querySelectorAll("[data-mark]").forEach(m=>{const text=m.querySelector("title").textContent;m.setAttribute("tabindex","0");m.setAttribute("role","note");m.setAttribute("aria-label",text);
+m.addEventListener("focus",()=>tell(text));m.addEventListener("blur",()=>tell(""));m.addEventListener("pointerup",()=>tell(text))});
+const nodes=svg.querySelectorAll("[data-node]"),edges=svg.querySelectorAll("[data-from]");
+nodes.forEach(n=>{const i=n.dataset.node;
+n.addEventListener("mouseenter",()=>{if(dragged)return;const on=new Set([i]);edges.forEach(e=>{const t=e.dataset.from===i||e.dataset.to===i;e.classList.toggle("gppl-on",t);if(t){on.add(e.dataset.from);on.add(e.dataset.to)}});nodes.forEach(m=>m.classList.toggle("gppl-on",on.has(m.dataset.node)));root.classList.add("gppl-focus")});
+n.addEventListener("mouseleave",()=>root.classList.remove("gppl-focus"))});
+})();
+</script></div><p>Now we&#39;ll define a function for optimization that takes a vector of parameters as input. The first element <code>params[1]</code> represents our drift parameter <code>c</code>, while <code>params[2]</code> represents the initial state mean <code>μ1</code>. The function creates a prior distribution for the initial state <code>x1</code> with the given mean and a large variance of <code>100.0</code>. It then performs inference using our state space model and returns the negative free energy, which we&#39;ll minimize to find optimal parameter values. The optimization will help us recover the true parameter values from our synthetic data.</p><pre><code class="language-julia hljs"><span class="hljs-comment"># params[1] is C</span>
+<span class="hljs-comment"># params[2] is μ1</span>
+<span class="hljs-keyword">function</span> f(params)
+    x_prior = NormalMeanVariance(params[<span class="hljs-number">2</span>], <span class="hljs-number">100.0</span>)
+    result = infer(
+        model = univariate_state_space_model(
+            x_prior = x_prior, 
+            c       = params[<span class="hljs-number">1</span>], 
+            v       = v
+        ), 
+        data  = (y = data,), 
+        free_energy = <span class="hljs-literal">true</span>
+    )
+    <span class="hljs-keyword">return</span> result.free_energy[<span class="hljs-keyword">end</span>]
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">f (generic function with 1 method)</code></pre><p>Now we&#39;ll use <code>Optim.jl</code>, a powerful optimization package in Julia, to find the optimal parameter values. <code>Optim.jl</code> provides various optimization algorithms including gradient descent, L-BFGS, and Nelder-Mead. It offers a unified interface for both gradient-based and gradient-free optimization methods, making it flexible for different types of problems. The package also provides useful features like convergence monitoring and iteration control.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">using</span> Optim
+</code></pre><p>Now that we have defined our objective function and imported the optimization package, we are ready to find the optimal parameter values. We will start with an initial guess of <code>[1.0, 1.0]</code> for our parameters (<code>c</code> and <code>μ1</code>) and use BFGS, a quasi-Newton method: it builds an estimate of the curvature of the objective from successive gradients and uses it to scale each step.</p><p>The curvature matters here because the two parameters affect the objective very differently. The drift <code>c</code> is added at every one of the 250 steps, so a small change in it shifts the whole signal, while the initial mean <code>μ1</code> has a wide prior and barely changes the free energy. Plain gradient descent uses the same step size for both parameters. It finds <code>c</code> quickly, but then moves so slowly along <code>μ1</code> that it can run out of iterations far from the optimum.</p><p>We&#39;ll set a gradient tolerance of 1e-3, a maximum of 100 iterations, and print the trace to monitor convergence.</p><pre><code class="language-julia hljs">res = optimize(f, ones(<span class="hljs-number">2</span>), BFGS(), Optim.Options(g_abstol = <span class="hljs-number">1e-3</span>, iterations = <span class="hljs-number">100</span>, store_trace = <span class="hljs-literal">true</span>, show_trace = <span class="hljs-literal">true</span>, show_every = <span class="hljs-number">1</span>))
+</code></pre><pre><code class="nohighlight hljs">Iter     Function value   Gradient norm 
+     0     3.601256e+02     1.261348e+03
+ * time: 0.0648050308227539
+     1     3.595148e+02     5.953854e-02
+ * time: 0.763390064239502
+     2     3.594372e+02     4.465620e-02
+ * time: 1.1483039855957031
+     3     3.593375e+02     6.946486e-07
+ * time: 1.268157958984375
+ * Status: success
+
+ * Candidate solution
+    Final objective value:     3.593375e+02
+
+ * Found with
+    Algorithm:     BFGS
+
+ * Convergence measures
+    |x - x&#39;|               = 4.47e+00 ≰ 0.0e+00
+    |x - x&#39;|/|x&#39;|          = 9.01e-01 ≰ 0.0e+00
+    |f(x) - f(x&#39;)|         = 9.97e-02 ≰ 0.0e+00
+    |f(x) - f(x&#39;)|/|f(x&#39;)| = 2.78e-04 ≰ 0.0e+00
+    |g(x)|                 = 6.95e-07 ≤ 1.0e-03
+
+ * Work counters
+    Seconds run:   1  (vs limit Inf)
+    Iterations:    3
+    f(x) calls:    7
+    ∇f(x) calls:   7
+    ∇f(x)ᵀv calls: 0</code></pre><p>Let&#39;s analyze the optimization results. The algorithm successfully converged, as indicated by the status message. In the next cell, we&#39;ll compare the optimized parameter values with the true values used to generate our synthetic data to verify the accuracy of our parameter recovery.</p><pre><code class="language-julia hljs">println(<span class="hljs-string">&quot;Real value vs Optimized&quot;</span>)
+println(<span class="hljs-string">&quot;Real:      &quot;</span>, [ c_real, x0_real ])
+println(<span class="hljs-string">&quot;Optimized: &quot;</span>, res.minimizer)
+</code></pre><pre><code class="nohighlight hljs">Real value vs Optimized
+Real:      [1.0, -5.0]
+Optimized: [0.9990371248159418, -4.954772190239492]</code></pre><p>The first value is the drift <code>c</code> and the second is the initial state mean <code>μ1</code>. Both estimates are close to the values used to generate the data. The drift is recovered more precisely, because an error in the drift accumulates over the 250 steps, while an error in the initial state shifts every observation by the same amount.</p><h2 id="Multivariate-State-Space-Model"><a class="docs-heading-anchor" href="#Multivariate-State-Space-Model">Multivariate State Space Model</a><a id="Multivariate-State-Space-Model-1"></a><a class="docs-heading-anchor-permalink" href="#Multivariate-State-Space-Model" title="Permalink"></a></h2><p>Now let&#39;s tackle a more challenging scenario with multiple interacting variables. Multivariate models are essential for capturing complex dynamics in real-world systems, from robotics to econometrics.</p><p><strong>Key differences</strong> from the univariate case:</p><ul><li>Higher-dimensional state space</li><li>More complex parameter interactions  </li><li>Richer dynamics and correlations</li></ul><p>We&#39;ll see how our optimization approach scales to this more complex setting while maintaining computational efficiency.</p><p>Let us consider the multivariate state space model:</p><p class="math-container">\[\begin{aligned}
+    \mathbf{x}_t &amp;\sim \mathcal{N}\left(\mathbf{Ax}_{t-1}, \mathbf{Q} \right) \\
+    \mathbf{y}_t &amp;\sim \mathcal{N}\left(\mathbf{x}_{t}, \mathbf{P} \right) 
+\end{aligned}\]</p><p>with prior </p><p class="math-container">\[\begin{aligned}
+\mathbf{x}_0 \sim \mathcal{N}(\mathbf{m_{{x}_0}}, \mathbf{V_{{x}_0}})\
+\end{aligned}\]</p><p>and transition matrix </p><p class="math-container">\[\begin{aligned}
+\mathbf{A} = \begin{bmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{bmatrix}
+\end{aligned}\]</p><p>Covariance matrices <span>$\mathbf{V_{{x}_0}}$</span>, <span>$\mathbf{P}$</span> and <span>$\mathbf{Q}$</span> are known. Our goal is to optimize parameters <span>$\mathbf{m_{{x}_0}}$</span> and <span>$\theta$</span>.</p><pre><code class="language-julia hljs"><span class="hljs-meta">@model</span> <span class="hljs-keyword">function</span> multivariate_state_space_model(y, θ, x0, Q, P)
+    
+    x_prior ~ MvNormal(mean = mean(x0), cov = cov(x0))
+    x_prev = x_prior
+    
+    A = [ cos(θ) -sin(θ); sin(θ) cos(θ) ]
+    
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> eachindex(y)
+        x[i] ~ MvNormal(mean = A * x_prev, covariance = Q)
+        y[i] ~ MvNormal(mean = x[i], covariance = P)
+        x_prev = x[i]
+    <span class="hljs-keyword">end</span>
+    
+<span class="hljs-keyword">end</span>
+</code></pre><p>Let&#39;s generate synthetic data from our model to test the optimization. We&#39;ll create a helper function that generates data from a rotating state space model with known parameters. The data will consist of 300 timesteps, with a rotation angle of <code>π/8</code>, and unit variance Gaussian noise in both the state and observation equations. The initial state is set to <code>[10.0, -10.0]</code>. This will give us ground truth data to validate our parameter estimation approach.</p><pre><code class="language-julia hljs"><span class="hljs-comment"># Generate data</span>
+<span class="hljs-keyword">function</span> generate_rotate_ssm_data()
+    rng = StableRNG(<span class="hljs-number">1234</span>)
+
+    θ = <span class="hljs-literal">π</span> / <span class="hljs-number">8</span>
+    A = [ cos(θ) -sin(θ); sin(θ) cos(θ) ]
+    Q = <span class="hljs-built_in">Matrix</span>(Diagonal(<span class="hljs-number">1.0</span> * ones(<span class="hljs-number">2</span>)))
+    P = <span class="hljs-built_in">Matrix</span>(Diagonal(<span class="hljs-number">1.0</span> * ones(<span class="hljs-number">2</span>)))
+
+    n = <span class="hljs-number">300</span>
+
+    x_prev = [ <span class="hljs-number">10.0</span>, -<span class="hljs-number">10.0</span> ]
+
+    x = <span class="hljs-built_in">Vector</span>{<span class="hljs-built_in">Vector</span>{<span class="hljs-built_in">Float64</span>}}(<span class="hljs-literal">undef</span>, n)
+    y = <span class="hljs-built_in">Vector</span>{<span class="hljs-built_in">Vector</span>{<span class="hljs-built_in">Float64</span>}}(<span class="hljs-literal">undef</span>, n)
+
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-number">1</span>:n
+        
+        x[i] = rand(rng, MvNormal(A * x_prev, Q))
+        y[i] = rand(rng, MvNormal(x[i], Q))
+        
+        x_prev = x[i]
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">return</span> θ, A, Q, P, n, x, y
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">generate_rotate_ssm_data (generic function with 1 method)</code></pre><pre><code class="language-julia hljs">θ, A, Q, P, n, x, y = generate_rotate_ssm_data();
+</code></pre><p>Now we&#39;ll visualize the generated data by plotting both dimensions of the state variables over time. The plot will show the true state trajectories with uncertainty bands representing one standard deviation of the state noise. This will help us verify that our data generation process is working correctly and give us a visual reference for evaluating our parameter estimation results later. The ribbon plots show how the state variables evolve with their associated uncertainty, with different colors distinguishing between the two dimensions.</p><pre><code class="language-julia hljs">px = plot()
+
+px = plot!(px, getindex.(x, <span class="hljs-number">1</span>), ribbon = diag(Q)[<span class="hljs-number">1</span>] .|&gt; sqrt, fillalpha = <span class="hljs-number">0.2</span>, label = <span class="hljs-string">&quot;real₁&quot;</span>)
+px = plot!(px, getindex.(x, <span class="hljs-number">2</span>), ribbon = diag(Q)[<span class="hljs-number">2</span>] .|&gt; sqrt, fillalpha = <span class="hljs-number">0.2</span>, label = <span class="hljs-string">&quot;real₂&quot;</span>)
+
+plot(px, size = (<span class="hljs-number">1200</span>, <span class="hljs-number">450</span>))
+</code></pre><p><img src="Parameter Optimisation with Optim.jl_12_1.png" alt/></p><p>Now we&#39;ll define an objective function that takes a parameter vector <code>params</code> containing the rotation angle and initial state coordinates. This function will construct a model with these parameters and compute its free energy using the infer function. The free energy serves as our optimization objective - by minimizing it, we aim to find the parameter values that best explain our observed data. The parameter vector <code>params</code> has three components: <code>params[1]</code> is the rotation angle, while <code>params[2]</code> and <code>params[3]</code> represent the initial x and y coordinates respectively.</p><pre><code class="language-julia hljs"><span class="hljs-keyword">function</span> f(params)
+    x0 = MvNormalMeanCovariance(
+        [ params[<span class="hljs-number">2</span>], params[<span class="hljs-number">3</span>] ], 
+        <span class="hljs-built_in">Matrix</span>(Diagonal(<span class="hljs-number">0.01</span> * ones(<span class="hljs-number">2</span>)))
+    )
+    result = infer(
+        model = multivariate_state_space_model(
+            θ = params[<span class="hljs-number">1</span>], 
+            x0 = x0, 
+            Q = Q, 
+            P = P
+        ), 
+        data  = (y = y,), 
+        free_energy = <span class="hljs-literal">true</span>
+    )
+    <span class="hljs-keyword">return</span> result.free_energy[<span class="hljs-keyword">end</span>]
+<span class="hljs-keyword">end</span>
+</code></pre><pre><code class="nohighlight hljs">f (generic function with 1 method)</code></pre><p>Now we&#39;ll use the L-BFGS optimization algorithm to find the optimal parameters that minimize our objective function. The L-BFGS algorithm is particularly well-suited for this task as it approximates the Hessian matrix while using limited memory, making it efficient for problems with many parameters. We&#39;ll start with an initial guess of zeros for all parameters and set some convergence tolerances for the optimization process.</p><pre><code class="language-julia hljs">res = optimize(f, zeros(<span class="hljs-number">3</span>), LBFGS(), Optim.Options(f_reltol = <span class="hljs-number">1e-14</span>, g_abstol = <span class="hljs-number">1e-12</span>, show_trace = <span class="hljs-literal">true</span>, show_every = <span class="hljs-number">10</span>))
+</code></pre><pre><code class="nohighlight hljs">Iter     Function value   Gradient norm 
+     0     3.781355e+03     1.134440e+04
+ * time: 0.00011205673217773438
+    10     1.156178e+03     5.382887e+02
+ * time: 10.775058031082153
+    20     1.151827e+03     3.790847e-02
+ * time: 15.835603952407837
+ * Status: success
+
+ * Candidate solution
+    Final objective value:     1.151827e+03
+
+ * Found with
+    Algorithm:     L-BFGS
+
+ * Convergence measures
+    |x - x&#39;|               = 1.94e-09 ≰ 0.0e+00
+    |x - x&#39;|/|x&#39;|          = 1.78e-13 ≰ 0.0e+00
+    |f(x) - f(x&#39;)|         = 1.82e-12 ≰ 0.0e+00
+    |f(x) - f(x&#39;)|/|f(x&#39;)| = 1.58e-15 ≤ 1.0e-14
+    |g(x)|                 = 1.98e-07 ≰ 1.0e-12
+
+ * Work counters
+    Seconds run:   20  (vs limit Inf)
+    Iterations:    27
+    f(x) calls:    42
+    ∇f(x) calls:   42
+    ∇f(x)ᵀv calls: 0</code></pre><p>Let&#39;s compare the real parameter values with the optimized ones. We&#39;ll look at both the raw angle values as well as their sine and cosine transformations to verify that our optimization has found the correct rotation parameters.</p><pre><code class="language-julia hljs">println(<span class="hljs-string">&quot;Real value vs Optimized&quot;</span>)
+println(<span class="hljs-string">&quot;sinθ = (&quot;</span>, sin(θ), <span class="hljs-string">&quot;, &quot;</span>, sin(res.minimizer[<span class="hljs-number">1</span>]), <span class="hljs-string">&quot;)&quot;</span>)
+println(<span class="hljs-string">&quot;cosθ = (&quot;</span>, cos(θ), <span class="hljs-string">&quot;, &quot;</span>, cos(res.minimizer[<span class="hljs-number">1</span>]), <span class="hljs-string">&quot;)&quot;</span>)
+</code></pre><pre><code class="nohighlight hljs">Real value vs Optimized
+sinθ = (0.3826834323650898, 0.3811673546062266)
+cosθ = (0.9238795325112867, 0.924506056109148)</code></pre><p>Finally, let&#39;s visualize how well our optimized model fits the data. We&#39;ll create a plot comparing the true state trajectories with the inferred ones, including uncertainty bands. The plot will show both dimensions of the state vector over time, with the real values and their uncertainties shown alongside the inferred values and their corresponding uncertainties.</p><pre><code class="language-julia hljs">x0 = MvNormalMeanCovariance([ res.minimizer[<span class="hljs-number">2</span>], res.minimizer[<span class="hljs-number">3</span>] ], <span class="hljs-built_in">Matrix</span>(Diagonal(<span class="hljs-number">100.0</span> * ones(<span class="hljs-number">2</span>))))
+
+result = infer(
+    model = multivariate_state_space_model(
+        θ = res.minimizer[<span class="hljs-number">1</span>], 
+        x0 = x0, 
+        Q = Q, 
+        P = P
+    ), 
+    data  = (y = y,), 
+    free_energy = <span class="hljs-literal">true</span>
+)
+
+xmarginals = result.posteriors[:x]
+
+px = plot()
+
+px = plot!(px, getindex.(x, <span class="hljs-number">1</span>), ribbon = diag(Q)[<span class="hljs-number">1</span>] .|&gt; sqrt, fillalpha = <span class="hljs-number">0.2</span>, label = <span class="hljs-string">&quot;real₁&quot;</span>)
+px = plot!(px, getindex.(x, <span class="hljs-number">2</span>), ribbon = diag(Q)[<span class="hljs-number">2</span>] .|&gt; sqrt, fillalpha = <span class="hljs-number">0.2</span>, label = <span class="hljs-string">&quot;real₂&quot;</span>)
+px = plot!(px, getindex.(mean.(xmarginals), <span class="hljs-number">1</span>), ribbon = getindex.(var.(xmarginals), <span class="hljs-number">1</span>) .|&gt; sqrt, fillalpha = <span class="hljs-number">0.5</span>, label = <span class="hljs-string">&quot;inf₁&quot;</span>)
+px = plot!(px, getindex.(mean.(xmarginals), <span class="hljs-number">2</span>), ribbon = getindex.(var.(xmarginals), <span class="hljs-number">2</span>) .|&gt; sqrt, fillalpha = <span class="hljs-number">0.5</span>, label = <span class="hljs-string">&quot;inf₂&quot;</span>)
+
+plot(px, size = (<span class="hljs-number">1200</span>, <span class="hljs-number">450</span>))
+</code></pre><p><img src="Parameter Optimisation with Optim.jl_16_1.png" alt/></p><p>This is the structure of <code>multivariate_state_space_model</code>:</p><pre><code class="language-julia hljs">result.model.structure
+</code></pre><div class="gppl-view" id="gppl-view-1-e065d6a12944c49f"><style>.gppl-view{position:relative;border:1px solid #d0d7de;border-radius:8px;background:#fff;overflow:hidden;max-width:100%}
+.gppl-view svg,.gppl-view img{display:block;max-width:100%;margin:0 auto}
+.gppl-view.gppl-live svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gppl-view.gppl-drag svg{cursor:grabbing}
+.gppl-view .gppl-tools{display:none;position:absolute;top:8px;right:8px;gap:4px}
+.gppl-view.gppl-live .gppl-tools{display:flex}
+.gppl-view.gppl-bar{padding-top:40px}
+.gppl-view svg:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+.gppl-view .gppl-note{display:none;position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;white-space:pre-wrap;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px}
+.gppl-view .gppl-note.gppl-on{display:block}
+.gppl-view .gppl-tools button{all:unset;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;text-align:center;line-height:26px;font:14px/26px system-ui,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer}
+.gppl-view .gppl-tools button:hover{background:#eaeef2}
+.gppl-view .gppl-tools button:focus-visible{outline:2px solid #0969da}
+.gppl-view [data-node],.gppl-view [data-from]{transition:opacity .12s}
+.gppl-view.gppl-focus [data-node]:not(.gppl-on),.gppl-view.gppl-focus [data-from]:not(.gppl-on){opacity:.18}
+.gppl-view.gppl-dark{background:#0d1117;border-color:#30363d}
+.gppl-dark .gppl-note{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button{color:#e6edf3;background:#21262d;border-color:#30363d}
+.gppl-dark .gppl-tools button:hover{background:#30363d}
+.gppl-dark svg [fill="#ffffff"]:not(text){fill:#0d1117}
+.gppl-dark svg [stroke="#ffffff"]{stroke:#0d1117}
+.gppl-dark svg [fill="#ddf4ff"]{fill:#0c2d4a}
+.gppl-dark svg [stroke="#0969da"]{stroke:#4493f8}
+.gppl-dark svg [fill="#d0d7de"]{fill:#3d444d}
+.gppl-dark svg [stroke="#1f2328"]{stroke:#c9d1d9}
+.gppl-dark svg [fill="#1f2328"]{fill:#e6edf3}
+.gppl-dark svg [fill="#57606a"]{fill:#9198a1}
+.gppl-dark svg [stroke="#8d96a0"]{stroke:#656c76}
+.gppl-dark svg [stroke="#6e7781"]{stroke:#8b949e}
+.gppl-dark svg [fill="#6e7781"]{fill:#8b949e}
+.gppl-dark svg [stroke="#8250df"]{stroke:#ab7df8}
+.gppl-dark svg [fill="#8250df"]{fill:#ab7df8}
+.gppl-dark svg [fill="#fff1e5"]{fill:#4a2a10}
+.gppl-dark svg [fill="#bc4c00"]{fill:#ffa657}
+.gppl-dark svg [stroke="#bc4c00"]{stroke:#ffa657}
+.gppl-dark svg [fill="#ffeff7"]{fill:#42182f}
+.gppl-dark svg [fill="#bf3989"]{fill:#ff8bc7}
+.gppl-dark svg [stroke="#bf3989"]{stroke:#ff8bc7}
+.gppl-dark svg [stroke="#1a7f37"]{stroke:#3fb950}
+.gppl-dark svg [fill="#1a7f37"]{fill:#3fb950}
+.gppl-dark svg [fill="#0a5cff"]{fill:#5b93ff}
+.gppl-dark svg [stroke="#0a5cff"]{stroke:#5b93ff}
+.gppl-dark svg [fill="#e6261f"]{fill:#ff6a61}
+.gppl-dark svg [stroke="#e6261f"]{stroke:#ff6a61}
+.gppl-dark svg [fill="#00915a"]{fill:#35c488}
+.gppl-dark svg [stroke="#00915a"]{stroke:#35c488}
+.gppl-dark svg [fill="#c47f00"]{fill:#ffb400}
+.gppl-dark svg [stroke="#c47f00"]{stroke:#ffb400}
+.gppl-dark svg [fill="#8a3ffc"]{fill:#b58cff}
+.gppl-dark svg [stroke="#8a3ffc"]{stroke:#b58cff}
+.gppl-dark svg [fill="#00889e"]{fill:#3cc7dd}
+.gppl-dark svg [stroke="#00889e"]{stroke:#3cc7dd}
+</style><img alt="The structure of the model" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MzkuNCIgaGVpZ2h0PSI1MDQuMCIgdmlld0JveD0iLTY4LjUgLTEyLjAgNzM5LjQgNTA0LjAiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsU0ZNb25vLVJlZ3VsYXIsTWVubG8sbW9ub3NwYWNlIj48cmVjdCB4PSItNjguNSIgeT0iLTEyLjAiIHdpZHRoPSI3MzkuNCIgaGVpZ2h0PSI1MDQuMCIgZmlsbD0iI2ZmZmZmZiIvPjxkZWZzPjxtYXJrZXIgaWQ9ImdwcGwtYXJyb3ciIHZpZXdCb3g9IjAgMCA4IDgiIHJlZlg9IjciIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMEw4LDRMMCw4eiIgZmlsbD0iIzZlNzc4MSIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImdwcGwtZWFybGllciIgdmlld0JveD0iMCAwIDggOCIgcmVmWD0iNyIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwTDgsNEwwLDh6IiBmaWxsPSIjODI1MGRmIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iZ3BwbC1saW5rIiB2aWV3Qm94PSIwIDAgOCA4IiByZWZYPSI3IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDBMOCw0TDAsOHoiIGZpbGw9IiMxYTdmMzciLz48L21hcmtlcj48L2RlZnM+PHJlY3QgeD0iLTU2LjUiIHk9IjE1Mi4wIiB3aWR0aD0iNzEzLjQiIGhlaWdodD0iMzI4LjAiIHJ4PSI4IiBmaWxsPSIjODI1MGRmIiBmaWxsLW9wYWNpdHk9IjAuMDUiIHN0cm9rZT0iIzgyNTBkZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNSIvPjxwYXRoIGRhdGEtZnJvbT0iMSIgZGF0YS10bz0iNSIgZD0iTTEzNi45LDQ0LjBDMTM2LjksNzQuMCAxMzYuOSw3NC4wIDEzNi45LDEwNC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjIiIGRhdGEtdG89IjciIGQ9Ik0xOTMuNywyMTYuMEwyMzMuNywyMTYuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSIzIiBkYXRhLXRvPSI2IiBkPSJNNDcyLjgsMjE2LjBMNTEyLjgsMjE2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iNCIgZGF0YS10bz0iOCIgZD0iTTU1MC40LDM2Mi4wQzU1MC40LDM5Mi4wIDU1MC40LDM5Mi4wIDU1MC40LDQyMi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjUiIGRhdGEtdG89IjIiIGQ9Ik0xMzYuOSwxMzQuMEMxMzYuOSwxNjQuMCAxMzYuOSwxNjQuMCAxMzYuOSwxOTQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmU3NzgxIiBtYXJrZXItZW5kPSJ1cmwoI2dwcGwtYXJyb3cpIi8+PHBhdGggZGF0YS1mcm9tPSI3IiBkYXRhLXRvPSIzIiBkPSJNMjQ3LjcsMjE2LjBMMjg3LjcsMjE2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iNiIgZGF0YS10bz0iNCIgZD0iTTU2NC40LDIzOC4wQzU2NC40LDI3OC4wIDU1MC40LDI3OC4wIDU1MC40LDMxOC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc3ODEiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1hcnJvdykiLz48cGF0aCBkYXRhLWZyb209IjkiIGRhdGEtdG89IjIiIGQ9Ik00MC4xLDIxNi4wTDgwLjEsMjE2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZlNzc4MSIgbWFya2VyLWVuZD0idXJsKCNncHBsLWFycm93KSIvPjxwYXRoIGRhdGEtZnJvbT0iNiIgZGF0YS10bz0iOSIgZD0iTTUzNi40LDIzOC4wQzUzNi40LDI3Mi4wIC0xLjIsMjcyLjAgLTEuMiwyMzEuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODI1MGRmIiBzdHJva2UtZGFzaGFycmF5PSI1IDQiIG1hcmtlci1lbmQ9InVybCgjZ3BwbC1lYXJsaWVyKSIvPjx0ZXh0IHg9IjEzNi45IiB5PSIxODMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjNTc2MDZhIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+aW48L3RleHQ+PHRleHQgeD0iMjY1LjciIHk9IjIxMS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj7OvDwvdGV4dD48dGV4dCB4PSI1NTAuNCIgeT0iMzA3LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuMCIgZmlsbD0iIzU3NjA2YSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHBhaW50LW9yZGVyPSJzdHJva2UiPs68PC90ZXh0Pjx0ZXh0IHg9IjU4LjEiIHk9IjIxMS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjAiIGZpbGw9IiM1NzYwNmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBwYWludC1vcmRlcj0ic3Ryb2tlIj5pbjwvdGV4dD48dGV4dCB4PSItNDguNSIgeT0iMTY2LjAiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxMC4wIiBmaWxsPSIjODI1MGRmIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+Zm9yIGkgaW4gZWFjaGluZGV4KHkpICDDlyAzMDA8L3RleHQ+PGcgZGF0YS1ub2RlPSIxIj48dGl0bGU+eF9wcmlvciB+IE12Tm9ybWFsKG1lYW4gPSBtZWFuKHgwKSwgY292ID0gY292KHgwKSk8L3RpdGxlPjxyZWN0IHg9Ii0wLjAiIHk9IjAuMCIgd2lkdGg9IjI3My44IiBoZWlnaHQ9IjQ0LjAiIHJ4PSI0LjAiIGZpbGw9IiNkZGY0ZmYiIHN0cm9rZT0iIzA5NjlkYSIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjEzNi45IiB5PSIxOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk12Tm9ybWFsTWVhbkNvdmFyaWFuY2U8L3RleHQ+PHRleHQgeD0iMTM2LjkiIHk9IjMzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+zrwgPSBbOC45NTA5NSwgLTkuNTA5MjddLCDOoyA9IDLDlzIgbWF0cml4PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjIiPjx0aXRsZT54W2ldIH4gTXZOb3JtYWwobWVhbiA9IEEgKiB4X3ByZXYsIGNvdmFyaWFuY2UgPSBRKTwvdGl0bGU+PHJlY3QgeD0iODAuMSIgeT0iMTk0LjAiIHdpZHRoPSIxMTMuNyIgaGVpZ2h0PSI0NC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIxMzYuOSIgeT0iMjEzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+KjwvdGV4dD48dGV4dCB4PSIxMzYuOSIgeT0iMjI3LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+QSA9IDLDlzIgbWF0cml4PC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjMiPjx0aXRsZT54W2ldIH4gTXZOb3JtYWwobWVhbiA9IEEgKiB4X3ByZXYsIGNvdmFyaWFuY2UgPSBRKTwvdGl0bGU+PHJlY3QgeD0iMjg3LjciIHk9IjE5NC4wIiB3aWR0aD0iMTg1LjAiIGhlaWdodD0iNDQuMCIgcng9IjQuMCIgZmlsbD0iI2RkZjRmZiIgc3Ryb2tlPSIjMDk2OWRhIiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iMzgwLjMiIHk9IjIxMy4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPk12Tm9ybWFsTWVhbkNvdmFyaWFuY2U8L3RleHQ+PHRleHQgeD0iMzgwLjMiIHk9IjIyNy4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPs6jID0gMsOXMiBpZGVudGl0eSBtYXRyaXg8L3RleHQ+PC9nPjxnIGRhdGEtbm9kZT0iNCI+PHRpdGxlPnlbaV0gfiBNdk5vcm1hbChtZWFuID0geFtpXSwgY292YXJpYW5jZSA9IFApPC90aXRsZT48cmVjdCB4PSI0NTcuOSIgeT0iMzE4LjAiIHdpZHRoPSIxODUuMCIgaGVpZ2h0PSI0NC4wIiByeD0iNC4wIiBmaWxsPSIjZGRmNGZmIiBzdHJva2U9IiMwOTY5ZGEiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSI1NTAuNCIgeT0iMzM3LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+TXZOb3JtYWxNZWFuQ292YXJpYW5jZTwvdGV4dD48dGV4dCB4PSI1NTAuNCIgeT0iMzUxLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzU3NjA2YSI+zqMgPSAyw5cyIGlkZW50aXR5IG1hdHJpeDwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI1Ij48dGl0bGU+eF9wcmlvcjwvdGl0bGU+PHJlY3QgeD0iOTkuMyIgeT0iMTA0LjAiIHdpZHRoPSI3NS4yIiBoZWlnaHQ9IjMwLjAiIHJ4PSIxNS4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxZjIzMjgiIG9wYWNpdHk9IjEiLz48dGV4dCB4PSIxMzYuOSIgeT0iMTIzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+eF9wcmlvcjwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI2Ij48dGl0bGU+eFtpXTwvdGl0bGU+PHJlY3QgeD0iNTEyLjgiIHk9IjE5NC4wIiB3aWR0aD0iNzUuMiIgaGVpZ2h0PSI0NC4wIiByeD0iMjIuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWYyMzI4IiBvcGFjaXR5PSIxIi8+PHRleHQgeD0iNTUwLjQiIHk9IjIxMy4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyLjAiIGZpbGw9IiMxZjIzMjgiPnhbaV08L3RleHQ+PHRleHQgeD0iNTUwLjQiIHk9IjIyNy4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1NzYwNmEiPnhbMTozMDBdPC90ZXh0PjwvZz48ZyBkYXRhLW5vZGU9IjciPjx0aXRsZT48L3RpdGxlPjxyZWN0IHg9IjIzMy43IiB5PSIyMDkuMCIgd2lkdGg9IjE0LjAiIGhlaWdodD0iMTQuMCIgcng9IjcuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjOGQ5NmEwIiBvcGFjaXR5PSIxIi8+PC9nPjxnIGRhdGEtbm9kZT0iOCI+PHRpdGxlPnlbaV08L3RpdGxlPjxyZWN0IHg9IjUxMi44IiB5PSI0MjIuMCIgd2lkdGg9Ijc1LjIiIGhlaWdodD0iNDQuMCIgcng9IjIyLjAiIGZpbGw9IiNkMGQ3ZGUiIHN0cm9rZT0iIzFmMjMyOCIgb3BhY2l0eT0iMSIvPjx0ZXh0IHg9IjU1MC40IiB5PSI0NDEuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMi4wIiBmaWxsPSIjMWYyMzI4Ij55W2ldPC90ZXh0Pjx0ZXh0IHg9IjU1MC40IiB5PSI0NTUuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTc2MDZhIj55WzE6MzAwXTwvdGV4dD48L2c+PGcgZGF0YS1ub2RlPSI5Ij48dGl0bGU+eFtpIC0gMV08L3RpdGxlPjxyZWN0IHg9Ii00Mi41IiB5PSIyMDEuMCIgd2lkdGg9IjgyLjYiIGhlaWdodD0iMzAuMCIgcng9IjE1LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzgyNTBkZiIgb3BhY2l0eT0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+PHRleHQgeD0iLTEuMiIgeT0iMjIwLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIuMCIgZmlsbD0iIzFmMjMyOCI+eFtpIC0gMV08L3RleHQ+PC9nPjwvc3ZnPg=="><script>(function(){
+const root=document.getElementById("gppl-view-1-e065d6a12944c49f");if(!root||root.classList.contains("gppl-live"))return;
+const img=root.querySelector("img");const code=new TextDecoder().decode(Uint8Array.from(atob(img.src.split(",")[1]),c=>c.charCodeAt(0)));
+const parsed=new DOMParser().parseFromString(code,"image/svg+xml");if(parsed.querySelector("parsererror"))return;
+const svg=document.importNode(parsed.documentElement,true);
+svg.querySelectorAll("marker").forEach(m=>{const id=m.id,own=id+"-gppl-view-1-e065d6a12944c49f";m.id=own;svg.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(e=>e.setAttribute("marker-end",`url(#${own})`))});
+svg.setAttribute("role","group");svg.setAttribute("aria-label",img.alt+". Arrow keys move the picture, + and - zoom, 0 shows the complete model.");svg.setAttribute("tabindex","0");
+img.replaceWith(svg);
+const parts=[...svg.querySelectorAll("[data-constraints]")],splitTitle="Cut each factor into the clusters of the constraints";let cutted=false;
+const split=()=>{cutted=!cutted;parts.forEach(e=>{if((e.dataset.constraints==="clusters")===cutted)e.removeAttribute("display");else e.setAttribute("display","none")});
+const e=root.querySelector("[data-act=split]");e.textContent=cutted?"Areas":"Clusters";e.title=cutted?"Show the variables that stay joint as areas":splitTitle;e.setAttribute("aria-label",e.title);bar()};
+const tools=document.createElement("div");tools.className="gppl-tools";root.appendChild(tools);
+[["in","+","Zoom in (Ctrl or ⌘ and scroll)"],["out","−","Zoom out"],["fit","Fit","Show the complete model"],["save","↓ SVG","Download the complete picture as an SVG file"],...(parts.length?[["split","Clusters",splitTitle]]:[])].forEach(([act,text,title])=>{
+const e=document.createElement("button");e.dataset.act=act;e.textContent=text;e.title=title;e.setAttribute("aria-label",title);tools.appendChild(e)});
+const b=svg.viewBox.baseVal;const home={x:b.x,y:b.y,w:b.width,h:b.height};let v={...home};
+const height=Math.min(home.h,560);root.style.height=height+"px";root.classList.add("gppl-live");
+const draw=()=>svg.setAttribute("viewBox",[v.x,v.y,v.w,v.h].join(" "));
+const paint=document.createElement("canvas").getContext("2d",{willReadFrequently:true});const page=new AbortController(),watch=[];
+const theme=()=>{if(!root.isConnected){page.abort();watch.forEach(o=>o.disconnect());return}
+paint.fillStyle=getComputedStyle(root.parentElement).color;paint.fillRect(0,0,1,1);const [r,g,b]=paint.getImageData(0,0,1,1).data;root.classList.toggle("gppl-dark",.299*r+.587*g+.114*b>140)};
+const later=()=>{theme();setTimeout(theme,300)};
+theme();addEventListener("load",later,{signal:page.signal});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",later,{signal:page.signal});
+[document.documentElement,document.body].forEach(e=>{const o=new MutationObserver(later);o.observe(e,{attributes:true});watch.push(o)});
+const bar=()=>{root.classList.remove("gppl-bar");const t=root.querySelector(".gppl-tools").getBoundingClientRect();if(!t.width)return;const hit=(l,o,r,b)=>r>t.left-6&&l<t.right+6&&b>t.top-6&&o<t.bottom+6;
+const covered=e=>{if(!e.dataset.from){const r=e.getBoundingClientRect();return hit(r.left,r.top,r.right,r.bottom)}const m=e.getScreenCTM(),n=e.getTotalLength();for(let i=0;i<=60;i++){const p=e.getPointAtLength(n*i/60).matrixTransform(m);if(hit(p.x,p.y,p.x,p.y))return true}return false};
+if([...svg.querySelectorAll("g[data-node],text,path[data-from]")].some(covered))root.classList.add("gppl-bar")};
+bar();addEventListener("load",bar,{signal:page.signal});
+const width=root.clientWidth,scale=0.7;if(width&&Math.min(width/home.w,height/home.h)<0.45){v={w:width/scale,h:height/scale,x:0,y:home.y};v.x=home.w<v.w?home.x+(home.w-v.w)/2:home.x;draw()}
+const point=(x,y)=>{const m=svg.getScreenCTM().inverse();return{x:x*m.a+m.e,y:y*m.d+m.f}};
+const zoom=(k,p)=>{const w=Math.min(home.w*4,Math.max(Math.min(home.w/20,(root.clientWidth||home.w)/3),v.w*k));k=w/v.w;v={x:p.x-(p.x-v.x)*k,y:p.y-(p.y-v.y)*k,w:w,h:v.h*k};draw()};
+const center=()=>({x:v.x+v.w/2,y:v.y+v.h/2});
+const save=()=>{const s=svg.cloneNode(true);s.setAttribute("viewBox",[home.x,home.y,home.w,home.h].join(" "));s.setAttribute("width",home.w);s.setAttribute("height",home.h);
+s.style.background="#fff";s.querySelectorAll(".gppl-on").forEach(e=>e.classList.remove("gppl-on"));
+const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml"}));
+const a=document.createElement("a");a.href=url;a.download="model.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const act={in:()=>zoom(1/1.3,center()),out:()=>zoom(1.3,center()),fit:()=>{v={...home};draw()},save:save,split:split};
+root.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>act[e.dataset.act]()));
+svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.01),point(e.clientX,e.clientY))},{passive:false});
+svg.addEventListener("dblclick",e=>{e.preventDefault();zoom(e.shiftKey?1.6:1/1.6,point(e.clientX,e.clientY))});
+const fingers=new Map();let dragged=false;
+svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setPointerCapture(e.pointerId);dragged=true;root.classList.add("gppl-drag")});
+svg.addEventListener("pointermove",e=>{const last=fingers.get(e.pointerId);if(!last)return;const now={x:e.clientX,y:e.clientY};
+if(fingers.size===1){const s=svg.getScreenCTM().a;v.x-=(now.x-last.x)/s;v.y-=(now.y-last.y)/s;draw()}
+else{const other=[...fingers].find(([id])=>id!==e.pointerId)[1],far=p=>Math.hypot(p.x-other.x,p.y-other.y);if(far(now)>0)zoom(far(last)/far(now),point((now.x+other.x)/2,(now.y+other.y)/2))}
+fingers.set(e.pointerId,now)});
+const stop=e=>{fingers.delete(e.pointerId);if(!fingers.size){dragged=false;root.classList.remove("gppl-drag")}};svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+const move=(x,y)=>()=>{v.x+=x*v.w/10;v.y+=y*v.h/10;draw()};
+const keys={ArrowLeft:move(-1,0),ArrowRight:move(1,0),ArrowUp:move(0,-1),ArrowDown:move(0,1),"+":act.in,"=":act.in,"-":act.out,"0":act.fit};
+svg.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!keys[e.key])return;e.preventDefault();e.stopPropagation();keys[e.key]()});
+const note=document.createElement("div");note.className="gppl-note";note.setAttribute("role","status");root.appendChild(note);
+const tell=text=>{note.textContent=text;note.classList.toggle("gppl-on",!!text)};
+svg.querySelectorAll("[data-mark]").forEach(m=>{const text=m.querySelector("title").textContent;m.setAttribute("tabindex","0");m.setAttribute("role","note");m.setAttribute("aria-label",text);
+m.addEventListener("focus",()=>tell(text));m.addEventListener("blur",()=>tell(""));m.addEventListener("pointerup",()=>tell(text))});
+const nodes=svg.querySelectorAll("[data-node]"),edges=svg.querySelectorAll("[data-from]");
+nodes.forEach(n=>{const i=n.dataset.node;
+n.addEventListener("mouseenter",()=>{if(dragged)return;const on=new Set([i]);edges.forEach(e=>{const t=e.dataset.from===i||e.dataset.to===i;e.classList.toggle("gppl-on",t);if(t){on.add(e.dataset.from);on.add(e.dataset.to)}});nodes.forEach(m=>m.classList.toggle("gppl-on",on.has(m.dataset.node)));root.classList.add("gppl-focus")});
+n.addEventListener("mouseleave",()=>root.classList.remove("gppl-focus"))});
+})();
+</script></div><p>This example demonstrates how we can use Optim.jl in conjunction with RxInfer.jl to perform parameter optimization for state-space models. We&#39;ve shown:</p><ol><li>How to set up a rotating state-space model with unknown parameters</li><li>How to define an objective function using free energy</li><li>How to use different optimization algorithms (BFGS and L-BFGS) </li><li>How to visualize and validate the results</li></ol><p>The final plot shows that our optimized model successfully captures the dynamics of the true system, with the inferred trajectories closely matching the real ones within their uncertainty bounds. This confirms that our parameter optimization approach effectively recovered the underlying rotation parameter and initial state values.</p><hr/><div class="admonition is-info" id="Contributing-ed99edef2eb71018"><header class="admonition-header">Contributing<a class="admonition-anchor" href="#Contributing-ed99edef2eb71018" title="Permalink"></a></header><div class="admonition-body"><p>This example was automatically generated from a Jupyter notebook in the <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">RxInferExamples.jl</a> repository.</p><p>We welcome and encourage contributions! You can help by:</p><ul><li>Improving this example</li><li>Creating new examples </li><li>Reporting issues or bugs</li><li>Suggesting enhancements</li></ul><p>Visit our <a href="https://github.com/ReactiveBayes/RxInferExamples.jl">GitHub repository</a> to get started. Together we can make <a href="https://github.com/ReactiveBayes/RxInfer.jl">RxInfer.jl</a> even better! 💪</p></div></div><hr/><div class="admonition is-compat" id="Environment-ff396b893972ebd3"><header class="admonition-header">Environment<a class="admonition-anchor" href="#Environment-ff396b893972ebd3" title="Permalink"></a></header><div class="admonition-body"><p>This example was executed in a clean, isolated environment. Below are the exact package versions used:</p><p>For reproducibility:</p><ul><li>Use the same package versions when running locally</li><li>Report any issues with package compatibility</li></ul></div></div><pre><code class="nohighlight hljs">Status `/tmp/jl_0pngd6/Project.toml`
+  [429524aa] Optim v2.3.2
+  [91a5bcdd] Plots v1.41.11
+  [86711068] RxInfer v6.4.0
+  [860ef19b] StableRNGs v1.1.0
+  [37e2e46d] LinearAlgebra v1.13.0
+</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../nonlinear_sensor_fusion/">« Nonlinear Sensor Fusion</a><a class="docs-footer-nextpage" href="../robotic_arm/">Robotic Arm »</a><div class="flexbox-break"></div><p class="footer-message">Created in <a href="https://biaslab.github.io/">BIASlab</a>, maintained by <a href="https://github.com/ReactiveBayes">ReactiveBayes</a>, powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 25 December 2026 15:33">Friday 25 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
